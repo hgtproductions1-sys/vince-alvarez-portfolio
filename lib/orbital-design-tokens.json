@@ -1,0 +1,34 @@
+{
+  "palette": {
+    "voidObsidian": "#04060B",
+    "hullCharcoal": "#0B101A",
+    "anodizedTitanium": "#151E2E",
+    "machinedSteel": "#243247",
+    "brushedAluminum": "#64748B",
+    "alabasterText": "#F4F7FB",
+    "mutedTelemetry": "#94A3B8",
+    "orbitalCyan": "#38BDF8",
+    "reactorCyanCore": "#7DD3FC",
+    "earthAmberTerminator": "#F59E0B",
+    "warmBrassAccent": "#D97706",
+    "statusOnline": "#34D399"
+  },
+  "blenderCyclesCalibration": {
+    "viewTransform": "AgX",
+    "look": "AgX - Punchy",
+    "exposure": 0.05,
+    "hullRoughnessRange": [0.24, 0.42],
+    "hullMetalnessRange": [0.82, 0.94],
+    "deckFloorRoughnessRange": [0.14, 0.28],
+    "accentEmissiveStrength": { "cyanStrip": 4.2, "amberBeacon": 3.0, "overheadSoftbox": 1.8 },
+    "volumetricFogDensity": 0.0085,
+    "fogAnisotropy": 0.62
+  },
+  "safeZones": {
+    "desktopHeaderHeightPx": 72,
+    "desktopRightRailSafePx": 96,
+    "heroPortraitHeightVh": 78,
+    "heroSideRailMaxWidthPx": 310,
+    "conceptDockClearancePx": 118
+  }
+}

@@ -1,0 +1,12 @@
+Earth day, night, and cloud textures
+Solar System Scope — https://www.solarsystemscope.com/textures/
+CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Derived from the resized and packed copies included with the Three.js Earth example.
+https://threejs.org/examples/#webgpu_tsl_earth
+The deployed copies are resized, encoded as WebP, and the cloud channel is extracted from the packed map.
+
+The KTX2 Earth maps and Cycles hero plates in the orbital upgrade use Solar System Scope's
+8K Earth day, night, cloud, normal, and specular maps, based on NASA imagery and elevation data.
+The textures were resampled, the day map was color-calibrated, and the specular mask was
+converted to ocean/land roughness. The same CC BY 4.0 license applies to these derivatives.

@@ -1,0 +1,146 @@
+/* Layout repairs for the immersive portfolio. Imported after the scene styles. */
+
+/* Use forgiving tracks so long copy and form controls stay inside their half. */
+.immersive-portfolio .workshop-heading,
+.immersive-portfolio #arsenal .immersive-act-heading > div,
+.immersive-portfolio .immersive-contact > .wrap {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.immersive-portfolio .workshop-heading,
+.immersive-portfolio #arsenal .immersive-act-heading > div {
+  column-gap: clamp(28px, 5vw, 84px);
+  align-items: end;
+}
+
+.immersive-portfolio .workshop-heading > *,
+.immersive-portfolio #arsenal .immersive-act-heading > div > *,
+.immersive-portfolio .immersive-contact-copy,
+.immersive-portfolio .immersive-contact .inquiry-form {
+  min-width: 0;
+}
+
+.immersive-portfolio #arsenal .immersive-act-heading { margin-bottom: clamp(76px, 8vw, 120px); position: relative; z-index: 2; }
+.immersive-portfolio .workshop-heading { position: relative; z-index: 2; }
+.immersive-portfolio #arsenal .immersive-act-heading h2,
+.immersive-portfolio .workshop-heading h2 { max-width: 13ch; }
+
+/* Service detail paragraphs have their own row, below the deliverables. */
+.immersive-portfolio .immersive-service > div {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto auto;
+  column-gap: clamp(24px, 4vw, 64px);
+  row-gap: 8px;
+}
+.immersive-portfolio .immersive-service h3 { grid-row: 1 / 6; min-width: 0; }
+.immersive-portfolio .immersive-service > div > p:not(.service-qualification) { grid-column: 2; grid-row: 1; }
+.immersive-portfolio .immersive-service ul { grid-column: 2; grid-row: 2; margin: 14px 0 0; }
+.immersive-portfolio .immersive-service .service-qualification {
+  grid-column: 2;
+  grid-row: 3;
+  margin: 6px 0 0;
+  max-width: 58ch;
+  overflow-wrap: anywhere;
+}
+.immersive-portfolio .immersive-service-actions { grid-column: 2; grid-row: 4; margin-top: 12px; }
+.immersive-portfolio .immersive-seo-details { grid-column: 2; grid-row: 5; min-width: 0; }
+
+/* Feather the reading grounds well beyond their content; avoid visible bands. */
+.immersive-portfolio .immersive-process ol::before {
+  inset: -20% -10%;
+  background: rgba(6,7,10,.58);
+  mask-image: radial-gradient(ellipse closest-side at center, #000 34%, rgba(0,0,0,.78) 62%, transparent 100%);
+}
+.immersive-portfolio .immersive-service-list::before,
+.immersive-portfolio .arsenal-bento::before,
+.immersive-portfolio .workshop-heading::before,
+.immersive-portfolio #arsenal .immersive-act-heading::before {
+  inset: -24% -14%;
+  background: rgba(6,7,10,.54);
+  mask-image: radial-gradient(ellipse closest-side at center, #000 34%, rgba(0,0,0,.78) 62%, transparent 100%);
+}
+.immersive-portfolio .arsenal-bento { margin-top: 0; }
+
+/* Let the canvas remain visible around the final contact content, without a
+   rectangular panel extending past the form's actual grid edge. */
+.immersive-portfolio .immersive-finale {
+  padding-top: clamp(96px, 11vw, 170px);
+  padding-bottom: clamp(72px, 8vw, 124px);
+}
+.immersive-portfolio .portal-stage { min-height: min(100svh, 980px); }
+.immersive-portfolio .immersive-contact { padding: clamp(72px, 9vw, 140px) 0 clamp(72px, 8vw, 124px); }
+.immersive-portfolio .immersive-contact > .wrap {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  gap: clamp(36px, 6vw, 96px);
+  padding: clamp(76px, 9vw, 136px) 0 clamp(70px, 8vw, 120px);
+  background: none;
+  isolation: isolate;
+}
+.immersive-portfolio .immersive-contact > .wrap::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -18% -8%;
+  background: rgba(6,7,10,.72);
+  mask-image: radial-gradient(ellipse closest-side at 52% 48%, #000 34%, rgba(0,0,0,.82) 62%, transparent 100%);
+}
+.immersive-portfolio .immersive-contact-copy > *,
+.immersive-portfolio .immersive-contact .inquiry-form > * { min-width: 0; }
+.immersive-portfolio .immersive-contact h2 { overflow-wrap: anywhere; }
+.immersive-portfolio .immersive-contact .field input,
+.immersive-portfolio .immersive-contact .field select,
+.immersive-portfolio .immersive-contact .field textarea { max-width: 100%; box-sizing: border-box; }
+
+@media (max-width: 1100px) {
+  .immersive-portfolio #arsenal .immersive-act-heading { margin-bottom: 72px; }
+  .immersive-portfolio #arsenal .immersive-act-heading > div,
+  .immersive-portfolio .workshop-heading { column-gap: clamp(24px, 4vw, 44px); }
+  .immersive-portfolio .immersive-service { grid-template-columns: minmax(70px, 1fr) minmax(0, 5fr); }
+  .immersive-portfolio .immersive-service > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+@media (max-width: 767px) {
+  .immersive-portfolio #arsenal .immersive-act-heading { margin-bottom: 50px; }
+  .immersive-portfolio #arsenal .immersive-act-heading > div,
+  .immersive-portfolio .workshop-heading,
+  .immersive-portfolio .immersive-contact > .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .immersive-portfolio #arsenal .immersive-act-heading h2,
+  .immersive-portfolio .workshop-heading h2 { max-width: 18ch; }
+  .immersive-portfolio #arsenal .immersive-act-heading::before,
+  .immersive-portfolio .workshop-heading::before,
+  .immersive-portfolio .arsenal-bento::before,
+  .immersive-portfolio .immersive-service-list::before,
+  .immersive-portfolio .immersive-process ol::before {
+    inset: -12% -8%;
+    background: rgba(6,7,10,.48);
+    mask-image: radial-gradient(ellipse closest-side at center, #000 30%, rgba(0,0,0,.74) 62%, transparent 100%);
+  }
+  .immersive-portfolio .immersive-service { grid-template-columns: minmax(0, 1fr); }
+  .immersive-portfolio .immersive-service > div { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; row-gap: 0; }
+  .immersive-portfolio .immersive-service h3,
+  .immersive-portfolio .immersive-service > div > p:not(.service-qualification),
+  .immersive-portfolio .immersive-service ul,
+  .immersive-portfolio .immersive-service .service-qualification,
+  .immersive-portfolio .immersive-service-actions,
+  .immersive-portfolio .immersive-seo-details { grid-column: 1; grid-row: auto; }
+  .immersive-portfolio .immersive-service h3 { margin-bottom: 16px; }
+  .immersive-portfolio .immersive-service ul { margin: 16px 0 8px; }
+  .immersive-portfolio .immersive-service .service-qualification { margin-top: 8px; }
+  .immersive-portfolio .immersive-service-actions { margin-top: 14px; }
+  .immersive-portfolio .immersive-finale { padding-top: 76px; padding-bottom: 54px; }
+  .immersive-portfolio .portal-stage { min-height: 0; padding: 42px 0 56px; }
+  .immersive-portfolio .portal-stage > .immersive-index { margin-bottom: 48px; }
+  .immersive-portfolio .immersive-contact { padding: 50px 0 52px; }
+  .immersive-portfolio .immersive-contact > .wrap { gap: 42px; padding: 58px 0 54px; }
+  .immersive-portfolio .immersive-contact h2 { font-size: clamp(46px, 15vw, 58px); line-height: .96; max-width: 100%; }
+}
+
+@media (max-width: 370px) {
+  .immersive-portfolio .immersive-contact h2 { font-size: clamp(44px, 15vw, 48px); }
+  .immersive-portfolio .immersive-contact > .wrap { gap: 34px; }
+}

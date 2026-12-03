@@ -1,0 +1,378 @@
+/* Concept Carousel — [02 // CONCEPT SAMPLES] */
+
+.concept-stage-section {
+  position: relative;
+  margin-top: 110px;
+  padding-top: 90px;
+  border-top: 1px solid var(--upgrade-line, rgba(255, 255, 255, 0.09));
+  scroll-margin-top: 45px;
+}
+
+.concept-stage-heading { margin-bottom: clamp(28px, 4vw, 48px); }
+
+/* ── Stage ─────────────────────────────────────────────── */
+.concept-carousel {
+  position: relative;
+  max-width: 1600px;
+  margin: 0 auto;
+  outline: none;
+  container-type: inline-size;
+}
+
+.concept-carousel:focus-visible {
+  outline: 1px solid #38bdf8;
+  outline-offset: 12px;
+  border-radius: 8px;
+}
+
+.concept-carousel-viewport {
+  position: relative;
+  perspective: 1400px;
+  perspective-origin: 50% 42%;
+  height: max(280px, min(38.75cqw, 620px));
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.concept-carousel-viewport:active { cursor: grabbing; }
+
+.concept-carousel-track {
+  position: absolute;
+  inset: 0;
+  /* Framer Motion owns the transform on each slide, so the vertical centring
+     has to happen on the track: the slide is centred on the cross axis and
+     every card - active and neighbour alike - lines up on one centre line. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.concept-slide {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 62%;
+  height: 100%;
+  margin-left: -31%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.concept-slide.is-active { pointer-events: auto; }
+
+@media (min-width: 1024px) {
+  .concept-slide { left: calc(50% - var(--concept-side) * min(9.5cqw, 124px)); }
+}
+
+.concept-slide-shell {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  margin-inline: auto;
+  aspect-ratio: 16 / 10;
+}
+
+.concept-slide-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: max(4px, calc(var(--chassis-radius) - var(--chassis-bezel)));
+  background: #05080f;
+  color: inherit;
+}
+
+.concept-slide-link > img { height: 100%; object-fit: contain; }
+.concept-slide-link:focus-visible { outline: 2px solid #7dd3fc; outline-offset: -2px; }
+
+.concept-slide:not(.is-active) .spatial-chassis__body {
+  border-color: #6e879f4f;
+  background: linear-gradient(150deg, #102033, #070b13 76%);
+}
+
+.concept-slide.is-active .spatial-chassis__body {
+  border-top-color: #abdffb8a;
+  box-shadow: 0 8px 28px #041427c9, 0 0 26px #38bdf827, inset 0 1px #ffffff22;
+}
+
+.concept-monolith-floor-glow {
+  position: absolute;
+  bottom: -28px;
+  left: 18%;
+  width: 64%;
+  height: 64px;
+  background: radial-gradient(ellipse, #7dd3fc52, #38bdf818 52%, transparent 75%);
+  filter: blur(12px);
+  transform: perspective(360px) rotateX(76deg) scaleY(.75);
+  pointer-events: none;
+}
+
+.concept-carousel-controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 24px);
+  max-width: 720px;
+  margin: clamp(16px, 2vw, 26px) auto 0;
+  padding-top: clamp(14px, 1.8vw, 22px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.concept-arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(14, 18, 28, 0.5);
+  color: #f8fafc;
+  cursor: pointer;
+  transition: border-color 0.3s, background 0.3s, transform 0.3s;
+}
+
+.concept-arrow:hover {
+  border-color: rgba(56, 189, 248, 0.7);
+  background: rgba(56, 189, 248, 0.1);
+  transform: scale(1.06);
+}
+
+.concept-arrow:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+.concept-carousel-readout {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  text-align: center;
+}
+
+.concept-carousel-count {
+  font-family: 'Geist Mono', Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(248, 250, 252, 0.48);
+}
+
+.concept-carousel-count i {
+  font-style: normal;
+  margin: 0 4px;
+  opacity: 0.45;
+}
+
+.concept-carousel-title-wrap { min-height: 1.1em; }
+
+.concept-carousel-title {
+  font-family: var(--serif, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 500;
+  font-size: clamp(30px, 4.4vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #f8fafc;
+  margin: 0;
+}
+
+.concept-carousel-category {
+  display: block;
+  margin-top: 4px;
+  font-family: 'Geist Mono', Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(248, 250, 252, 0.62);
+}
+
+.concept-carousel-blurb {
+  font-family: var(--sans, 'Manrope Variable', Arial, sans-serif);
+  font-size: 13px;
+  line-height: 1.7;
+  color: #b9c6d8;
+  margin: 2px 0 0;
+  max-width: 58ch;
+}
+
+.concept-carousel-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 22px;
+  margin-top: clamp(20px, 2.6vw, 30px);
+}
+
+.concept-carousel-hint {
+  font-family: 'Geist Mono', Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: rgba(248, 250, 252, 0.58);
+}
+
+/* ── Thumbnail rail ────────────────────────────────────── */
+.concept-carousel-rail {
+  --concept-thumb-width: 86px;
+  display: flex;
+  gap: 10px;
+  margin-top: clamp(18px, 2.4vw, 30px);
+  padding: 4px 2px 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+@container (min-width: 1146px) {
+  .concept-carousel-rail { justify-content: center; }
+}
+
+@container (width < 1146px) {
+  .concept-carousel-rail::before,
+  .concept-carousel-rail::after {
+    content: '';
+    flex: 0 0 calc((100% - var(--concept-thumb-width)) / 2 - 10px);
+  }
+}
+
+.concept-carousel-rail::-webkit-scrollbar { height: 4px; }
+.concept-carousel-rail::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 2px;
+}
+
+.concept-rail-item {
+  position: relative;
+  flex: none;
+  display: grid;
+  gap: 7px;
+  justify-items: center;
+  width: var(--concept-thumb-width);
+  padding: 6px 4px 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  cursor: pointer;
+  scroll-snap-align: center;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.concept-rail-item:hover { background: rgba(255, 255, 255, 0.03); }
+
+.concept-rail-item.is-active {
+  border-color: #a7d5ee;
+  box-shadow: inset 0 0 0 .5px #c5ecff84, 0 4px 13px #000a;
+  background: #142438;
+}
+
+.concept-rail-item.is-active::after {
+  content: '';
+  position: absolute;
+  bottom: 1px;
+  inset-inline: 10px;
+  height: 2px;
+  background: #7dd3fc;
+  box-shadow: 0 0 9px #38bdf8;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion="enabled"] .concept-rail-item.is-active { transform: translateY(-3px); }
+}
+
+.concept-rail-item .concept-rail-thumb { opacity: 0.55; transition: opacity 0.3s; }
+.concept-rail-item:hover .concept-rail-thumb,
+.concept-rail-item:focus-visible .concept-rail-thumb { opacity: 0.85; }
+.concept-rail-item.is-active .concept-rail-thumb { opacity: 1; }
+
+.concept-rail-item:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.concept-rail-thumb {
+  display: block;
+  width: 72px;
+  height: 45px;
+  overflow: hidden;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0b0e15;
+}
+
+.concept-rail-thumb > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.concept-rail-name {
+  font-family: 'Geist Mono', Consolas, monospace;
+  font-size: 9px;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  color: rgba(248, 250, 252, 0.72);
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.concept-rail-item.is-active .concept-rail-name { color: #f8fafc; }
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .concept-slide { width: 74%; margin-left: -37%; }
+  .concept-carousel-viewport { height: max(260px, min(46.25cqw, 560px)); }
+}
+
+@media (max-width: 900px) {
+  .concept-stage-section { margin-top: 70px; padding-top: 70px; }
+  .concept-stage-heading,
+  .concept-carousel-readout {
+    position: relative;
+    isolation: isolate;
+  }
+  .concept-stage-heading::before,
+  .concept-carousel-readout::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -16px -14px;
+    border-radius: 10px;
+    background: radial-gradient(ellipse at 50% 45%, rgba(4, 7, 13, .92) 0%, rgba(4, 7, 13, .72) 64%, transparent 100%);
+    pointer-events: none;
+  }
+  .concept-slide { width: 86%; margin-left: -43%; }
+  .concept-carousel-viewport { height: max(220px, min(53.75cqw, 500px)); }
+  .concept-carousel-controls {
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+    padding-top: 16px;
+  }
+  .concept-arrow { width: 44px; height: 44px; }
+  .concept-carousel-title { font-size: clamp(24px, 6.5vw, 34px); }
+  .concept-carousel-blurb { font-size: 12px; line-height: 1.65; }
+  .concept-carousel-hint { display: none; }
+}
+
+@media (max-width: 600px) {
+  .concept-slide { width: 94%; margin-left: -47%; }
+  .concept-carousel-viewport { height: max(190px, min(58.75cqw, 380px)); }
+  .concept-carousel-rail { --concept-thumb-width: 88px; }
+  .concept-rail-thumb { width: 72px; height: 45px; }
+  .concept-rail-name { font-size: 9.5px; }
+}
+
+/* ── Reduced motion ────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .concept-arrow { transition: border-color 0.2s, background 0.2s; }
+  .concept-arrow:hover { transform: none; }
+}

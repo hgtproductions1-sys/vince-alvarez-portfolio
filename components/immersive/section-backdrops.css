@@ -1,0 +1,83 @@
+/* Decorative artwork is below the live canvas (2) and the original content (10). */
+.immersive-portfolio .section-backdrops { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--surface-void); }
+.section-backdrops * { pointer-events: none !important; }
+.section-backdrop { position: absolute; inset: 0 0 auto; width: 100%; height: 100svh; visibility: hidden; overflow: hidden; contain: layout paint; }
+.section-backdrop-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--art-position, 50% 50%); opacity: var(--art-opacity, .9); }
+.orbital-hero-poster { display: block; height: 100%; }
+.section-backdrop::after { content: ''; position: absolute; inset: 0; background: var(--art-shade, linear-gradient(180deg, #03081055, #0308100d 28%, #0308102b 75%, #03081099)); }
+.section-backdrop-hero { visibility: visible; --art-opacity: .88; --art-shade: linear-gradient(90deg,#05070b5c,transparent 70%); --art-position: right bottom; }
+.section-backdrop-hero::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .48;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(black 0%, #0008 36%, transparent 67%);
+  background: center top / cover no-repeat;
+}
+html[data-motion=paused] .section-backdrop-hero::before {
+  background-image: url('/3d/scifi/01_orbital_horizon_bay.webp');
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-backdrop-hero::before { background-image: url('/3d/scifi/01_orbital_horizon_bay.webp'); }
+}
+.section-backdrop-work { --art-position: 50% 48%; --art-shade: linear-gradient(180deg, #03081085, #03081026 38%, #03081055); }
+.section-backdrop-concepts { --art-position: 50% 54%; }
+.section-backdrop-showreel { --art-position: 50% 52%; }
+.section-backdrop-about,
+.section-backdrop-faq {
+  --art-opacity: 1;
+  background: #050b13;
+}
+.section-backdrop-about {
+  --art-position: 70% 50%;
+  --art-shade: linear-gradient(90deg, #050b13aa, #050b1340 50%, transparent 77%), linear-gradient(0deg, #050b13b0, transparent 37%);
+}
+.section-backdrop-faq {
+  --art-position: 96% 50%;
+  --art-shade: linear-gradient(90deg, #050b13db, #050b1350 53%, #050b131a), linear-gradient(0deg, #050b137a, transparent 45%);
+}
+.section-backdrop-contact { --art-position: right center; --art-shade: linear-gradient(90deg, #03081068, #03081029 72%, #0308100f); }
+.section-backdrop-architecture { --art-position: 52% 48%; }
+
+.immersive-portfolio[data-section-backdrops] .immersive-scene-canvas { background: transparent; opacity: 0; transition: opacity .3s ease; }
+html[data-immersive-scene=ready] .immersive-portfolio[data-section-backdrops] .immersive-scene-canvas { opacity: 1; }
+.immersive-portfolio[data-section-backdrops] .immersive-scene-canvas::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, #04070cc9, #04070c57 39%, transparent 74%), linear-gradient(0deg, #04070c70, transparent 50%);
+}
+html[data-live-backdrop=hero] .immersive-portfolio[data-section-backdrops] .immersive-scene-canvas::after {
+  background: linear-gradient(90deg, #04070cb5, transparent 41%), linear-gradient(0deg, #04070c75, transparent 42%);
+}
+.immersive-portfolio[data-section-backdrops]::before { opacity: .2; }
+.immersive-portfolio[data-section-backdrops] .immersive-stage-grid { opacity: .12; }
+.immersive-portfolio[data-section-backdrops] [data-section-artwork] .capability-blueprint { opacity: .18; }
+.immersive-portfolio[data-section-backdrops] [data-section-artwork] .capability-ticks,
+.immersive-portfolio[data-section-backdrops] [data-section-artwork] .capability-spine { opacity: .35; }
+.immersive-portfolio[data-section-backdrops] [data-section-artwork] .immersive-act-heading::before { opacity: .55; }
+.immersive-portfolio[data-section-backdrops] .hero-copy { pointer-events: none; }
+.immersive-portfolio[data-section-backdrops] .hero-copy :is(a, button, .hero-name, .hero-role, .hero-promise) { pointer-events: auto; }
+.immersive-portfolio[data-section-backdrops] .immersive-portrait-wrap .portrait-poster { mix-blend-mode: screen; }
+
+@media (max-width: 1023px) {
+  :is(.section-backdrop-about, .section-backdrop-faq) .section-backdrop-image {
+    height: min(100%, 100svh);
+    mask-image: linear-gradient(black 45%, transparent);
+  }
+  .section-backdrop-about { --art-position: 80% 50%; --art-shade: linear-gradient(135deg, #050b13f0, #050b1378 37%, transparent 78%); }
+  .section-backdrop-faq { --art-position: 95% 50%; --art-shade: linear-gradient(135deg, #050b13e8, #050b135e 40%, transparent 78%); }
+  .section-backdrop-contact { --art-position: 72% 50%; --art-shade: linear-gradient(180deg, #03081088, #030810b8); }
+  .section-backdrop-hero { --art-shade: linear-gradient(180deg, #030810a3, transparent 34%, #0308100a 65%, #0308108c); }
+}
+
+@media (max-width: 767px) {
+  .section-backdrop-hero .section-backdrop-image {
+    height: min(100%, calc(clamp(280px, 85vw, 440px) + 154px));
+    filter: brightness(1.19);
+  }
+  html[data-live-backdrop=hero] .orbital-canvas-host::after {
+    background: linear-gradient(90deg, #04070c4a, transparent 64%);
+  }
+}

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-concept="stillform">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STILLFORM/Japandi</title>
+  <meta name="description" content="STILLFORM/Japandi — a fictional furniture studio. Thoughtful forms, honest materials and a little more room to live. Explore finishes and make a room study.">
+  <meta name="theme-color" content="#e8e8df">
+  <link rel="canonical" href="https://vincealvarez.site/concepts/stillform/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="/assets/stillform-CJYTPcgq.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="/assets/concept-pagination-DA6efiHx.js">
+  <link rel="stylesheet" crossorigin href="/assets/concept-pagination-B5ATYpXn.css">
+  <link rel="stylesheet" crossorigin href="/assets/stillform-CmJd0fIE.css">
+  <link rel="stylesheet" href="/assets/concept-hud.css">
+  <link rel="stylesheet" href="/assets/concept-upgrades.css">
+  <style id="stillform-polish">
+    .studio-hero {
+      padding-top: clamp(24px, 4vh, 48px) !important;
+      padding-bottom: clamp(20px, 3vh, 36px) !important;
+      overflow-x: clip !important;
+    }
+    .hero-object figcaption {
+      right: 6% !important;
+    }
+    .hero-copy p {
+      color: #555e4d !important;
+      font-size: 15px !important;
+      line-height: 1.5 !important;
+      margin-bottom: 24px !important;
+    }
+    #hero-title {
+      font-size: clamp(48px, 6.5vw, 84px) !important;
+      line-height: 0.98 !important;
+      letter-spacing: -0.02em !important;
+      margin-bottom: 32px !important;
+      color: #283122 !important;
+    }
+    .quiet-link {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      color: #283122 !important;
+      border-bottom: 1.5px solid #283122 !important;
+      padding-bottom: 6px !important;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .quiet-link:hover {
+      transform: translateY(-2px) !important;
+      color: #1a2215 !important;
+    }
+    .hero-object {
+      background: transparent !important;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .hero-object:hover {
+      transform: translateY(-3px) scale(1.01) !important;
+    }
+    .hero-side-note {
+      color: #555e4d !important;
+    }
+    .piece-selector button {
+      transition: all 0.25s ease !important;
+    }
+    .piece-selector button:hover {
+      transform: translateX(4px) !important;
+      border-color: #343e2d !important;
+    }
+    .finish-options label {
+      transition: transform 0.2s ease !important;
+    }
+    .finish-options label:hover {
+      transform: scale(1.08) !important;
+    }
+    .preview-button {
+      background: #343e2d !important;
+      color: #eeeee7 !important;
+      box-shadow: 0 6px 20px rgba(52, 62, 45, 0.2) !important;
+      transition: all 0.25s ease !important;
+    }
+    .preview-button:hover {
+      background: #232b1d !important;
+      transform: translateY(-2px) !important;
+      box-shadow: 0 10px 28px rgba(52, 62, 45, 0.3) !important;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="concept-note"><span>Fictional concept by Vince Alvarez</span><div><button data-motion type="button" aria-pressed="false">Pause motion</button><a href="/#work">Back to portfolio</a></div></div>
+  <svg class="art-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <linearGradient id="wood-face" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="var(--wood-light,#ceb18b)"/><stop offset=".6" stop-color="var(--wood,#b89469)"/><stop offset="1" stop-color="var(--wood-shadow,#94734c)"/></linearGradient>
+    <linearGradient id="wood-side" x2="1" y2=".2"><stop stop-color="var(--wood-shadow,#94734c)"/><stop offset="1" stop-color="var(--wood,#b89469)"/></linearGradient>
+    <linearGradient id="seat-woven" x2="0" y2="1"><stop stop-color="var(--weave,#b3a27c)"/><stop offset="1" stop-color="var(--wood-shadow,#94734c)"/></linearGradient>
+    <pattern id="weave-lines" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 1h5M1 0v5" stroke="#f0e5c7" stroke-opacity=".55" stroke-width=".65"/></pattern>
+    <filter id="object-shadow"><feGaussianBlur stdDeviation="10"/></filter>
+    <symbol id="chair-art" viewBox="0 0 800 840">
+      <ellipse cx="428" cy="733" rx="212" ry="24" fill="#4b3d2c" opacity=".14" filter="url(#object-shadow)"/>
+      <path d="m503 371 26 9 64 327-20 11Z" fill="url(#wood-side)"/><path d="m574 718 19-11 7-12-19 10Z" fill="var(--wood-shadow,#94734c)"/>
+      <path d="m270 412 24-9-22 273-22 5Z" fill="url(#wood-side)"/>
+      <path d="m252 170 24-9 35 476-26 2Z" fill="url(#wood-face)"/>
+      <path d="m504 164 27-6 23 445-24 9Z" fill="url(#wood-side)"/>
+      <path d="M252 171q116-75 276-17l6 75q-146-53-275 17Z" fill="url(#wood-face)"/>
+      <path d="M252 171q116-75 276-17l-13 9q-141-53-260 18Z" fill="var(--wood-light,#ceb18b)"/>
+      <path d="M259 246q128-70 275-17l-9 8q-139-50-265 18Z" fill="var(--wood-shadow,#94734c)"/>
+      <g fill="none" stroke="var(--wood-shadow,#94734c)" stroke-width="1" opacity=".35"><path d="M270 190q117-53 237-18M273 197q109-49 232-17M275 212q115-51 235-17M280 229q100-47 234-19"/></g>
+      <path d="m283 381 224-36 93 93-218 68-137-77Z" fill="url(#wood-face)"/>
+      <path d="m299 388 200-31 80 75-197 60-116-62Z" fill="url(#seat-woven)"/>
+      <path d="m299 388 200-31 80 75-197 60-116-62Z" fill="url(#weave-lines)"/>
+      <path d="m245 429 137 77 218-68v21l-219 69-133-75Z" fill="url(#wood-side)"/>
+      <path d="m382 505 27-9 2 248-25 5Z" fill="url(#wood-face)"/><path d="m409 496 10 1 8 243-16 4Z" fill="var(--wood-shadow,#94734c)"/>
+      <path d="m568 451 26-8 16 241-22 7Z" fill="url(#wood-face)"/>
+      <path d="m390 646 201-51 2 17-200 53Z" fill="url(#wood-side)"/>
+      <path d="m279 584 114 64-1 17-111-62Z" fill="var(--wood-shadow,#94734c)"/>
+      <path d="m246 431 21 12-17 237-20-6Z" fill="url(#wood-face)"/>
+      <g fill="none" stroke="var(--wood-light,#ceb18b)" stroke-width="1" opacity=".5"><path d="m390 530 4 203m-136-288-15 217m340-196 14 211m-201-26 183-48"/></g>
+    </symbol>
+    <symbol id="bench-art" viewBox="0 0 800 840">
+      <ellipse cx="420" cy="657" rx="290" ry="22" fill="#4b3d2c" opacity=".12" filter="url(#object-shadow)"/>
+      <path d="m148 388 40 5-28 230-30 8Z" fill="url(#wood-side)"/><path d="m577 344 32 2 62 226-26 7Z" fill="url(#wood-side)"/>
+      <path d="m106 371 463-87 150 100-479 111Z" fill="url(#wood-face)"/><path d="m106 371 134 124 479-111v27L242 522 108 397Z" fill="url(#wood-side)"/>
+      <path d="m125 374 444-82 130 91-460 104Z" fill="url(#seat-woven)"/><path d="m125 374 444-82 130 91-460 104Z" fill="url(#weave-lines)"/>
+      <path d="m226 508 34 5-9 178-30-1Z" fill="url(#wood-face)"/><path d="m657 423 34-8 23 217-30 6Z" fill="url(#wood-face)"/>
+      <path d="m249 626 440-92 2 22-442 93Z" fill="url(#wood-side)"/>
+      <g fill="none" stroke="var(--wood-light,#ceb18b)" opacity=".5"><path d="m237 529-4 147m440-239 19 187m-437 9 419-89"/></g>
+    </symbol>
+  </defs></svg>
+  <header class="site-header"><a href="#" class="brand" aria-label="Stillform home">stillform<span aria-hidden="true">.</span></a><button class="menu-toggle" type="button" aria-controls="studio-navigation" aria-expanded="false">Menu <span>+</span></button><nav id="studio-navigation" aria-label="Main navigation"><a href="#objects">The objects</a><a href="#materials">The materials</a><a href="#room">Make room</a></nav><span class="header-description">Furniture for<br>the way we live.</span></header>
+  <main id="main">
+    <section class="studio-hero" aria-labelledby="hero-title"><div class="hero-copy"><p>Fewer things.<br>More meaning.</p><h1 id="hero-title">A little<br>room<br>to live.</h1><a href="#objects" class="quiet-link">Discover the objects <span aria-hidden="true">↓</span></a></div><figure class="hero-object"><svg viewBox="0 0 800 840" role="img" aria-labelledby="hero-chair-title"><title id="hero-chair-title">Original dimensional illustration of the Still chair in natural oak with a woven seat</title><use href="#chair-art"/></svg><figcaption><span>The Still chair.</span><span>Oak, paper cord, a considered curve.</span></figcaption></figure><span class="hero-side-note">Honest materials. Familiar rituals.</span><div class="hero-bottom"><p>Made for a slower kind of everyday.</p><span>STILLFORM/Japandi</span></div></section>
+    <section class="opening-note"><span class="note-circle" aria-hidden="true"></span><p>Objects that do a little less.<br>And mean a little more.</p><div><p>A place for your first coffee. A seat at a familiar table. We imagine furniture that becomes part of the room, then part of your life.</p><p>Simple forms. Natural materials. Nothing to hurry past.</p></div></section>
+    <section class="objects-section" id="objects" aria-labelledby="objects-title"><div class="objects-header"><h2 id="objects-title">The everyday,<br>considered.</h2><p>Two pieces.<br>Room for possibility.</p></div><div class="object-workbench"><div class="object-display"><div class="display-top"><span data-object-kind>Seating / Still chair</span><span>Original design study</span></div><svg id="configured-object" viewBox="0 0 800 840" role="img" aria-labelledby="configured-title"><title id="configured-title">Still chair in natural oak</title><use href="#chair-art"/></svg><div class="display-bottom"><span class="finish-dot" aria-hidden="true"></span><span data-finish-caption>Natural oak / woven paper cord</span><span data-size-caption>W 46 × D 51 × H 78 cm</span></div></div><div class="object-controls"><div class="piece-selector" role="group" aria-label="Choose a furniture piece"><button type="button" data-piece="chair" aria-pressed="true"><span>Still chair</span><small>A seat, at ease.</small><b aria-hidden="true">↗</b></button><button type="button" data-piece="bench" aria-pressed="false"><span>Gather bench</span><small>A little room for company.</small><b aria-hidden="true">↗</b></button></div><div class="object-story" aria-live="polite" aria-atomic="true"><h3 data-object-title>A curve that<br>feels familiar.</h3><p data-object-copy>A generous back, a woven seat and enough detail to notice slowly. The Still chair brings a quiet warmth to the table.</p></div><fieldset class="finish-fieldset"><legend>Your finish <span data-finish-label>Natural oak</span></legend><div class="finish-options"><label><input type="radio" name="finish" value="oak" checked><span class="swatch swatch-oak"><i aria-hidden="true"></i><b>Oak</b></span></label><label><input type="radio" name="finish" value="walnut"><span class="swatch swatch-walnut"><i aria-hidden="true"></i><b>Walnut</b></span></label><label><input type="radio" name="finish" value="ash"><span class="swatch swatch-ash"><i aria-hidden="true"></i><b>Black ash</b></span></label></div></fieldset><dl class="object-specs"><div><dt>Materials</dt><dd data-object-material>Solid oak & woven paper cord</dd></div><div><dt>Dimensions</dt><dd data-object-size>46 × 51 × 78 cm</dd></div><div><dt>Sample price</dt><dd data-object-price>₱14,800</dd></div></dl><a href="#room" class="room-link">Imagine it in your room <span aria-hidden="true">↗</span></a><p class="sample-note">Original illustrative furniture. No products are offered for sale.</p></div></div></section>
+    <section class="materials-section" id="materials"><div class="material-heading"><p>From the material up.</p><h2>Time leaves<br>a good mark.</h2></div><div class="material-composition" aria-label="Original material studies"><div class="wood-study" role="img" aria-label="An original illustration of oak grain"><span>Oak / grain study</span><i></i><i></i><i></i><i></i><i></i></div><div class="cord-study" role="img" aria-label="An original illustration of woven paper cord"><span>Paper cord / woven study</span></div></div><div class="material-copy"><p>Wood with a visible grain. A weave you can feel. Materials that welcome the marks of a well-lived life.</p><p>Our imagined collection is built around the meeting of Japanese restraint and Scandinavian warmth. The form follows the way it feels to use.</p><a href="#room">Begin with your space <span aria-hidden="true">↗</span></a></div></section>
+    <section class="room-section" id="room" aria-labelledby="room-title"><div class="room-intro"><p>A small room study.</p><h2 id="room-title">Make room<br>for living.</h2><p>Try a piece, a finish and a little space around it. See how a thoughtful choice changes the room.</p></div><div class="room-planner"><form id="room-form"><div class="form-pair"><label for="room-piece">Your piece<select id="room-piece" name="piece"><option value="chair">Still chair</option><option value="bench">Gather bench</option></select></label><label for="room-finish">Your finish<select id="room-finish" name="finish"><option value="oak">Natural oak</option><option value="walnut">Warm walnut</option><option value="ash">Black ash</option></select></label></div><div class="quantity-control"><span>How many?</span><div><button type="button" data-quantity="minus" aria-label="Remove one piece">−</button><label class="sr-only" for="room-quantity">Number of pieces</label><input id="room-quantity" name="quantity" type="number" min="1" max="6" value="2" inputmode="numeric" required><button type="button" data-quantity="plus" aria-label="Add one piece">+</button></div></div><div class="room-width"><label for="room-width">Your room width<output for="room-width" id="room-width-value">3.6 m</output></label><input id="room-width" name="width" type="range" min="2.4" max="5.4" step="0.1" value="3.6"><div><span>A snug corner</span><span>Room to gather</span></div></div><div class="floor-study"><span>A sense of space.</span><svg viewBox="0 0 480 350" role="img" aria-labelledby="floor-title"><title id="floor-title">Illustrative floor plan with a table and two chairs in a 3.6 metre wide room, with an assumed depth of 3.2 metres</title><rect data-plan-room x="94" y="20" width="292" height="260" rx="1" fill="none" stroke="#a3af95"/><path data-plan-corners d="M94 240v40h40m252-220v220h-40" stroke="#757f6c" stroke-width="3" fill="none"/><rect data-plan-table x="191" y="118" width="98" height="65" rx="16" fill="#d6c3a6" stroke="#a28b68"/><g data-plan-pieces></g><path data-plan-measure d="M94 308h292m-292-5v10m292-10v10" stroke="#909987" stroke-width="1"/><text x="240" y="330" text-anchor="middle" font-family="Arial" font-size="11" fill="#6d7765" data-plan-width>3.6 m</text><text x="240" y="347" text-anchor="middle" font-family="Arial" font-size="9" fill="#8a947e">3.2 m room depth assumed / 120 × 80 cm table</text></svg><p id="space-note" role="status">Scale study with a 3.2 m room depth and a 120 × 80 cm table.</p></div><div class="room-estimate"><span>Illustrative piece total</span><strong data-room-total>₱29,600</strong></div><button type="submit" class="preview-button">Preview my room study <span aria-hidden="true">↗</span></button><p class="form-note">An illustrative plan. This does not place an order or send a request.</p></form></div></section>
+    <section class="last-note"><p>A good room begins with<br>the way you want to feel.</p><a href="/?concept=stillform#contact">Create a website with this direction <span aria-hidden="true">↗</span></a></section>
+    <section class="cu-section" data-od-id="stillform-spatial-living" aria-labelledby="cu-stillform-title">
+      <div class="cu-head">
+        <div>
+          <p class="cu-kicker">Spatial Living &amp; Joinery Study</p>
+          <h2 id="cu-stillform-title" class="cu-title">Timber grain, quiet shadow, and room to move.</h2>
+        </div>
+        <p class="cu-lead">Architectural dining and material details alongside live walkway clearance guidance synced to your room width and seating count above.</p>
+      </div>
+      <div class="cu-grid">
+        <article class="cu-card"><figure class="cu-figure"><div class="cu-media"><img src="/images/concept-upgrades/stillform-interior.webp" alt="Sunlit Japandi dining room with solid white-oak chairs and woven paper-cord bench" width="1440" height="960" loading="lazy" decoding="async"></div><figcaption class="cu-caption"><div class="cu-caption-meta"><span>Living Study</span><span>White Oak &amp; Limewash</span></div><h3>Morning Dining Composition</h3><p>Soft daylight across soap-finished white oak, woven Danish paper cord, and quiet limewash plaster.</p></figcaption></figure></article>
+        <article class="cu-card"><figure class="cu-figure"><div class="cu-media"><img src="/images/concept-upgrades/stillform-joinery.webp" alt="Macro craft study of mortise-and-tenon oak joinery, walnut dowel, charred ash, and paper cord" width="1440" height="960" loading="lazy" decoding="async"></div><figcaption class="cu-caption"><div class="cu-caption-meta"><span>Joinery Detail</span><span>Zero Metal Fasteners</span></div><h3>Mortise, Tenon &amp; Cord</h3><p>Pinned timber joints and natural paper cord selected to age gracefully over decades.</p></figcaption></figure></article>
+      </div>
+      <div class="cu-workbench">
+        <div>
+          <p class="cu-kicker">Synced to your room planner</p>
+          <h3 class="cu-panel-title">Live Spatial Proportion Guide</h3>
+          <p class="cu-panel-copy">Adjust your room width, piece count, or timber finish in the planner above to see real-time chair pull-out clearance and table balance.</p>
+        </div>
+        <div class="cu-panel" aria-live="polite">
+          <dl class="cu-specs">
+            <div><dt>Walkway Clearance</dt><dd id="cu-stillform-clearance">120 cm generous walkway</dd></div>
+            <div><dt>Seating Rhythm</dt><dd id="cu-stillform-rhythm">Intimate pair</dd></div>
+            <div><dt>Selected Finish</dt><dd id="cu-stillform-tone">Soap-finished white oak</dd></div>
+          </dl>
+          <a href="#room" class="cu-action">Adjust room dimensions ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><a href="#" class="footer-brand">stillform.</a><p>STILLFORM/Japandi<br>A fictional furniture studio, imagined by Vince Alvarez.<br>Original product and material illustrations.</p><a href="/#work">Return to the portfolio</a></footer>
+  <dialog id="room-dialog" aria-labelledby="room-dialog-title"><button class="dialog-close" type="button" aria-label="Close room study">Close <span aria-hidden="true">×</span></button><p>A little more considered.</p><h2 id="room-dialog-title">Your room,<br>taking shape.</h2><dl id="room-summary"></dl><p id="room-dialog-note"></p><p class="dialog-note">This is an original fictional furniture and room-planning concept. Measurements and prices are illustrative; a real room plan would need a measured drawing and access checks.</p><button class="dialog-done" type="button">Keep making room <span aria-hidden="true">↗</span></button></dialog>
+
+
+  <script>window.__CONCEPT_ORDER__=["aurel-house","opera-sol","northline","aeris","buddy-pantry","quest-mart","maison-vela","stillform","cherry-byte","raw-index","cipher-grid","afterhours"];window.__CONCEPT_TITLES__={"aurel-house":"Aurel House","opera-sol":"Opera Sol","northline":"Northline","aeris":"Aeris","buddy-pantry":"Buddy Pantry","quest-mart":"Quest Mart","maison-vela":"Maison Vela","stillform":"Stillform","cherry-byte":"Cherry Byte","raw-index":"Raw Index","cipher-grid":"Cipher Grid","afterhours":"Afterhours"};</script>
+  <script src="/assets/concept-hud.js" defer></script>
+  <script src="/assets/concept-upgrades.js" defer></script>
+</body>
+</html>

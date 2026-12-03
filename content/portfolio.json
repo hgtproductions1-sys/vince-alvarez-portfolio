@@ -1,0 +1,440 @@
+{
+  "site": {
+    "name": "Vince Elijah Alvarez",
+    "shortName": "Vince Alvarez",
+    "role": "Independent website designer",
+    "location": "Naga City, Philippines",
+    "availability": "Working worldwide",
+    "email": "caalnr13@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/vince-elijah-alvarez-a8b173421/",
+    "headline": "Your business. Its own website.",
+    "promise": "Thoughtful design. An affordable way to launch.",
+    "description": "Custom websites for small businesses, creators, and agents. Built to feel like you, easy to use, and delivered on a timeline we agree together.",
+    "portrait": "/images/vince-print.webp",
+    "originalPortrait": "/images/vince.png",
+    "portraitCutout": "/images/vince-portrait.webp"
+  },
+  "projects": [
+    {
+      "slug": "fitness-vault",
+      "title": "Fitness Vault",
+      "kind": "live",
+      "category": "Gym management platform",
+      "description": "Give the front desk a clearer working day.",
+      "image": "/images/fitness-dashboard.jpg",
+      "href": "/work/fitness-vault/",
+      "featured": true,
+      "year": 2026,
+      "color": "#C2D9B5",
+      "externalUrl": "https://fitnessvault.online/"
+    },
+    {
+      "slug": "the-faceless-prompts",
+      "title": "The Faceless Prompts",
+      "kind": "live",
+      "category": "Creator tools / Content platform",
+      "description": "Giving creators a place to begin.",
+      "image": "/images/faceless-site-preview.webp",
+      "href": "/work/the-faceless-prompts/",
+      "featured": true,
+      "year": 2026,
+      "color": "#DCC9B1",
+      "externalUrl": "https://thefacelessprompts.com/"
+    },
+    {
+      "slug": "aurel-house",
+      "title": "AUREL HOUSE/Neoclassical",
+      "kind": "concept",
+      "category": "Heritage boutique hotel",
+      "description": "A formal palazzo, a dimensional suite directory, and a considered stay planner.",
+      "image": "/images/concept-previews/aurel-house-1280.webp",
+      "href": "/concepts/aurel-house/",
+      "featured": true,
+      "year": 2026,
+      "color": "#D9D3BB"
+    },
+    {
+      "slug": "opera-sol",
+      "title": "OPERA SOL/Baroque",
+      "kind": "concept",
+      "category": "Celebrations & private dining",
+      "description": "A theatrical events house with an ornate playbill and a celebration planner.",
+      "image": "/images/concept-previews/opera-sol-1280.webp",
+      "href": "/concepts/opera-sol/",
+      "featured": false,
+      "year": 2026,
+      "color": "#C8AA6A"
+    },
+    {
+      "slug": "northline",
+      "title": "NORTHLINE/Aurora",
+      "kind": "concept",
+      "category": "Northern-lights expedition studio",
+      "description": "A polar horizon, a route atlas, and a journey planner shaped around the season.",
+      "image": "/images/concept-previews/northline-1280.webp",
+      "href": "/concepts/northline/",
+      "featured": true,
+      "year": 2026,
+      "color": "#88DCD2"
+    },
+    {
+      "slug": "aeris",
+      "title": "AERIS/Ethereal",
+      "kind": "concept",
+      "category": "Fragrance atelier",
+      "description": "Luminous glass, floating scent notes, and a personal fragrance discovery ritual.",
+      "image": "/images/concept-previews/aeris-1280.webp",
+      "href": "/concepts/aeris/",
+      "featured": false,
+      "year": 2026,
+      "color": "#C4CDF3"
+    },
+    {
+      "slug": "buddy-pantry",
+      "title": "BUDDY PANTRY/Anthropomorphic",
+      "kind": "concept",
+      "category": "Pet-food brand",
+      "description": "An expressive canine companion and a playful build-your-box shopping experience.",
+      "image": "/images/concept-previews/buddy-pantry-1280.webp",
+      "href": "/concepts/buddy-pantry/",
+      "featured": true,
+      "year": 2026,
+      "color": "#F4D642"
+    },
+    {
+      "slug": "quest-mart",
+      "title": "QUEST MART/Pixel Art",
+      "kind": "concept",
+      "category": "Indie games & collectibles",
+      "description": "A tiny pixel town with an explorable shop, item inspections, and a working backpack.",
+      "image": "/images/concept-previews/quest-mart-1280.webp",
+      "href": "/concepts/quest-mart/",
+      "featured": false,
+      "year": 2026,
+      "color": "#C2D6AB"
+    },
+    {
+      "slug": "maison-vela",
+      "title": "MAISON VELA/Luxury Typography",
+      "kind": "concept",
+      "category": "Jewellery atelier",
+      "description": "Sculptural platinum, expansive lettering, and an intimate collection discovery.",
+      "image": "/images/concept-previews/maison-vela-1280.webp",
+      "href": "/concepts/maison-vela/",
+      "featured": false,
+      "year": 2026,
+      "color": "#CBCBCB"
+    },
+    {
+      "slug": "stillform",
+      "title": "STILLFORM/Japandi",
+      "kind": "concept",
+      "category": "Furniture & spatial design",
+      "description": "Quiet material studies, dimensional furniture, and a room-planning experience.",
+      "image": "/images/concept-previews/stillform-1280.webp",
+      "href": "/concepts/stillform/",
+      "featured": false,
+      "year": 2026,
+      "color": "#C6B696"
+    },
+    {
+      "slug": "cherry-byte",
+      "title": "CHERRY BYTE/Y2K",
+      "kind": "concept",
+      "category": "Accessories & lifestyle shop",
+      "description": "A playful desktop shop with movable windows, original accessories, and a sample bag.",
+      "image": "/images/concept-previews/cherry-byte-1280.webp",
+      "href": "/concepts/cherry-byte/",
+      "featured": false,
+      "year": 2026,
+      "color": "#F3A4D4"
+    },
+    {
+      "slug": "raw-index",
+      "title": "RAW INDEX/Brutalism",
+      "kind": "concept",
+      "category": "Independent culture magazine",
+      "description": "An uncompromising red editorial wall with topic filters and an article reader.",
+      "image": "/images/concept-previews/raw-index-1280.webp",
+      "href": "/concepts/raw-index/",
+      "featured": false,
+      "year": 2026,
+      "color": "#F3432B"
+    },
+    {
+      "slug": "cipher-grid",
+      "title": "CIPHER GRID/Cybercore",
+      "kind": "concept",
+      "category": "Cybersecurity consultancy",
+      "description": "An interactive incident console that turns a security service into a working simulation.",
+      "image": "/images/concept-previews/cipher-grid-1280.webp",
+      "href": "/concepts/cipher-grid/",
+      "featured": false,
+      "year": 2026,
+      "color": "#AFE8F2"
+    },
+    {
+      "slug": "afterhours",
+      "title": "AFTERHOURS/Synthwave",
+      "kind": "concept",
+      "category": "Electronic music event",
+      "description": "A neon driving horizon, a live lineup explorer, and a personal event-pass planner.",
+      "image": "/images/concept-previews/afterhours-1280.webp",
+      "href": "/concepts/afterhours/",
+      "featured": true,
+      "year": 2026,
+      "color": "#DB6FCE"
+    }
+  ],
+  "services": [
+    {
+      "title": "Website Design & Build",
+      "description": "A custom website that makes your business easy to understand and contact.",
+      "deliverables": [
+        "Page design and responsive build",
+        "Clear navigation and contact flow"
+      ],
+      "inquiry": "A new website",
+      "action": "Plan my website"
+    },
+    {
+      "title": "Editable Websites / CMS",
+      "description": "Update articles, text and images without editing code.",
+      "deliverables": [
+        "A content structure that fits your site",
+        "Private editor setup and a handover walkthrough"
+      ],
+      "detail": "Optional, separately scoped. CMS hosting and ongoing costs depend on the setup.",
+      "inquiry": "Editable website / CMS",
+      "action": "Discuss an editable site"
+    },
+    {
+      "title": "SEO",
+      "description": "Give visitors and search engines clearer, better-structured pages.",
+      "deliverables": [
+        "Titles, descriptions, headings and internal links",
+        "Image descriptions, sitemap and relevant structured data"
+      ],
+      "detail": "Rankings, traffic and indexing are not guaranteed.",
+      "inquiry": "SEO",
+      "action": "Ask about SEO for your website"
+    },
+    {
+      "title": "WordPress Support",
+      "description": "Keep the WordPress site you already have useful and up to date.",
+      "deliverables": [
+        "Content updates and layout fixes",
+        "Theme/plugin maintenance, backup and quality checks"
+      ],
+      "detail": "Experience with ManageWP, Wordfence and website QA.",
+      "inquiry": "WordPress support",
+      "action": "Discuss my WordPress site"
+    }
+  ],
+  "process": [
+    {
+      "title": "Get the brief right.",
+      "description": "Your business, your goals, your audience. We map the pages and agree on the delivery timeline."
+    },
+    {
+      "title": "Build. Review. Refine.",
+      "description": "You see a working website early. We focus feedback and polish the details together."
+    },
+    {
+      "title": "Launch with confidence.",
+      "description": "Mobile checks, working links, final content, and a clear handover. Ready for your next chapter."
+    }
+  ],
+  "about": {
+    "headline": "Web designer & WordPress specialist.",
+    "paragraphs": [
+      "I’m based in Naga City, Philippines. I build websites and help keep their content, layouts, and everyday updates in good shape.",
+      "My background in social media and customer support shapes how I work: clear communication, organized content, and careful checks before a page goes live."
+    ],
+    "experience": [
+      {
+        "value": "200+",
+        "label": "WordPress sites supported"
+      },
+      {
+        "value": "50+",
+        "label": "Websites created & configured"
+      }
+    ],
+    "context": "Experience at Clientverge · From supplied requirements",
+    "certificates": [
+      {
+        "title": "Working with the OpenAI API",
+        "issuer": "DataCamp",
+        "issued": "2026-11",
+        "credentialUrl": "https://www.datacamp.com/completed/statement-of-accomplishment/course/55a891f962c7b986d3b62ce74211e9597cfbd107",
+        "category": "course"
+      },
+      {
+        "title": "Building Scalable Agentic Systems",
+        "issuer": "DataCamp",
+        "issued": "2026-11",
+        "credentialUrl": "https://www.datacamp.com/completed/statement-of-accomplishment/course/9687670cadeac6047ecfe3482ad939fe08d580d0",
+        "category": "course"
+      },
+      {
+        "title": "Understanding Prompt Engineering",
+        "issuer": "DataCamp",
+        "issued": "2026-11",
+        "credentialUrl": "https://www.datacamp.com/completed/statement-of-accomplishment/course/162765b6c3dfb251b732241cf49685816c6bb3f0",
+        "category": "course"
+      },
+      {
+        "title": "Generative AI Concepts",
+        "issuer": "DataCamp",
+        "issued": "2026-11",
+        "credentialUrl": "https://www.datacamp.com/completed/statement-of-accomplishment/course/7d0c3915303842f26e128110f83d361e3d8b01dc",
+        "category": "course"
+      },
+      {
+        "title": "Large Language Models (LLMs) Concepts",
+        "issuer": "DataCamp",
+        "issued": "2026-11",
+        "credentialUrl": "https://www.datacamp.com/completed/statement-of-accomplishment/course/695f7c55662195e98146ee543390ead8f3bab21c",
+        "category": "course"
+      },
+      {
+        "title": "Claude 101",
+        "issuer": "DataCamp",
+        "issued": "2026-11",
+        "credentialUrl": "https://www.datacamp.com/completed/statement-of-accomplishment/course/f1e9ef900e3c11f86f1c61a959419c12a0e43443",
+        "category": "course"
+      },
+      {
+        "title": "Understanding Machine Learning",
+        "issuer": "DataCamp",
+        "issued": "2026-11",
+        "credentialUrl": "https://www.datacamp.com/completed/statement-of-accomplishment/course/1ca15b6179a23ddb58d7f44256721ca8261c895d",
+        "category": "course"
+      },
+      {
+        "title": "Understanding ChatGPT",
+        "issuer": "DataCamp",
+        "issued": "2026-11",
+        "credentialUrl": "https://www.datacamp.com/completed/statement-of-accomplishment/course/83eae441497f97ba0942fccf00105e534f38a932",
+        "category": "course"
+      },
+      {
+        "title": "Intermediate ChatGPT",
+        "issuer": "DataCamp",
+        "issued": "2026-11",
+        "credentialUrl": "https://www.datacamp.com/completed/statement-of-accomplishment/course/3f268cded2418a1b7dcd1de68a3a21c82d96e5e6",
+        "category": "course"
+      },
+      {
+        "title": "Introduction to ChatGPT",
+        "issuer": "DataCamp",
+        "issued": "2026-11",
+        "credentialUrl": "https://www.datacamp.com/completed/statement-of-accomplishment/course/0ec8c3e5cdbadd8adf3b3508b40c73490a58d189",
+        "category": "course"
+      },
+      {
+        "title": "Implementing AI Solutions in Business",
+        "issuer": "DataCamp",
+        "issued": "2026-11",
+        "credentialUrl": "https://www.datacamp.com/completed/statement-of-accomplishment/course/6059394b58c37050f67356aa5f85b3e9eaedb323",
+        "category": "course"
+      },
+      {
+        "title": "Generative AI for Business",
+        "issuer": "DataCamp",
+        "issued": "2026-11",
+        "credentialUrl": "https://www.datacamp.com/completed/statement-of-accomplishment/course/e2e9a5b29295078feb1112f8043ae97cdba871fd",
+        "category": "course"
+      },
+      {
+        "title": "Understanding Artificial Intelligence",
+        "issuer": "DataCamp",
+        "issued": "2026-11",
+        "credentialUrl": "https://www.datacamp.com/completed/statement-of-accomplishment/course/66776d753e5117ff5fd0fe4933a865ab70cfcb45",
+        "category": "course"
+      },
+      {
+        "title": "Introduction to AI Agents",
+        "issuer": "DataCamp",
+        "issued": "2026-11",
+        "credentialUrl": "https://www.datacamp.com/completed/statement-of-accomplishment/course/19e12289aab68c0ac9b384942c1c819f0f1c5d98",
+        "category": "course"
+      },
+      {
+        "title": "AI Ethics",
+        "issuer": "DataCamp",
+        "issued": "2026-11",
+        "credentialUrl": "https://www.datacamp.com/completed/statement-of-accomplishment/course/4deeb99df0f56482459818e71eb1eaf378cb2432",
+        "category": "course"
+      },
+      {
+        "title": "Certificate of Participation in Omnirush Agentic Buildathon 2026",
+        "issuer": "Unstop",
+        "issued": "2026-11",
+        "credentialUrl": "https://unstop.com/certificate-preview/4849ac5e-c55a-4cf6-b93d-c6ff7b41ff10",
+        "category": "participation"
+      },
+      {
+        "title": "EF SET English Certificate 72/100 (C2 Proficient)",
+        "issuer": "EF SET",
+        "issued": "2026-08",
+        "credentialUrl": "https://cert.efset.org/rf1Mr4",
+        "category": "language"
+      }
+    ]
+  },
+  "intro": {
+    "src": "/video/vince-portfolio-intro.mp4",
+    "poster": "/video/vince-portfolio-intro-poster.webp",
+    "captions": "/video/vince-portfolio-intro.vtt",
+    "duration": 45,
+    "description": "A 45-second look at how I design and build fast, converting websites for business owners, cafes, contractors and independent professionals.",
+    "credit": "45 seconds · Vince Alvarez voice · English captions",
+    "transcript": [
+      "Does your business need its first real website, or is an outdated page quietly costing you customers every single day?",
+      "I'm Vince Alvarez. I design and build fast, high-converting websites for business owners, cafes, contractors, property agents and independent professionals.",
+      "Clarity meets motion. From Northline and Maison Vela to tailored local platforms, every site looks incredible on mobile, explains your services in seconds, and turns visitors into inquiries.",
+      "No agency bloat, no tech headaches. Custom design and development, clear contact flows, first-year domain and hosting included, plus optional CMS and SEO.",
+      "Explore Selected Work right below, then send me your business type and goals through the contact form. Let's build a website that works as hard as you do."
+    ]
+  },
+  "faqs": [
+    {
+      "question": "How fast can you deliver my website?",
+      "answer": "It depends on the number of pages, features, and whether your content is ready. Send me your brief and I’ll propose a realistic timeline before we start. Focused scope and prompt feedback help us move quickly."
+    },
+    {
+      "question": "Do you build custom sites or WordPress?",
+      "answer": "Both. I can create a custom website or work with WordPress, depending on how you want to manage content and what your website needs to do."
+    },
+    {
+      "question": "Can I edit my website myself?",
+      "answer": "Yes. I can add a private editor where you create articles, edit text and images, save drafts, and preview before publishing. We’ll agree on the content you need to manage and choose a CMS that fits your site, with a walkthrough at handover."
+    },
+    {
+      "question": "Can you help with an existing website?",
+      "answer": "Yes. I can help with content updates, layout improvements, WordPress maintenance, and website quality checks. Share the URL and the changes you have in mind."
+    },
+    {
+      "question": "What do you need from me?",
+      "answer": "A short description of your business, your goals, examples you like, and any existing content or brand assets. We’ll work through the remaining details together."
+    },
+    {
+      "question": "Can I use my own domain name?",
+      "answer": "Yes. A custom domain is optional and quoted separately. Registration and annual renewal prices vary by the name, extension, availability, and registrar. I’ll confirm both costs before any purchase."
+    },
+    {
+      "question": "What about hosting and support?",
+      "answer": "For eligible static websites, I can include Cloudflare Pages setup, a free pages.dev website address, and 12 months of basic deployment assistance. Your hosting account stays in your name. Free-tier hosting is subject to provider terms and limits and may remain free after the first year. Content updates, new features, CMS services, and any paid upgrades are quoted separately."
+    },
+    {
+      "question": "Can you help people find my website?",
+      "answer": "Yes. SEO work can cover page titles, descriptions, heading structure, internal links, image descriptions, a sitemap, relevant structured data, and a technical review. Scope depends on your site. Search rankings and traffic are never guaranteed."
+    },
+    {
+      "question": "Are the concept projects real client work?",
+      "answer": "They’re original design studies for fictional businesses, made to show different approaches. Fitness Vault and The Faceless Prompts are my live personal projects."
+    }
+  ]
+}

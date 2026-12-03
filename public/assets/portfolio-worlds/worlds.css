@@ -1,0 +1,260 @@
+.portfolio-concept-world {
+  isolation: isolate;
+}
+
+.portfolio-world-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  mask-image: radial-gradient(ellipse 69% 76% at 71% 48%, #000 10%, transparent 100%);
+  transition: opacity 240ms ease;
+}
+
+.portfolio-world-backdrop > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.portfolio-concept-world[data-world-backdrop="ready"] > .portfolio-world-backdrop {
+  opacity: .16;
+}
+
+.portfolio-concept-world > main {
+  position: relative;
+  z-index: 1;
+}
+
+.portfolio-world-position {
+  position: relative;
+}
+
+.portfolio-world-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.portfolio-world-layer[data-world-active] {
+  opacity: 1;
+}
+
+.portfolio-world-layer > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+[data-world-fallback] {
+  transition: opacity 240ms ease;
+}
+
+:is([data-world-enhanced="ready"], [data-world-poster-ready]) > [data-world-fallback] {
+  opacity: 0 !important;
+}
+
+.portfolio-world-poster {
+  position: absolute;
+  inset: 7% 12% 10%;
+  width: 76%;
+  height: 83%;
+  object-fit: contain;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+[data-world-poster-ready]:not([data-world-enhanced="ready"]) > .portfolio-world-poster {
+  opacity: 1;
+}
+
+:is(.bottle-world, .hero-object)[data-world-placement] figcaption {
+  position: relative;
+  z-index: 2;
+}
+
+.portfolio-world-rotate {
+  position: absolute;
+  z-index: 5;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+}
+
+.portfolio-world-rotate[hidden] {
+  display: none;
+}
+
+.portfolio-world-rotate > button {
+  display: grid;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid #f7f2e449;
+  border-radius: 50%;
+  background: #211e23;
+  color: #fff8eb;
+  line-height: 1;
+  font: 600 16px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.portfolio-world-rotate > button:is(:hover, :focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+:is(
+    .hero-portico,
+    .suite-presentation,
+    .lead-visual
+  ) figure[data-world-enhanced="ready"],
+:is(
+    .theatre-arch,
+    .route-map,
+    .bottle-world,
+    .collection-stage,
+    .object-display,
+    .hero-object,
+    .scent-landscape,
+    .pixel-world,
+    .window-content,
+    .detail-art,
+    .dialog-art
+  )[data-world-enhanced="ready"] {
+  background: radial-gradient(ellipse at 48% 36%, #f4e3c433, transparent 65%);
+}
+
+:is(.bottle-world, .scent-landscape)[data-world-enhanced="ready"] .portfolio-world-layer {
+  border-radius: min(2vw, 14px);
+}
+
+.bottle-world[data-world-enhanced="ready"] :is(.mist, .scent-ring) {
+  opacity: 0;
+}
+
+:is([data-world-placement="raw-index"], [data-world-placement="northline"])[data-world-enhanced="ready"] .portfolio-world-layer {
+  opacity: .84;
+}
+
+[data-world-placement="buddy-pantry"] .portfolio-world-layer {
+  inset: auto 0 0 43%;
+  height: 46%;
+}
+
+[data-world-placement="buddy-pantry"].box-summary .portfolio-world-layer {
+  inset: 0 0 46% 30%;
+  height: auto;
+}
+
+:is([data-world-placement="opera-sol"].programme-border, [data-world-placement="cipher-grid"].response-console)
+  .portfolio-world-layer {
+  inset: 2% 0 0 40%;
+  mask-image: linear-gradient(90deg, transparent, #000 27%);
+}
+
+:is([data-world-placement="opera-sol"].programme-border, [data-world-placement="cipher-grid"].response-console)
+  .portfolio-world-layer[data-world-active] {
+  opacity: .32;
+}
+
+[data-world-placement="northline"].polar-landscape .portfolio-world-layer {
+  mask-image: linear-gradient(90deg, transparent 12%, #0003 29%, #000 64%);
+}
+
+[data-world-placement="afterhours"] .portfolio-world-layer {
+  inset: 6% 8% 38% 47%;
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+[data-world-placement="afterhours"] .portfolio-world-layer[data-world-active] {
+  opacity: .78;
+}
+
+[data-world-placement="afterhours"].frequency-art .portfolio-world-layer {
+  inset: 0;
+}
+
+:where([data-world-placement])
+  :is(.network-node, .scene-coordinate, .floating-note, .note-label, .type-sticker, .window-sticker,
+    .window-caption, .display-top, .display-bottom, .summary-mascot, .summary-price) {
+  z-index: 2;
+}
+
+.portfolio-route-world {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: radial-gradient(ellipse 66% 63% at 67% 44%, #000 22%, transparent 91%);
+}
+
+.portfolio-route-world > .portfolio-world-layer {
+  background: radial-gradient(ellipse at 69% 33%, #819eb333, transparent 60%);
+}
+
+.portfolio-route-world[data-world-backdrop="ready"] > .portfolio-world-layer {
+  opacity: .43;
+}
+
+:is(.case-study, .sample-page):has(> .portfolio-route-world) {
+  position: relative;
+  isolation: isolate;
+}
+
+:is(.case-study, .sample-page):has(> .portfolio-route-world) > :not(.portfolio-route-world) {
+  position: relative;
+  z-index: 2;
+}
+
+[data-world-placement="pantry-sample"] .portfolio-world-layer,
+[data-world-placement="index-sample"] .portfolio-world-layer {
+  inset: 0 0 0 auto;
+  width: min(38%, 260px);
+  opacity: 0;
+}
+
+[data-world-placement="pantry-sample"] .portfolio-world-layer[data-world-active],
+[data-world-placement="index-sample"] .portfolio-world-layer[data-world-active] {
+  opacity: .3;
+}
+
+@media (max-width: 650px) {
+  .portfolio-world-rotate {
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .portfolio-route-world[data-world-backdrop="ready"] > .portfolio-world-layer,
+  .portfolio-concept-world[data-world-backdrop="ready"] > .portfolio-world-backdrop {
+    opacity: .15;
+  }
+
+  [data-world-placement="stillform"].hero-object .portfolio-world-rotate {
+    right: max(12px, 12vw);
+  }
+
+  [data-world-placement="northline"].polar-landscape .portfolio-world-layer {
+    mask-image: linear-gradient(180deg, transparent 20%, #0005 40%, #000 69%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-world-layer,
+  .portfolio-world-backdrop,
+  .portfolio-world-poster,
+  [data-world-fallback] {
+    transition: none;
+  }
+}

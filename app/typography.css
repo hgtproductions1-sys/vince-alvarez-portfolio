@@ -1,0 +1,103 @@
+@font-face {
+  font-family: 'Oxanium';
+  src: url('/fonts/oxanium-latin-variable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --font-display: 'Oxanium', var(--sans);
+  --font-instrument: var(--font-geist-mono), 'Geist Mono', ui-monospace, Consolas, monospace;
+}
+
+.immersive-portfolio .immersive-dom h2,
+.case-study :is(.case-hero h1, .case-body h2, .case-cta h2) {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 650;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.immersive-portfolio .immersive-dom h2 em {
+  font-family: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+.immersive-portfolio .immersive-dom :is(
+  .production-title-link, .production-section-heading h3, .concept-copy h3,
+  .immersive-service h3, .operator-dossier h3, .work-catalog h3,
+  [id^='arsenal-title-']
+),
+.case-study .case-body :is(h3, h4) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -.022em;
+  text-wrap: balance;
+}
+
+.sample-page > header h1,
+.sample-concept-page > header h1 {
+  font-family: 'Barlow Semi Condensed', var(--sans);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -.024em;
+}
+
+header.site-header nav a {
+  font-family: 'Barlow Semi Condensed', var(--sans);
+  font-weight: 600;
+  letter-spacing: .025em;
+}
+
+body:has(.immersive-portfolio, .case-study) header.site-header nav a,
+.case-header > a,
+.immersive-portfolio .immersive-dom :is(.hero-actions .animated-button, .production-actions .animated-button, .concept-copy .animated-button, .immersive-contact .animated-button),
+.case-study .button {
+  font-family: var(--font-display);
+  font-weight: 650;
+  letter-spacing: .025em;
+}
+
+.immersive-portfolio .immersive-dom :is(.immersive-index, .hero-description-label, .hero-reel-duration),
+.case-header-index,
+.case-study :is(.section-kicker, .case-summary dt, .case-tags, figcaption) {
+  font-family: var(--font-instrument);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .07em;
+}
+
+.immersive-portfolio .immersive-dom .hero-description-label {
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.immersive-portfolio .immersive-dom .editorial-hero.hero-orbital .hero-promise {
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+}
+
+.case-study .case-hero h1 {
+  font-size: clamp(2.75rem, 9vw, 8rem);
+  line-height: 1.04;
+}
+
+.case-study .case-body :is(p, ul) {
+  max-width: 65ch;
+  font-size: clamp(1rem, .95rem + .2vw, 1.125rem);
+  line-height: 1.7;
+}
+
+.case-study .case-prose > a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 350px) {
+  body:has(.immersive-portfolio, .case-study) header.site-header nav a {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+}

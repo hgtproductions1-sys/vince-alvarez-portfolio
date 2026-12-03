@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-concept="cipher-grid">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="CIPHER GRID/Cybercore. An interactive fictional cybersecurity consultancy concept, built around a readable incident response simulation.">
+  <meta name="theme-color" content="#0c1c30"><title>CIPHER GRID/Cybercore</title>
+  <link rel="canonical" href="https://vincealvarez.site/concepts/cipher-grid/">
+  <script type="module" crossorigin src="/assets/ciphergrid-dQCJmFBw.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="/assets/concept-pagination-DA6efiHx.js">
+  <link rel="stylesheet" crossorigin href="/assets/concept-pagination-B5ATYpXn.css">
+  <link rel="stylesheet" crossorigin href="/assets/ciphergrid-wa9OCkI-.css">
+  <link rel="stylesheet" href="/assets/concept-hud.css">
+  <link rel="stylesheet" href="/assets/concept-upgrades.css">
+  <style id="cipher-polish">
+    .hero {
+      padding-top: clamp(20px, 3vh, 44px) !important;
+      padding-bottom: clamp(16px, 2.5vh, 32px) !important;
+    }
+    .availability {
+      color: #94a3b8 !important;
+      font-weight: 500 !important;
+    }
+    .hero-footnote p {
+      color: #94a3b8 !important;
+    }
+    .scene-coordinate {
+      color: #64748b !important;
+      font-weight: 600 !important;
+    }
+    .core-ring {
+      animation: radar-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite !important;
+      transform-origin: 352px 374px !important;
+    }
+    @keyframes radar-ping {
+      0% { r: 14px; opacity: 0.8; stroke: #38bdf8; }
+      100% { r: 36px; opacity: 0; stroke: #38bdf8; }
+    }
+    .action {
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .action-light:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 6px 24px rgba(56, 189, 248, 0.3) !important;
+    }
+    .network-node {
+      transition: all 0.2s ease !important;
+    }
+    .network-node:hover {
+      transform: translateY(-2px) !important;
+      border-color: #38bdf8 !important;
+    }
+    .response-stage {
+      transition: transform 0.25s ease, border-color 0.25s ease !important;
+    }
+    .response-stage:hover {
+      transform: translateY(-3px) !important;
+      border-color: #38bdf8 !important;
+    }
+    .service-tabs button {
+      transition: all 0.2s ease !important;
+    }
+    .service-tabs button:hover {
+      transform: translateX(4px) !important;
+      border-color: #38bdf8 !important;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <div class="concept-note"><span>Fictional cybersecurity concept by Vince Alvarez</span><div><button data-motion aria-pressed="false">Pause motion</button><a href="/#work">Back to portfolio ↗</a></div></div>
+  <header class="header">
+    <a class="brand" href="#" aria-label="Cipher Grid home"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M3 10 19 2l16 8v18l-16 8L3 28zM3 10l16 9 16-9M19 19v17M11 6l16 9v17"/></svg><span>CIPHER<br>GRID<span class="brand-plus">+</span></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="cipher-navigation" hidden>Menu <span aria-hidden="true">+</span></button>
+    <nav id="cipher-navigation" aria-label="Main navigation"><a href="#response">The response</a><a href="#expertise">Expertise</a><a href="#assessment">Plan your next move</a><a class="header-contact" href="/?concept=cipher-grid#contact">Build a site like this <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy"><div class="availability"><span aria-hidden="true"></span>Clarity under pressure.</div><h1 id="hero-title">Know your<br>next move.</h1><p>When the signal changes, your response shouldn’t be a guess. We help teams understand their exposure, prepare for incidents and recover with a plan.</p><a href="#response" class="action action-light"><span>Explore the response</span><span class="action-icon" aria-hidden="true">↓</span></a><div class="hero-footnote"><span class="cross" aria-hidden="true">+</span><p>Security made understandable.<br>Decisions made with context.</p></div></div>
+      <div class="network-console" data-network-stage="0">
+        <div class="console-top"><span>Network anatomy</span><span class="simulation-tag">Interactive simulation</span></div>
+        <div class="network-scene" role="group" aria-label="Simulated network. Select a node for its telemetry.">
+          <svg class="network-drawing" viewBox="0 0 720 540" aria-hidden="true">
+            <defs><pattern id="cipher-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="currentColor" opacity=".2"/></pattern><linearGradient id="cipher-plane" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#93edf1" stop-opacity=".1"/><stop offset="1" stop-color="#93edf1" stop-opacity="0"/></linearGradient></defs>
+            <rect width="720" height="540" fill="url(#cipher-dots)"/>
+            <g class="scene-plane"><path d="m58 339 315-176 290 164-313 176z" fill="url(#cipher-plane)"/><path d="m58 339 315-176 290 164-313 176zM58 350l292 164 313-176M58 361l292 164 313-176" class="plane-edge"/><g class="grid-lines"><path d="m110 310 291 164m-239-193 291 164m-238-193 290 164m-238-193 291 164m-238-193 291 164m-470-1 313-176m-264 204 313-176m-264 204 313-176m-264 204 313-176m-264 204 313-176"/></g></g>
+            <g class="network-links"><path class="network-link" d="M198 220v69l154 85 158-89v-56M352 374v-181M352 374l-77 44M352 374l130 73"/><path class="network-link packet-link" d="M198 220v69l154 85 158-89v-56M352 374v-181"/></g>
+            <g class="server server-left"><path class="server-top" d="m145 152 54-31 55 31-55 32z"/><path class="server-side" d="m145 152 54 32v100l-54-31z"/><path class="server-front" d="m199 184 55-32v101l-55 31z"/><path class="server-vents" d="m211 202 29-17m-29 32 29-17m-29 32 29-17"/><path class="server-light" d="m211 259 12-7"/></g>
+            <g class="server server-mid"><path class="server-top" d="m298 96 54-31 55 31-55 32z"/><path class="server-side" d="m298 96 54 32v101l-54-31z"/><path class="server-front" d="m352 128 55-32v101l-55 32z"/><path class="server-vents" d="m364 146 29-17m-29 32 29-17m-29 32 29-17"/><path class="server-light" d="m364 203 12-7"/></g>
+            <g class="server server-right"><path class="server-top" d="m456 157 54-31 55 31-55 32z"/><path class="server-side" d="m456 157 54 32v101l-54-31z"/><path class="server-front" d="m510 189 55-32v101l-55 32z"/><path class="server-vents" d="m522 207 29-17m-29 32 29-17m-29 32 29-17"/><path class="server-light" d="m522 264 12-7"/></g>
+            <g class="endpoint endpoint-left"><path d="m238 398 37-21 38 21-38 22zM238 398v10l37 22 38-22v-10M275 420v10"/></g><g class="endpoint endpoint-right"><path d="m446 426 37-21 38 21-38 22zM446 426v10l37 22 38-22v-10M483 448v10"/></g>
+            <g class="diagram-labels"><text x="43" y="95">TRUST BOUNDARY / A</text><path d="M43 110h70l30 30"/><text x="542" y="408">EDGE / B</text><path d="M541 415h70"/><text x="55" y="490">SIMULATED TOPOLOGY</text></g>
+            <circle class="core-ring" cx="352" cy="374" r="17"/><circle class="core-dot" cx="352" cy="374" r="5"/>
+          </svg>
+          <button class="network-node node-gateway" data-node="gateway" aria-pressed="false"><span class="node-dot" aria-hidden="true"></span><span>Gateway</span><span class="node-index">A.01</span></button>
+          <button class="network-node node-core" data-node="core" aria-pressed="true"><span class="node-dot" aria-hidden="true"></span><span>Core</span><span class="node-index">A.02</span></button>
+          <button class="network-node node-vault" data-node="vault" aria-pressed="false"><span class="node-dot" aria-hidden="true"></span><span>Vault</span><span class="node-index">A.03</span></button>
+          <div class="scene-coordinate" aria-hidden="true">x 0352<br>y 0374<br>z 0016</div>
+        </div>
+        <div class="telemetry"><div><span class="telemetry-label">Selected node</span><h2 data-node-title>Core / A.02</h2></div><p data-node-description>The internal application layer. Access is separated by role, with activity available for review.</p><div class="node-state"><span aria-hidden="true"></span><span data-node-status>Awaiting simulation</span></div></div>
+      </div>
+    </section>
+    <div class="principles-strip"><span>Map the exposure</span><span aria-hidden="true">+</span><span>Make a decision</span><span aria-hidden="true">+</span><span>Keep moving forward</span><span class="strip-end">CIPHER GRID/Cybercore</span></div>
+    <section class="response section" id="response" aria-labelledby="response-title">
+      <div class="section-heading"><div><p class="section-label">An incident is a sequence of decisions.</p><h2 id="response-title">From signal<br>to a clear response.</h2></div><p>Run a guided scenario to see how a response takes shape. Every event below is simulated; no system is scanned or connected.</p></div>
+      <div class="response-console">
+        <div class="scenario-header"><div><span class="scenario-indicator" aria-hidden="true"></span><span>Scenario: unusual access request</span></div><span data-scenario-time>Ready / 00:00</span></div>
+        <div class="response-stages" aria-label="Incident response stages"><div class="response-stage" data-stage="1"><span class="stage-number">01</span><h3>Identify</h3><p>Separate the unusual from the unknown.</p><span class="stage-state">Waiting</span></div><div class="response-stage" data-stage="2"><span class="stage-number">02</span><h3>Contain</h3><p>Limit access. Preserve the context.</p><span class="stage-state">Waiting</span></div><div class="response-stage" data-stage="3"><span class="stage-number">03</span><h3>Recover</h3><p>Restore carefully. Improve the plan.</p><span class="stage-state">Waiting</span></div></div>
+        <div class="response-details"><div class="event-log" role="status" aria-live="polite" aria-atomic="true"><p class="log-label">Response log</p><h3 data-event-title>Your team has a starting point.</h3><p data-event-copy>Begin the scenario, or step through each decision at your own pace.</p></div><div class="response-controls"><button class="action action-light" data-run><span>Run scenario</span><span class="action-icon" aria-hidden="true">▶</span></button><div><button class="quiet-button" data-step>Next step <span aria-hidden="true">↗</span></button><button class="quiet-button" data-reset>Reset <span aria-hidden="true">↺</span></button></div></div></div>
+      </div>
+      <p class="simulation-note">Demonstration only. This simplified scenario illustrates a service process and is not a security assessment.</p>
+    </section>
+    <section class="expertise section" id="expertise" aria-labelledby="expertise-title">
+      <div class="expertise-heading"><p class="section-label">Built around your next decision.</p><h2 id="expertise-title">A sharper picture.<br>A more useful plan.</h2></div>
+      <div class="service-workbench"><div class="service-tabs" role="tablist" aria-label="Consultancy services" aria-orientation="vertical"><button role="tab" id="tab-exposure" aria-controls="panel-exposure" aria-selected="true" data-service="exposure"><span>Exposure mapping</span><span aria-hidden="true">↗</span></button><button role="tab" id="tab-readiness" aria-controls="panel-readiness" aria-selected="false" tabindex="-1" data-service="readiness"><span>Response readiness</span><span aria-hidden="true">↗</span></button><button role="tab" id="tab-recovery" aria-controls="panel-recovery" aria-selected="false" tabindex="-1" data-service="recovery"><span>Recovery planning</span><span aria-hidden="true">↗</span></button></div>
+        <div class="service-panel" id="panel-exposure" role="tabpanel" aria-labelledby="tab-exposure" tabindex="0"><div class="service-symbol" aria-hidden="true"><span></span><span></span><span></span><i>+</i></div><div><p class="service-kicker">See the connections.</p><h3>Find the gaps<br>between systems.</h3><p>Understand what you have, who can reach it and where a single dependency could change the whole picture.</p><ul><li>Asset and access mapping</li><li>Dependency review</li><li>Prioritised next steps</li></ul><a href="#assessment" class="service-link">Build an exposure brief <span aria-hidden="true">↗</span></a></div></div>
+        <div class="service-panel" id="panel-readiness" role="tabpanel" aria-labelledby="tab-readiness" tabindex="0" hidden><div class="service-symbol readiness-symbol" aria-hidden="true"><span></span><span></span><span></span><i>+</i></div><div><p class="service-kicker">Rehearse the decisions.</p><h3>A calm response<br>starts earlier.</h3><p>Give the team a shared plan before an incident asks for one. Make ownership, escalation and communication clear.</p><ul><li>Response playbooks</li><li>Tabletop exercises</li><li>Roles and escalation paths</li></ul><a href="#assessment" class="service-link">Build a readiness brief <span aria-hidden="true">↗</span></a></div></div>
+        <div class="service-panel" id="panel-recovery" role="tabpanel" aria-labelledby="tab-recovery" tabindex="0" hidden><div class="service-symbol recovery-symbol" aria-hidden="true"><span></span><span></span><span></span><i>+</i></div><div><p class="service-kicker">Know what comes next.</p><h3>Restore the work.<br>Keep the learning.</h3><p>Map the order of recovery, the checks that matter and the changes that help the business return with more confidence.</p><ul><li>Recovery dependencies</li><li>Restore and validation plans</li><li>Post-incident learning</li></ul><a href="#assessment" class="service-link">Build a recovery brief <span aria-hidden="true">↗</span></a></div></div>
+      </div>
+    </section>
+    <section class="assessment section" id="assessment" aria-labelledby="assessment-title"><div class="assessment-intro"><p class="section-label">Give the next conversation a shape.</p><h2 id="assessment-title">Start with<br>what you know.</h2><p>Choose a focus and build a short project brief. It stays in your browser; this concept doesn’t submit your information.</p><div class="assessment-mark" aria-hidden="true">[<span>+</span>]</div></div><div class="brief-workbench"><form data-brief-form><label for="brief-focus">What needs attention?</label><select id="brief-focus" name="focus"><option value="exposure">Understanding our exposure</option><option value="readiness">Preparing our incident response</option><option value="recovery">Planning a reliable recovery</option></select><label for="brief-environment">Where does your team work?</label><select id="brief-environment" name="environment"><option value="cloud">Mainly in the cloud</option><option value="hybrid">Across cloud and on-site systems</option><option value="onsite">Mainly on-site</option></select><label for="brief-size">How large is the team?</label><select id="brief-size" name="size"><option value="small">1–25 people</option><option value="medium">26–100 people</option><option value="large">More than 100 people</option></select><button class="action action-dark" type="submit"><span>Build my brief</span><span class="action-icon" aria-hidden="true">↗</span></button></form><div class="brief-result" data-brief-result hidden><div class="brief-result-heading"><span>Your starting brief</span><button data-copy type="button">Copy brief <span aria-hidden="true">⧉</span></button></div><pre data-brief-text tabindex="0" aria-label="Generated assessment brief"></pre><p data-copy-status role="status">Ready to copy. No information has been sent.</p></div></div></section>
+    <section class="closing"><div class="closing-bracket" aria-hidden="true">[</div><div><p>Make the complex feel clear.</p><h2>Your next move<br>starts with a conversation.</h2><a href="/?concept=cipher-grid#contact" class="action action-light"><span>Create a site with this direction</span><span class="action-icon" aria-hidden="true">↗</span></a></div><span class="closing-cross" aria-hidden="true">+</span></section>
+    <section class="cu-section" data-od-id="cipher-grid-architecture" aria-labelledby="cu-cipher-title">
+      <div class="cu-head">
+        <div>
+          <p class="cu-kicker">Command Architecture &amp; Hardware Assurance</p>
+          <h2 id="cu-cipher-title" class="cu-title">Physical custody meets live topology.</h2>
+        </div>
+        <p class="cu-lead">From isolated operations rooms to HSM key vaults, inspect how boundary controls align across every layer of a resilient stack.</p>
+      </div>
+      <div class="cu-grid">
+        <article class="cu-card"><figure class="cu-figure"><div class="cu-media"><img src="/images/concept-upgrades/cipher-grid-soc.webp" alt="Dark obsidian cybersecurity operations briefing room with smoked glass tactical table displaying cyan vectors" width="1440" height="960" loading="lazy" decoding="async"></div><figcaption class="cu-caption"><div class="cu-caption-meta"><span>LAYER A.01–A.02</span><span>OPERATIONS</span></div><h3>Tactical Response Room</h3><p>Clean network visualization tables designed for calm cross-team triage under pressure.</p></figcaption></figure></article>
+        <article class="cu-card"><figure class="cu-figure"><div class="cu-media"><img src="/images/concept-upgrades/cipher-grid-vault.webp" alt="Anodized dark aluminum cryptographic server rack module with fiber-optic cables and cyan status LEDs" width="1440" height="960" loading="lazy" decoding="async"></div><figcaption class="cu-caption"><div class="cu-caption-meta"><span>LAYER A.03</span><span>CUSTODY</span></div><h3>Air-Gapped Key Vault</h3><p>Precision hardware isolation and dual-operator quorum for high-sensitivity signing keys.</p></figcaption></figure></article>
+      </div>
+      <div class="cu-workbench" id="cu-cipher-feed">
+        <div class="cu-tabs" role="group" aria-label="Select network node telemetry">
+          <button type="button" class="cu-tab" data-cu-choice="gateway" aria-pressed="true"><span><strong>A.01 · Edge Gateway</strong><small>Ingress filtering &amp; mTLS</small></span><span aria-hidden="true">↗</span></button>
+          <button type="button" class="cu-tab" data-cu-choice="core" aria-pressed="false"><span><strong>A.02 · Core Layer</strong><small>Role separation &amp; containment</small></span><span aria-hidden="true">↗</span></button>
+          <button type="button" class="cu-tab" data-cu-choice="vault" aria-pressed="false"><span><strong>A.03 · Key Vault</strong><small>Air-gapped HSM custody</small></span><span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="cu-panel" aria-live="polite">
+          <h3 class="cu-panel-title" data-cu-title>Edge Gateway (A.01) — Ingress Filtering Active</h3>
+          <p class="cu-panel-copy" data-cu-copy>Mutual TLS handshakes verified at perimeter edge. Rate thresholds and anomalous ASN headers isolated before core routing.</p>
+          <dl class="cu-specs">
+            <div><dt>Handshake</dt><dd data-cu-spec="0">mTLS 1.3 Enforced</dd></div>
+            <div><dt>Latency</dt><dd data-cu-spec="1">0.4 ms Edge Overhead</dd></div>
+            <div><dt>Policy</dt><dd data-cu-spec="2">Zero Trust Boundary</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><a class="footer-brand" href="#">CIPHER GRID<span>+</span></a><p>A fictional security consultancy.<br>Original concept by Vince Alvarez.</p><a href="/#work">Back to the portfolio ↗</a><span>CIPHER GRID/Cybercore</span></footer>
+  <script>window.__CONCEPT_ORDER__=["aurel-house","opera-sol","northline","aeris","buddy-pantry","quest-mart","maison-vela","stillform","cherry-byte","raw-index","cipher-grid","afterhours"];window.__CONCEPT_TITLES__={"aurel-house":"Aurel House","opera-sol":"Opera Sol","northline":"Northline","aeris":"Aeris","buddy-pantry":"Buddy Pantry","quest-mart":"Quest Mart","maison-vela":"Maison Vela","stillform":"Stillform","cherry-byte":"Cherry Byte","raw-index":"Raw Index","cipher-grid":"Cipher Grid","afterhours":"Afterhours"};</script>
+  <script src="/assets/concept-hud.js" defer></script>
+  <script src="/assets/concept-upgrades.js" defer></script>
+</body></html>

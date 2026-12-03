@@ -1,0 +1,1315 @@
+/* The scene is continuous; the interface gives it a precise, readable frame. */
+html[data-immersive]{--ink:#06070a;--paper:#f8fafc;--cobalt:#38bdf8;--blue-pale:#7fc4e8;color-scheme:dark;scroll-padding-top:96px;overflow-x:clip}
+html[data-immersive] body{background:#06070a;color:#f8fafc;overflow-x:clip}
+html[data-immersive] .site-header{background:transparent;border-bottom:0;z-index:30}
+@media (max-width:767px){html[data-immersive] .site-header{gap:10px;max-width:100%;overflow-x:clip}html[data-immersive] .site-header .brand{flex-shrink:1;min-width:0}html[data-immersive] .site-header nav{gap:12px;min-width:0}}
+html[data-immersive] .brand>span>span,html[data-immersive] .header-location{color:#94a3b8}
+html[data-immersive] .effects-panel{background:rgba(14,17,24,.96);color:#f8fafc;border:1px solid #ffffff1c;border-top-color:#ffffff30;box-shadow:0 20px 70px #0008;backdrop-filter:blur(20px) saturate(140%)}
+html[data-immersive] .effects-panel button{border-color:#ffffff1a}
+html[data-immersive] .effects-panel p{color:#94a3b8}
+html[data-immersive] .sound-toggle{color:#f8fafc}
+html[data-immersive] .skip-link{background:#f8fafc;color:#06070a}
+.immersive-portfolio{--void:#06070a;--glass:rgba(14,17,24,.55);--silver:#94a3b8;--slate:#7c8aa1;--specular:rgba(255,255,255,.08);--cyan:#38bdf8;--indigo:#2f7fb8;--violet:#c9793f;--amber:#f59e0b;--paper:#f8fafc;--ink:#06070a;--cobalt:#38bdf8;--mono:var(--font-geist-mono,'Geist Mono'),ui-monospace,SFMono-Regular,Consolas,monospace;--act-space:clamp(88px,10vw,160px);position:relative;isolation:isolate;color:var(--paper);background:transparent}
+.immersive-portfolio::before{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(90deg,transparent calc(25% - .5px),#ffffff07 25%,transparent calc(25% + .5px)),linear-gradient(90deg,transparent calc(50% - .5px),#ffffff07 50%,transparent calc(50% + .5px)),linear-gradient(90deg,transparent calc(75% - .5px),#ffffff07 75%,transparent calc(75% + .5px));mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.scene-canvas-host{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 70% 33%,#2f7fb812,transparent 56%),radial-gradient(ellipse at 18% 78%,#38bdf80b,transparent 45%),#06070a}
+.scene-canvas-host>div,.scene-canvas-host canvas{width:100%!important;height:100%!important;display:block;position:absolute;inset:0;pointer-events:none}
+.immersive-dom{position:relative;z-index:10}
+.immersive-scene-canvas{overflow:hidden;background:radial-gradient(ellipse at 70% 33%,#2f7fb810,transparent 56%),#06070a}
+.immersive-scene-canvas>div,.immersive-scene-canvas canvas{width:100%!important;height:100%!important;pointer-events:none}
+.immersive-scene-static{position:absolute;inset:12% 15%;background:radial-gradient(ellipse at 65% 40%,#38bdf80c,transparent 58%)}
+html[data-immersive-scene=ready][data-immersive-portrait=ready]:not([data-motion=paused]) .immersive-portrait-wrap .portrait-poster{opacity:0}
+.immersive-portrait-wrap .portrait-hint-live,.immersive-portrait-wrap .portrait-controls{display:none}
+html[data-immersive-scene=ready][data-immersive-portrait=ready]:not([data-motion=paused]) .immersive-portrait-wrap .portrait-hint-live{display:inline}
+html[data-immersive-scene=ready][data-immersive-portrait=ready]:not([data-motion=paused]) .immersive-portrait-wrap .portrait-controls{display:flex}
+html[data-immersive-scene=ready][data-immersive-portrait=ready]:not([data-motion=paused]) .immersive-portrait-wrap .portrait-hint-still{display:none}
+.immersive-portrait-wrap .portrait-poster{transition:opacity .3s}
+.immersive-act-nav a{position:relative}
+.immersive-act-nav a>b{position:absolute;right:48px;opacity:0;pointer-events:none;white-space:nowrap;font-size:10px;font-weight:400;background:#0e1118ed;padding:8px 12px;border:1px solid #ffffff20;transition:opacity .2s}
+.immersive-act-nav a:is(:hover,:focus-visible)>b{opacity:1}
+.immersive-act-nav .immersive-telemetry{position:absolute;inset:calc(100% + 13px) 0 auto;display:grid;justify-items:center;gap:3px;padding:6px 0;border:1px solid #233d52;border-radius:7px;background:#080f1af2;pointer-events:none;color:#a5b7cd;font:8px/1.25 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .2s ease}
+.immersive-act-nav .immersive-telemetry[data-visible=true]{opacity:1;visibility:visible}
+.immersive-act-nav .immersive-telemetry b{font-weight:500;color:#d5e5fa}
+.immersive-act-nav .telemetry-velocity{font-size:7px}
+.immersive-portfolio .immersive-progress{left:0!important;right:0;bottom:0;height:2px;display:block;background:#ffffff0a}
+.immersive-portfolio .immersive-progress::before{display:none!important}
+.immersive-portfolio .immersive-progress>span{display:block;width:100%;height:100%;background:#38bdf8;transform:scaleX(0);transform-origin:0 50%}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.immersive-act{position:relative;padding:var(--act-space) var(--gutter);scroll-margin-top:35px}
+/* THE CONTAINER.
+   Every act's content sits on one .wrap, so the page has a single
+   left and right margin at every width instead of each section
+   choosing its own. The act section carries the gutter and the wrap
+   fills that content box, so naming the container changes no
+   rendered edge. */
+
+.immersive-act>.wrap{width:100%;margin:0;padding:0}
+.immersive-work>.wrap{width:100%;margin:0;padding:0}
+.immersive-portfolio :is(h2,h3,h4){font-family:var(--sans);font-style:normal;font-weight:500}
+.immersive-portfolio h2{font-size:clamp(44px,6.5vw,96px);line-height:.95;letter-spacing:-.055em}
+.immersive-portfolio h3{letter-spacing:-.045em}
+.immersive-portfolio p{max-width:65ch}
+.immersive-portfolio :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--cyan);outline-offset:6px}
+.immersive-portfolio :is(ul,ol){padding-left:0;list-style:none}
+.immersive-index{display:flex;align-items:center;gap:22px;font-family:var(--mono);font-size:10px;line-height:1.65;letter-spacing:-.025em;color:var(--silver);font-variant-numeric:tabular-nums;margin-bottom:30px}
+.immersive-index>span:first-child{color:var(--cyan)}
+.immersive-index>i{font-style:normal;margin-left:auto;font-size:16px;color:#78869e}
+.immersive-act-heading{margin-bottom:60px}
+.immersive-act-heading>div{display:grid;grid-template-columns:calc(7 * var(--col) + 6 * var(--gutter)) calc(5 * var(--col) + 4 * var(--gutter));align-items:end;gap:var(--gutter)}
+.immersive-act-heading>div>p{font-size:13px;line-height:1.9;color:var(--silver);padding-bottom:5px;max-width:42ch}
+.immersive-meta{font-family:var(--mono);font-size:9px;line-height:1.8;color:var(--slate);font-variant-numeric:tabular-nums}
+.immersive-section-heading{display:grid;grid-template-columns:calc(7 * var(--col) + 6 * var(--gutter)) calc(5 * var(--col) + 4 * var(--gutter));align-items:end;gap:var(--gutter);margin-bottom:45px}
+.immersive-section-heading>.immersive-meta{grid-column:1/-1;color:var(--silver)}
+.immersive-section-heading>p:last-child{font-size:13px;line-height:1.9;color:var(--silver);padding-bottom:5px}
+.immersive-section-heading h2 em{font-family:var(--sans);font-style:normal;font-weight:500;color:#d7e2ef}
+.immersive-text-link{display:inline-flex;justify-content:space-between;align-items:center;gap:35px;min-height:44px;padding:8px 0;border-bottom:1px solid #38bdf84d;font-size:11px;color:var(--cyan)}
+.immersive-text-link>span{font-size:18px}
+/* The telemetry strip is fixed chrome at the bottom left. The reading
+   column must never run under it, and the strip must never compete with
+   type - so it carries its own ground. */
+.immersive-progress{position:fixed;bottom:30px;left:var(--gutter);z-index:35;pointer-events:none;display:flex;align-items:center;gap:16px;font-family:var(--mono);font-size:9px;color:var(--silver);font-variant-numeric:tabular-nums}
+.immersive-progress::before{content:'';position:absolute;inset:-16px -26px -16px -20px;z-index:-1;pointer-events:none;
+  background:radial-gradient(70% 150% at 26% 50%,rgba(6,7,10,.97) 0%,rgba(6,7,10,.88) 42%,rgba(6,7,10,.55) 68%,transparent 86%)}
+.immersive-progress::before{content:'';display:block;width:30px;height:1px;background:#38bdf880}
+.immersive-act-nav{position:fixed;right:24px;top:50%;translate:0 -50%;z-index:35;display:flex;flex-direction:column;gap:6px}
+.immersive-act-nav a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;font-family:var(--mono);font-size:9px;color:#94a3b8;border:1px solid transparent;border-radius:50%}
+.immersive-act-nav a[aria-current],.immersive-act-nav a:hover{border-color:#38bdf850;color:var(--cyan);background:#0e1118aa}
+/* Act I retains the original portrait, name, and controls in the shared scene. */
+.immersive-portfolio .portrait-hero{background:transparent;min-height:calc(100svh - 116px);overflow:visible}
+.immersive-portfolio .portrait-hero .hero-intro,.immersive-portfolio .hero-role,.immersive-portfolio .portrait-hero .hero-foot>p{color:var(--silver)}
+.immersive-portfolio .portrait-hero .hero-name{font-family:var(--serif);font-style:italic;font-weight:500}
+.immersive-portfolio .hero-contact-link{border-color:#ffffff40;color:#cbd5e1}
+.immersive-portfolio .hero-work-link>span{background:#38bdf8;color:#06070a}
+.immersive-portfolio .hero-copy{pointer-events:auto}
+.immersive-portfolio .hero-copy a{position:relative;z-index:2}
+.immersive-portfolio .hero-promise-accent{color:#f8fafc}
+.immersive-portfolio .portrait-caption,.immersive-portfolio .portrait-hint{color:var(--slate)}
+/* Act II. Native stacked content becomes a focal Z-space corridor only at runtime. */
+.capability-pin{position:relative}
+.capability-corridor{display:grid;grid-template-columns:1fr;gap:24px;perspective:1200px;perspective-origin:50% 50%;position:relative}
+.capability-card{position:var(--card-position,relative);width:min(100%,820px);margin:0 auto;padding:30px 34px 25px;border:1px solid #ffffff17;border-top-color:#ffffff35;background:rgba(14,17,24,.84);box-shadow:0 35px 80px #0003;backdrop-filter:blur(20px) saturate(140%);transform-origin:50% 50%;backface-visibility:hidden;border-radius:4px;scroll-margin-top:100px}
+.capability-card::before{content:'+';position:absolute;top:-10px;left:-5px;font-family:var(--mono);font-size:16px;color:#38bdf88f}
+.capability-card-top{display:flex;justify-content:space-between;gap:20px;font-family:var(--mono);font-size:8px;line-height:1.7;color:var(--silver);font-variant-numeric:tabular-nums;margin-bottom:22px}
+.capability-card-top>span:last-child{color:var(--cyan);white-space:nowrap}
+.capability-card-copy{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.capability-card h3{font-size:clamp(28px,3vw,44px);line-height:1.05;max-width:13ch}
+.capability-card-copy>p{font-size:12px;line-height:1.85;color:#a5b1c3}
+.capability-tools{display:flex;flex-wrap:wrap;gap:8px 20px;margin:21px 0 16px;font-size:9px;color:#cbd5e1}
+.capability-tools li::before{content:'+';margin-right:6px;color:var(--cyan)}
+.capability-note{font-size:9px;line-height:1.7;color:var(--slate);padding-top:14px;border-top:1px solid #ffffff0d}
+.capability-card-1{border-top-color:#2f7fb870}
+.capability-card-1 .capability-card-top>span:last-child,.capability-card-1 .capability-tools li::before{color:#7fc4e8}
+.capability-card-2{border-top-color:#a855f170}
+.capability-card-2 .capability-card-top>span:last-child,.capability-card-2 .capability-tools li::before{color:#e0a371}
+.capability-diagram{position:relative;height:116px;margin:25px 0 0;color:#78869e;display:flex;align-items:center;justify-content:center;gap:30px}
+.capability-diagram-interface>div{position:relative;width:40%;height:100%;border:1px solid #38bdf830;padding:12px 17px;background:#38bdf804}
+.capability-diagram-interface>div>span{display:block;font-family:var(--mono);font-size:7px;color:#94a3b8}
+.capability-diagram-interface>div>b{position:absolute;right:14px;top:10px;font-family:var(--mono);font-size:12px;font-weight:400;color:#38bdf8}
+.capability-diagram-interface i{display:block;margin-top:11px;height:4px;width:75%;background:#38bdf82d}
+.capability-diagram-interface i+i{width:50%;margin-top:8px}
+.capability-diagram-interface small{display:block;font-family:var(--mono);font-size:8px;margin-top:36px;color:#78869e}
+.diagram-connection{font-size:25px;font-weight:300;color:#38bdf8a8}
+.diagram-network-hub{width:58px;height:58px;border:1px solid #2f7fb880;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:27px;color:#c7d2fe;position:absolute;top:0;left:calc(50% - 29px);background:#111524;z-index:1}
+.diagram-network-hub>span{position:absolute;left:72px;top:18px;white-space:nowrap;font-family:var(--mono);font-size:7px;color:#94a3b8}
+.diagram-network-nodes{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;gap:20px;z-index:1}
+.diagram-network-nodes span{font-family:var(--mono);font-size:8px;padding:7px 22px;border:1px solid #2f7fb83b;background:#101420;color:#7fc4e8}
+.capability-diagram-network svg{position:absolute;inset:10px 0;width:100%;height:calc(100% - 20px);fill:none;stroke:#2f7fb84a;stroke-width:1}
+.capability-diagram-media>div{width:42%;height:100%;border:1px solid #a855f133;background:#c9793f04;padding:12px 16px;position:relative}
+.capability-diagram-media small{font-family:var(--mono);font-size:7px;display:block;color:#94a3b8}
+.capability-diagram-media b{font-family:var(--sans);font-size:18px;line-height:1.05;font-weight:400;display:block;margin-top:15px;letter-spacing:-.04em;color:#8fc4e6}
+.capability-diagram-media i{position:absolute;top:18px;right:18px;width:4px;height:4px;border-radius:50%;background:#c084fc;box-shadow:0 0 15px #c9793f50}
+.diagram-media-frame{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(125deg,#c9793f0c,#38bdf808)!important}
+.diagram-media-frame>span{font-size:27px;align-self:center;color:#8fc4e6;line-height:1;margin-top:7px}
+.capability-diagram-media .diagram-connection{color:#c084fc}
+.corridor-navigation{display:flex;gap:24px;border-top:1px solid #ffffff14;margin-top:35px}
+.corridor-navigation a{flex:1;display:flex;align-items:center;gap:15px;min-height:50px;padding:8px 0;font-size:10px;color:#94a3b8;border-bottom:1px solid #ffffff0d}
+.corridor-navigation a>span{font-family:var(--mono);font-size:8px;color:#78869e}
+.corridor-navigation a>i{font-size:18px;font-style:normal;margin-left:auto;color:var(--cyan)}
+.corridor-navigation a[aria-current],.corridor-navigation a:hover{color:#f8fafc;border-color:#38bdf8}
+.immersive-capabilities[data-corridor-enhanced=true] .capability-corridor,
+.immersive-portfolio .immersive-capabilities[data-corridor-enhanced=true] .capability-corridor{
+  display:block;
+  height:clamp(330px,46svh,470px);
+  transform-style:preserve-3d;
+  perspective:1200px;
+}
+.immersive-capabilities[data-corridor-enhanced=true] .capability-card{--card-position:absolute;position:absolute;inset:0;margin:auto;width:min(66vw,820px);height:max-content}
+/* Act III. All project links remain real anchors in both layouts. */
+/* The card row reaches the bottom of the viewport, where the fixed
+   telemetry strip lives, so the section reserves that space. */
+.immersive-work{position:relative;padding:var(--act-space) var(--gutter) calc(var(--act-space) + 72px);overflow:clip}
+.immersive-work-viewport{position:relative;overflow:visible;margin-top:50px;perspective:1300px}
+.immersive-work-track{display:grid;grid-template-columns:1fr;gap:60px}
+
+/* The production track is a horizontal filmstrip driven by GSAP. The panels
+   get real width so they read as objects on a rail, but the viewport clips
+   them so the page itself never gains a horizontal scrollbar. */
+.upgraded-work .immersive-work-viewport{
+  overflow: hidden;
+  padding-bottom: 10px;
+}
+.upgraded-work .immersive-work-track{
+  grid-auto-flow: column;
+  grid-auto-columns: min(72vw, 940px);
+  grid-template-columns: none;
+  gap: 40px;
+  width: max-content;
+  will-change: transform;
+}
+.upgraded-work .production-project{width:100%}
+
+/* The cards themselves sit inside the clip, so their edges stay crisp. */
+.upgraded-work .immersive-project-image{
+  box-shadow: 0 40px 110px #0007, 0 0 0 1px rgba(255,255,255,.05) inset;
+}
+.immersive-project{min-width:0;position:relative;transform-style:preserve-3d;/* The card enters from the depth, so it must shrink toward its own
+   centre - otherwise the scale pushes it off the container's left
+   line by 15.8px and every card in the rail sits off the grid. */
+  transform-origin:50% 50%}
+.immersive-project [data-work-tilt]{position:relative;transform-style:preserve-3d;min-width:0;max-width:100%}
+.immersive-project-image{position:relative;display:block;aspect-ratio:1.7;overflow:hidden;border:1px solid #ffffff25;border-top-color:#ffffff45;border-radius:4px;background:#0e1118;box-shadow:0 30px 80px #0004;isolation:isolate}
+.immersive-project-image::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#ffffff08,transparent 40%,#00000020);border:1px solid #ffffff07}
+.immersive-project-image>img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transform-origin:50% 50%;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+html[data-motion=enabled] .immersive-project-image:is(:hover,:focus-visible)>img{transform:scale(1.025)}
+.project-image-rgb{position:absolute;inset:0;background-position:50% 0;background-size:cover;mix-blend-mode:screen;opacity:0;pointer-events:none}
+html[data-motion=enabled] .immersive-project-image:is(:hover,:focus-visible)>.project-image-rgb{opacity:.13;transform:translate3d(3px,-1px,0)}
+html[data-motion=enabled] .immersive-project-image:is(:hover,:focus-visible)>img{filter:var(--project-refraction)}
+.project-open-mark{position:absolute;right:22px;top:22px;width:46px;height:46px;display:grid;place-items:center;background:#f8fafc;color:#06070a;font-size:23px;border-radius:50%;z-index:2}
+.immersive-project-copy{display:grid;grid-template-columns:1fr auto;gap:18px 30px;padding-top:24px}
+.immersive-project-copy h3{font-size:clamp(25px,3vw,45px);line-height:1.08;max-width:23ch}
+.immersive-project-copy h3 a{display:inline-flex;gap:18px;align-items:center;min-height:50px}
+.immersive-project-copy h3 a span{color:var(--cyan);font-size:.6em}
+.immersive-project-copy p{font-size:12px;line-height:1.8;color:var(--silver);max-width:54ch}
+.immersive-project-copy small,.immersive-project-copy>span{font-family:var(--mono);font-size:8px;color:var(--slate);font-variant-numeric:tabular-nums}
+.immersive-project-copy>a{font-size:11px;color:var(--cyan);display:inline-flex;gap:12px;align-items:center;border-bottom:1px solid #38bdf84d;min-height:50px;justify-self:end}
+.immersive-work-nav{display:flex;gap:22px;margin-top:28px;border-top:1px solid #ffffff16;flex-wrap:wrap}
+.immersive-work-nav a{display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 0;color:var(--silver);font-size:10px;flex:1}
+.immersive-work-nav a[aria-current],.immersive-work-nav a:hover{color:var(--cyan)}
+.immersive-work-nav a span{font-family:var(--mono);font-size:8px;color:var(--slate)}
+.immersive-work[data-work-enhanced=true] .immersive-work-viewport{overflow:hidden;margin-left:calc(var(--gutter) * -1);margin-right:calc(var(--gutter) * -1);padding:14px var(--gutter) 25px}
+.immersive-work[data-work-enhanced=true] .immersive-work-track{display:flex;gap:4vw;width:max-content;align-items:start}
+.immersive-work[data-work-enhanced=true] .immersive-project{flex:0 0 min(74vw,1040px);width:min(74vw,1040px);
+  /* Each panel is its own card on a rail. Without a clip, a display headline
+     wider than its column crossed into the neighbouring card. */
+  overflow:hidden}
+/* The card's copy sits flush with the card's own left edge, so the rail's
+   card starts on the page's left line and its copy starts with it. */
+.immersive-work[data-work-enhanced=true] .immersive-project-copy{padding-left:0;padding-right:0}
+.immersive-work[data-work-enhanced=true] .immersive-project-image{aspect-ratio:1.9;max-height:52svh}
+.immersive-work-directory{margin-top:55px;border-top:1px solid #ffffff22;border-bottom:1px solid #ffffff14}
+.immersive-work-directory>summary{display:flex;align-items:center;justify-content:space-between;gap:20px;list-style:none;padding:22px 0;min-height:62px;color:#cbd5e1;font-size:12px}
+.immersive-work-directory>summary>span{color:var(--cyan);font-size:22px;font-weight:300}
+.immersive-work-directory[open]>summary>span{rotate:45deg}
+.immersive-work-directory>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin:0 0 25px}
+.immersive-work-directory>div>a{display:flex;align-items:center;gap:20px;min-height:56px;line-height:1.6;padding:12px 0;border-top:1px solid #ffffff0f;font-size:12px;min-width:0}
+.immersive-work-directory>div>a>span{flex:1}
+.immersive-work-directory>div>a>small{font-family:var(--mono);font-size:7px;color:var(--slate);max-width:15ch;text-align:right}
+.immersive-work-directory>div>a>i{font-style:normal;color:var(--cyan);font-size:18px}
+.immersive-work-directory>p{font-size:10px;line-height:1.9;color:var(--slate);margin:0 0 25px;max-width:80ch}
+.immersive-work-directory ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin:0 0 25px}
+.immersive-work-directory li{border-top:1px solid #ffffff0f;min-width:0}
+.immersive-work-directory li>a{min-height:57px;display:flex;gap:18px;align-items:center;justify-content:space-between;font-size:12px;line-height:1.5;padding:12px 0}
+.immersive-work-directory li>a>span{color:var(--slate);font-size:9px}
+/* Act IV spends its motion on the surface. Editing and reading remain stable. */
+/* The full-height acts reserve the space the fixed telemetry strip occupies
+   at the bottom of the viewport, so no card carries the readout. */
+.immersive-arsenal{padding-bottom:calc(var(--act-space) * .5 + 72px)}
+.arsenal-bento{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:16px;position:relative}
+.bento-cell{position:relative;isolation:isolate;min-width:0;overflow:hidden;border:1px solid var(--specular);border-top-color:#ffffff2e;background:rgba(14,17,24,.63);backdrop-filter:blur(20px) saturate(140%);padding:30px;min-height:280px;border-radius:3px}
+/* A 72px display line with line-height .95 can be taller than its box; the
+   cell clipped it mid-line. Let the text cells size to their content and
+   only clip the decorative layers. */
+.bento-workflow,.bento-growth{min-height:0;overflow:visible}
+.bento-workflow h3{overflow:visible;padding-bottom:.08em}
+.bento-cell::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(380px circle at var(--mouse-x,-500px) var(--mouse-y,-500px),#38bdf812,transparent 75%)}
+.bento-cell::after{content:'';position:absolute;inset:0;pointer-events:none;border:1px solid transparent;mask-image:radial-gradient(240px circle at var(--mouse-x,-500px) var(--mouse-y,-500px),#000,transparent 85%);border-color:#38bdf86a;z-index:2}
+.bento-label{font-family:var(--mono);font-size:9px;line-height:1.8;color:#94a3b8;display:block;margin-bottom:30px}
+.bento-deliverables .bento-label{color:#c9793f}
+.bento-cell h3{font-size:clamp(27px,3vw,44px);line-height:1.03;letter-spacing:-.045em;margin-bottom:22px}
+.bento-cell>p{font-size:12.5px;line-height:1.85;color:#b3c0d1}
+.bento-stack{grid-column:span 2;padding-right:7vw}
+.bento-stack h3{font-size:clamp(35px,4vw,60px)}
+.bento-stack>p{max-width:53ch}
+.skill-field{display:flex;flex-wrap:wrap;gap:12px;margin:35px 0 0;max-width:650px;padding:0!important}
+.skill-field li{display:inline-flex;align-items:center;gap:14px;padding:11px 14px;border:1px solid #ffffff17;border-top-color:#ffffff24;border-radius:3px;background:#0e1118a8;color:#d7e2ef;font-size:11px;line-height:1.3;position:relative;user-select:none;transform-origin:50% 50%}
+.skill-index{font-family:var(--mono);font-size:7px;color:#78869e}
+.skill-field li i{font-style:normal;font-size:13px;margin-left:8px;color:#38bdf8}
+.bento-experience dl{margin:0}
+.bento-experience dl>div+div{border-top:1px solid #ffffff14;margin-top:25px;padding-top:25px}
+.bento-experience dt{font-family:var(--sans);font-size:clamp(54px,5.7vw,84px);line-height:1;letter-spacing:-.065em;color:#f8fafc;font-variant-numeric:tabular-nums}
+.bento-experience dt>span:last-child{font-size:.6em;color:var(--cyan);vertical-align:top;margin-left:4px}
+.bento-experience dd{margin:12px 0 0;font-size:10px;line-height:1.7;color:var(--silver)}
+.bento-experience>p{margin-top:25px;font-size:10px;color:#8292a8;line-height:1.9}
+.bento-performance{grid-column:1}
+.performance-target{margin-bottom:25px}
+.performance-target strong{font-size:clamp(41px,4.3vw,62px);letter-spacing:-.06em;line-height:1.1;font-weight:500;font-variant-numeric:tabular-nums}
+.performance-target strong>span{font-family:var(--mono);font-size:13px;color:var(--cyan);letter-spacing:-.04em;margin-left:8px}
+.performance-target p{font-size:10px;line-height:1.7;color:#94a3b8;margin-top:7px}
+.bento-cell .bento-qualification{font-size:9px;color:#8b98b0;line-height:1.8;border-top:1px solid #ffffff13;padding-top:17px}
+.bento-workflow h3{font-size:clamp(40px,5vw,72px);line-height:.95;margin-bottom:25px}
+.bento-workflow .immersive-text-link,.bento-growth .immersive-text-link{margin-top:25px;width:100%;font-size:10px}
+.bento-growth{position:relative}
+.bento-growth h3{font-size:clamp(26px,2.6vw,39px)}
+.growth-orbit{display:block;height:135px;position:relative;margin:15px 0}
+.growth-orbit>i{position:absolute;inset:22px 15%;border:1px solid #2f7fb844;border-radius:50%;rotate:-25deg}
+.growth-orbit>i:nth-child(2){rotate:25deg;border-color:#38bdf833}
+.growth-orbit>i:nth-child(3){rotate:90deg;border-color:#c9793f33}
+.growth-orbit>b{position:absolute;inset:0;display:grid;place-items:center;font-size:35px;color:#94a3b8;font-weight:300}
+.immersive-workshop{position:relative;margin-top:var(--act-space);padding-top:0;border-top:1px solid #ffffff17}
+.immersive-workshop-section{position:relative;padding:clamp(70px,8vw,125px) 0;border-bottom:1px solid #ffffff12;scroll-margin-top:60px}
+/* The workshop sections share the arsenal act's edges; the wrap makes
+   that container explicit without moving a single rendered edge. */
+.immersive-workshop-section>.wrap{width:100%;margin:0;padding:0}
+.immersive-contact>.wrap{width:100%;margin:0;padding:0}
+.workshop-heading{display:grid;grid-template-columns:calc(6 * var(--col) + 5 * var(--gutter)) calc(6 * var(--col) + 5 * var(--gutter));align-items:end;gap:var(--gutter);margin-bottom:50px}
+.workshop-heading>.immersive-index{grid-column:1/-1;margin-bottom:0}
+.workshop-heading h2{font-size:clamp(38px,5.5vw,78px);line-height:1}
+.workshop-heading>p:not(.immersive-index){font-size:13px;line-height:1.9;color:#b3c0d1;padding-bottom:4px}
+.workshop-note{display:block;font-family:var(--mono);font-size:9px;line-height:1.8;color:#8b98b0}
+.workshop-heading>.workshop-note{grid-column:2}
+.immersive-service-list{border-top:1px solid #ffffff1c}
+.immersive-portfolio #services{display:block;border-top:0;padding-top:clamp(70px,8vw,125px)}
+.immersive-service{display:grid;grid-template-columns:calc(2 * var(--col) + 1 * var(--gutter)) calc(10 * var(--col) + 9 * var(--gutter));gap:var(--gutter);position:relative;padding:30px 0;border-bottom:1px solid #ffffff1c;scroll-margin-top:80px}
+.service-coordinate{font-family:var(--mono);font-size:11px;color:#78869e;padding-top:8px;grid-column:1;grid-row:1}
+/* A track that SPANS five columns is 5*col + 4*gutter - a length, not
+   five tracks. Writing `repeat(5, var(--col))` creates five separate
+   tracks, which shrinks the copy to a fifth of the space and puts it
+   19px off the grid. */
+.immersive-service>div{display:grid;grid-template-columns:calc(5 * var(--col) + 4 * var(--gutter)) calc(5 * var(--col) + 4 * var(--gutter));column-gap:var(--gutter);min-width:0;grid-column:2}
+.immersive-service h3{font-size:clamp(25px,3vw,44px);line-height:1.08;max-width:14ch;grid-column:1;grid-row:1/4;align-self:start}
+.immersive-service p{font-size:13px;line-height:1.9;color:#aab7c8;grid-column:2;grid-row:1}
+.immersive-service ul{grid-column:2;grid-row:2;font-size:12px;line-height:1.8;color:#aab7c8;margin:22px 0 8px}
+.immersive-service li{position:relative;padding-left:15px;margin-bottom:8px}
+.immersive-service li::before{content:'+';position:absolute;left:0;color:#38bdf8}
+.immersive-service .service-qualification{font-size:10px;line-height:1.85;color:#8292a8}
+.immersive-service-actions{grid-column:2;display:flex;align-items:flex-start;flex-direction:column;gap:8px;margin-top:18px}
+.immersive-service-actions a{display:inline-flex;align-items:center;justify-content:space-between;gap:30px;font-size:11px;min-height:44px;line-height:1.6;border-bottom:1px solid #38bdf84d;color:#7dd3fc}
+.immersive-service-actions a+a{font-size:10px;color:#7fc4e8;border-color:#2f7fb850}
+.immersive-seo-details{grid-column:2;margin-top:24px;border-top:1px solid #ffffff15}
+.immersive-seo-details summary{list-style:none;display:flex;gap:20px;justify-content:space-between;align-items:center;min-height:50px;font-size:10px;color:#94a3b8}
+.immersive-seo-details summary>span{font-size:20px;color:#38bdf8}
+.immersive-seo-details[open] summary>span{rotate:45deg}
+.immersive-seo-details figure{padding:25px;background:#0e1118aa;border:1px solid #ffffff18;margin-top:25px}
+.immersive-seo-details figcaption,.immersive-seo-details small{font-size:9px;color:#8b98b0;display:block}
+.immersive-seo-details figcaption{margin-bottom:20px}
+.immersive-seo-details h4{font-size:23px;color:#7dd3fc;margin:15px 0}
+.immersive-seo-details figure>p{font-size:11px;line-height:1.8;margin-bottom:20px}
+.immersive-portfolio .immersive-cms .cms-section{background:transparent;color:#f8fafc;padding:clamp(70px,8vw,125px) 0;border-bottom:1px solid #ffffff12}
+.immersive-cms .cms-section .section-heading{grid-template-columns:calc(6 * var(--col) + 5 * var(--gutter)) calc(6 * var(--col) + 5 * var(--gutter));gap:var(--gutter);margin-bottom:50px}
+.immersive-cms .cms-section .section-kicker{font-family:var(--mono);font-size:9px;color:#94a3b8;margin-bottom:0;opacity:1}
+.immersive-cms .cms-section .section-heading h2{font-family:var(--sans);font-size:clamp(38px,5.5vw,78px);line-height:1;letter-spacing:-.055em}
+.immersive-cms .cms-section .section-heading>p:last-child{font-size:12px;line-height:1.9;color:#94a3b8;padding-bottom:3px}
+.immersive-cms .cms-workspace{padding:0;background:transparent;border-radius:0;gap:4vw;position:relative;align-items:start;margin-top:0}
+.immersive-cms .cms-editor,.immersive-cms .cms-preview{min-width:0;padding:0 25px 25px;border:1px solid #ffffff1b;border-top-color:#ffffff35;border-radius:3px;background:rgba(14,17,24,.82);box-shadow:0 20px 50px #0003}
+.immersive-cms .cms-window-bar{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:17px 20px;margin:0 -25px 25px;background:#ffffff03;border-bottom:1px solid #ffffff1a;color:#94a3b8;font-family:var(--mono);font-size:8px;line-height:1.7;min-height:48px}
+.immersive-cms .cms-window-bar>span:last-child{font-size:7px;color:#78869e}
+.immersive-cms .cms-stage-connector{display:none}
+.immersive-cms .field{font-size:11px;color:#aab7c8}
+.immersive-cms .field input,.immersive-cms .field textarea{font-size:14px;line-height:1.7;color:#f8fafc;background:#ffffff02;border-color:#ffffff30;padding:12px}
+.immersive-cms .cms-preview-meta{color:#94a3b8;font-size:8px;line-height:1.7}
+.immersive-cms .cms-preview-meta>span:last-child{color:#7dd3fc;text-align:right}
+.immersive-cms .cms-preview h3{font-family:var(--serif);font-style:italic;font-size:clamp(32px,3.5vw,51px);line-height:1.02;color:#f8fafc}
+.immersive-cms .cms-preview p{font-size:12px;line-height:1.9;color:#aab7c8;overflow-wrap:anywhere}
+.immersive-cms .cms-preview img{border:1px solid #ffffff13}
+.immersive-portfolio .button,.immersive-portfolio .button-secondary{border-radius:3px;min-height:46px;padding:13px 19px;font-size:11px;line-height:1.6}
+.immersive-portfolio .button{background:#38bdf8;color:#06070a;border:1px solid #38bdf8}
+.immersive-portfolio .button:hover{background:#7dd3fc}
+.immersive-portfolio .button-secondary{background:#ffffff03;color:#d7e2ef;border:1px solid #ffffff25}
+.immersive-portfolio .button-secondary:hover{background:#ffffff09}
+.immersive-portfolio .form-note{color:#8292a8!important;font-size:10px!important;line-height:1.9}
+.immersive-portfolio .form-status{color:#7dd3fc;font-size:11px;line-height:1.8;overflow-wrap:anywhere}
+.immersive-process ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:0}
+.immersive-process li{position:relative;border-top:1px solid #ffffff25;padding-top:25px;scroll-margin-top:80px}
+.process-node{display:grid;place-items:center;width:35px;height:35px;border:1px solid #38bdf84a;border-radius:50%;font-family:var(--mono);font-size:9px;color:#7dd3fc;margin-bottom:30px;background:#06070a}
+.immersive-process li:not(:last-child)::after{content:'';position:absolute;top:43px;left:55px;right:-25px;height:1px;background:linear-gradient(90deg,#38bdf840,#2f7fb815)}
+.immersive-process h3{font-size:clamp(25px,2.8vw,41px);line-height:1.1;max-width:12ch;margin-bottom:25px}
+.immersive-process li>p{font-size:12.5px;line-height:1.9;color:#b3c0d1}
+/* The about section is a figure-and-copy split. The portrait is a cutout
+   plate, so it is allowed to occupy the full width of its band and bleed
+   into the gutter's rhythm rather than sit in a 500px box with a hard
+   edge. The band is symmetric with the copy's, so the composition reads
+   as two equal halves rather than a picture parked at the far left. */
+/* The grid lives on the WRAP, which is the section's only child - the
+   copy and the figure are its children. Putting the grid on the section
+   laid out a single item (the wrap), so the figure's `grid-column: 2`
+   resolved against a non-grid and was silently ignored. */
+/* The about section is a full-height section, so its body copy reaches the
+   bottom of the viewport - where the fixed telemetry strip lives. The
+   section reserves that space, and the portrait stops short of the fixed
+   act nav on the right. */
+.immersive-about{padding-bottom:calc(84px + var(--gutter))}
+.immersive-about>.wrap{display:grid;grid-template-columns:calc(5 * var(--col) + 4 * var(--gutter)) calc(7 * var(--col) + 6 * var(--gutter));gap:var(--gutter);align-items:center}
+.immersive-about{display:block}
+/* The copy leads, the portrait closes the section: the reader meets the
+   words first and the person last, and the visual holds the right line. */
+.immersive-about>.wrap>div{grid-column:1}
+/* The figure sits in the second band and fills it. `justify-self: end` with
+   an over-wide figure pushed it back out of the track, which is why it
+   rendered in the FIRST band even with `grid-column: 2`. */
+/* The act nav is fixed on the right edge, so the portrait's band is inset
+   by the nav's width and its margin. */
+.immersive-about>.wrap>figure{grid-column:2;justify-self:stretch;width:100%;max-width:100%;margin:0}
+/* The figure fills the five-column band it was given. A 500px plate in a
+   515px track left the section's only visual 15px short of its own
+   column, which reads as an accidental gap rather than a margin. */
+.immersive-about figure{background:none;border:0;position:relative;isolation:isolate}
+.immersive-about figure::before{content:'';position:absolute;inset:-6% -4% -4%;z-index:-1;pointer-events:none;
+  background:radial-gradient(72% 62% at 46% 40%,rgba(56,189,248,.10) 0%,rgba(99,102,241,.06) 42%,transparent 74%)}
+.immersive-about img{width:100%;aspect-ratio:1;object-fit:contain;object-position:50% 40%;border:0;border-radius:0;background:none;filter:saturate(.88) contrast(1.04);
+  /* Feather the plate edge so the cutout's remaining backdrop dissolves into
+     the section instead of drawing a hard black rectangle. */
+  -webkit-mask-image:radial-gradient(96% 92% at 50% 44%,#000 58%,rgba(0,0,0,.86) 78%,rgba(0,0,0,.42) 92%,transparent 100%);
+  mask-image:radial-gradient(96% 92% at 50% 44%,#000 58%,rgba(0,0,0,.86) 78%,rgba(0,0,0,.42) 92%,transparent 100%)}
+.immersive-about figcaption{display:flex;justify-content:space-between;gap:20px;font-family:var(--mono);font-size:8px;line-height:1.8;color:#78869e;margin-top:18px}
+.immersive-about h2{font-size:clamp(45px,6.2vw,90px);margin-bottom:30px}
+.immersive-about h3{font-size:clamp(25px,2.4vw,36px);line-height:1.2;margin-bottom:25px;max-width:22ch;color:#d7e2ef}
+.immersive-about>div>p:not(.immersive-index):not(.workshop-note){font-size:13px;line-height:1.95;color:#b3c0d1;margin-top:20px}
+.immersive-about .workshop-note{margin-top:25px}
+.immersive-about .immersive-text-link{margin-top:25px}
+/* The grid lives on the wrap - the section's only child is the wrap, so a
+   grid on the section would lay out one item and ignore the children. */
+.immersive-faq>.wrap{display:grid;grid-template-columns:calc(5 * var(--col) + 4 * var(--gutter)) calc(7 * var(--col) + 6 * var(--gutter));gap:var(--gutter);align-items:start}
+/* The heading column was top-aligned to a very tall accordion, so it sank to
+   the bottom of the frame and left the top-left quadrant empty. */
+.immersive-faq .workshop-heading{align-self:start;position:sticky;top:110px}
+.immersive-faq .workshop-heading{display:block;margin-bottom:0}
+.immersive-faq .workshop-heading>.immersive-index{margin-bottom:30px}
+.immersive-faq .workshop-heading h2{font-size:clamp(38px,4.8vw,69px)}
+.immersive-faq details{border-bottom:1px solid #ffffff1a}
+.immersive-faq details:first-child{border-top:1px solid #ffffff25}
+.immersive-faq summary{display:flex;gap:20px;align-items:baseline;justify-content:space-between;min-height:66px;padding:24px 0;list-style:none;font-size:14px;line-height:1.65;color:#e2e8f0;font-weight:500}
+.immersive-faq summary::-webkit-details-marker{display:none}
+.immersive-faq .faq-coordinate{font-family:var(--mono);font-size:8px;color:#78869e;flex-shrink:0;min-width:17px}
+.immersive-faq summary>span:nth-child(2){flex:1}
+.immersive-faq summary>i{font-style:normal;font-size:25px;line-height:1;color:#94a3b8;font-weight:300;transition:transform .2s ease}
+.immersive-faq details[open] summary{color:#7dd3fc}
+.immersive-faq details[open] summary>i{transform:rotate(45deg);color:#38bdf8}
+.immersive-faq details>p{font-size:13px;line-height:1.9;padding:0 22px 30px 37px;color:#cbd5e1;max-width:70ch}
+/* Act V leaves the scene in the portal and keeps the actual brief still. */
+.immersive-finale{padding-top:calc(var(--act-space) * 1.35);padding-bottom:calc(var(--act-space) * 1.5)}
+/* The CTA MUST be above the fold. The stage's padding was 300px - more
+   than a third of a screen - which pushed the button to y=934 in a 900px
+   viewport: the one thing a visitor must be able to reach was off-screen.
+   The padding is now sized so the whole stack - label, eyebrow, headline,
+   description, button, coordinate - fits in one screen. */
+.portal-stage{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 0 104px;position:relative}
+.portal-stage>.immersive-index{align-self:stretch;text-align:left;margin-bottom:52px}
+.portal-intro{font-size:13px;color:#7fc4e8;margin-bottom:38px;letter-spacing:-.015em}
+.immersive-portfolio .portal-stage h2{font-size:clamp(58px,9.2vw,142px);line-height:.94;letter-spacing:-.065em;max-width:100%;margin:0 -12px 34px}
+.portal-word{display:block;white-space:nowrap}
+/* The mask's box must hold ANY glyph, not just the line box. A mask
+   sized to the line box clips the descender of a "g" while a "t" sits
+   fine, and the headline rendered sliced along a hard horizontal edge.
+   The mask is generous; the REVEAL comes from the inner span sliding up
+   from below, so nothing is ever clipped. */
+.portal-character-mask{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .008em .28em;margin-bottom:-.28em}
+.portal-character-mask>span{display:block;will-change:transform}
+.portal-description{font-size:13px;line-height:1.9;color:#94a3b8;margin-bottom:38px}
+.portal-button{display:inline-flex;align-items:center;justify-content:center;gap:48px;min-height:70px;padding:20px 34px;background:#f8fafc;color:#06070a;border:1px solid #ffffff;border-radius:3px;font-size:13px;line-height:1.5;position:relative;box-shadow:0 0 70px #38bdf80c;transform-origin:50% 50%;isolation:isolate}
+.portal-button>span{display:inline-block}
+.portal-button>i{font-style:normal;font-size:24px;line-height:1;display:inline-block}
+.portal-coordinate{font-family:var(--mono);font-size:8px;line-height:1.9;color:#78869e;margin-top:36px}
+.immersive-contact>.wrap{display:grid;grid-template-columns:calc(6 * var(--col) + 5 * var(--gutter)) calc(6 * var(--col) + 5 * var(--gutter));gap:var(--gutter);position:relative;padding:150px 0 130px;border-top:1px solid #ffffff20;scroll-margin-top:40px;background:linear-gradient(180deg,#06070a80,#06070adb 35%)}
+.immersive-contact h2{font-size:clamp(90px,12vw,180px);line-height:.87;letter-spacing:-.065em;margin-bottom:35px}
+.immersive-contact-copy>p:not(.immersive-index){font-size:13px;line-height:1.9;color:#94a3b8;max-width:37ch}
+.immersive-contact .contact-email{font-size:clamp(19px,2.2vw,31px);line-height:1.5;min-height:44px;color:#f8fafc}
+.immersive-contact .contact-email>span{color:#38bdf8}
+.immersive-contact .copy-email-control .button-secondary{border:0;background:transparent;border-radius:0;padding:8px 0;color:#94a3b8;text-decoration-color:#78869e;font-size:10px}
+.contact-locale{font-family:var(--mono);font-size:8px;line-height:2;display:block;color:#78869e;margin-top:50px}
+.immersive-contact .inquiry-form{min-width:0}
+.immersive-contact .field{font-size:11px;color:#94a3b8;margin-bottom:26px}
+.immersive-contact .field:focus-within{color:#7dd3fc}
+.immersive-contact .field input,.immersive-contact .field select,.immersive-contact .field textarea{font-size:14px;line-height:1.7;color:#f8fafc;border-color:#ffffff35;padding:13px 0;background:transparent}
+.immersive-contact .field input:focus,.immersive-contact .field select:focus,.immersive-contact .field textarea:focus{border-color:#38bdf8}
+.immersive-contact .field select{padding-right:30px}
+.immersive-contact option{background:#0e1118;color:#f8fafc}
+.immersive-contact .cms-choice{font-size:11px;line-height:1.8;color:#cbd5e1;align-items:center;gap:15px}
+.immersive-contact .cms-choice input{min-width:22px;min-height:22px;margin:0}
+.immersive-contact .cms-choice small{font-size:10px;color:#8292a8}
+.immersive-contact .brief-summary{background:#0e111880;border:1px solid #ffffff1a;border-top-color:#ffffff30;border-radius:3px;padding:22px 25px;margin:28px 0}
+.immersive-contact .brief-summary-label{font-family:var(--mono);font-size:8px;color:#94a3b8;margin-bottom:17px}
+.immersive-contact .brief-summary dl{margin:0;font-size:11px;line-height:1.7}
+.immersive-contact .brief-summary dl>div{display:flex;justify-content:space-between;gap:22px;margin-bottom:10px}
+.immersive-contact .brief-summary dt{color:#8b98b0}
+.immersive-contact .brief-summary dd{margin:0;max-width:65%;text-align:right;color:#cbd5e1}
+.immersive-contact .brief-summary>p:last-child{font-size:10px;color:#8292a8;margin-top:17px}
+.immersive-footer{display:flex;justify-content:space-between;gap:25px;border-top:1px solid #ffffff1c;padding:30px 0 45px;font-family:var(--mono);font-size:8px;line-height:1.8;color:#78869e;background:#06070a}
+.immersive-footer>a:first-child{font-family:var(--sans);font-size:13px;color:#cbd5e1}
+.immersive-footer>a:first-child>span{margin-left:20px;color:#38bdf8}
+@media(min-width:1800px){.immersive-act,.immersive-work{padding-left:max(var(--gutter),calc((100vw - 1650px)/2));padding-right:max(var(--gutter),calc((100vw - 1650px)/2))}.immersive-progress{left:max(var(--gutter),calc((100vw - 1650px)/2))}}
+@media(min-width:1024px) and (max-height:820px){
+  .immersive-capabilities .immersive-act-heading{margin-bottom:30px}
+  .immersive-capabilities .immersive-act-heading h2{font-size:clamp(40px,5vw,65px)}
+  .immersive-capabilities .immersive-index{margin-bottom:20px}
+  .immersive-capabilities[data-corridor-enhanced=true] .capability-corridor{height:360px}
+  .capability-card{padding:22px 28px 20px}
+  .capability-card-top{margin-bottom:17px}
+  .capability-card h3{font-size:33px}
+  .capability-card-copy>p{font-size:11px;line-height:1.8}
+  .capability-diagram{height:85px;margin-top:18px}
+  .capability-tools{margin-top:17px;margin-bottom:12px;font-size:8px}
+  .capability-note{padding-top:10px;font-size:8px}
+  .corridor-navigation{margin-top:23px}
+  .immersive-work[data-work-enhanced=true] .immersive-work-viewport{margin-top:25px}
+  .immersive-work .immersive-act-heading{margin-bottom:20px}
+  .immersive-work .immersive-act-heading h2{font-size:clamp(42px,5vw,67px)}
+  .immersive-work .immersive-section-heading{margin-bottom:20px;gap:18px 7vw}
+  .immersive-work .immersive-section-heading h2{font-size:clamp(42px,5vw,67px)}
+  .immersive-work[data-work-enhanced=true] .immersive-project-image{max-height:42svh}
+  .immersive-work .immersive-project-copy{padding-top:16px;gap:10px 25px}
+  .immersive-work .immersive-project-copy h3{font-size:30px}
+  .immersive-work-nav{margin-top:18px}
+}
+@media(max-width:1100px){
+  .immersive-act-nav{right:7px}
+  .immersive-act-heading>div,.workshop-heading{gap:30px var(--gutter);grid-template-columns:calc(6 * var(--col) + 5 * var(--gutter)) calc(6 * var(--col) + 5 * var(--gutter))}
+  .immersive-section-heading{gap:25px var(--gutter);grid-template-columns:calc(6 * var(--col) + 5 * var(--gutter)) calc(6 * var(--col) + 5 * var(--gutter))}
+  .arsenal-bento{grid-template-columns:1fr 1fr}
+  .bento-stack{grid-column:1/-1;padding-right:30px}
+  .bento-experience{grid-column:1}
+  .bento-performance{grid-column:2}
+  .bento-workflow,.bento-growth{grid-column:auto}
+  .bento-experience dl{display:flex;gap:25px;flex-wrap:wrap}
+  .bento-experience dl>div+div{border-top:0;padding-top:0;margin-top:0}
+  .bento-cell{padding:25px}
+  .immersive-contact>.wrap{gap:var(--gutter)}
+}
+@media(max-width:767px){
+  html[data-immersive]{scroll-padding-top:35px}
+  .immersive-portfolio{--act-space:80px}
+  .immersive-act,.immersive-work{padding-left:var(--gutter);padding-right:var(--gutter)}
+  .immersive-act-nav{display:none}
+  .immersive-progress{bottom:15px;font-size:8px;gap:8px}
+  .immersive-progress::before{width:17px}
+  .immersive-index{font-size:8px;gap:16px;margin-bottom:24px}
+  .immersive-act-heading{margin-bottom:38px}
+  .immersive-act-heading>div,.workshop-heading{grid-template-columns:1fr;gap:25px}
+  .immersive-section-heading{grid-template-columns:1fr;gap:25px;margin-bottom:35px}
+  .immersive-section-heading>p:last-child{font-size:12px;line-height:1.9}
+  .immersive-portfolio h2{font-size:clamp(39px,10.7vw,71px);line-height:.98;letter-spacing:-.05em}
+  .immersive-act-heading>div>p{font-size:12px;line-height:1.9;max-width:43ch}
+  .immersive-portfolio .portrait-hero{min-height:0;overflow:hidden}
+  .immersive-portfolio .hero-copy{padding-top:30px}
+  .immersive-portfolio .hero-role{max-width:32ch;font-size:9px}
+  .immersive-portfolio .hero-composition{min-height:720px}
+  .immersive-portfolio .hero-actions{top:625px}
+  .immersive-portfolio .hero-promise{top:180px}
+  .capability-card{padding:23px 21px;width:100%;background:rgba(14,17,24,.87)}
+  .capability-card-top{font-size:7px;gap:15px;margin-bottom:25px}
+  .capability-card-copy{grid-template-columns:1fr;gap:22px}
+  .capability-card h3{font-size:clamp(31px,9vw,49px);max-width:16ch}
+  .capability-card-copy>p{font-size:12px;line-height:1.85;max-width:45ch}
+  .capability-diagram{height:110px;gap:15px;margin-top:25px}
+  .capability-diagram-interface>div{width:43%;padding:12px}
+  .capability-diagram-interface small{font-size:6px}
+  .diagram-network-hub>span{font-size:6px;left:65px;white-space:normal;max-width:14ch}
+  .diagram-network-nodes{gap:10px}
+  .diagram-network-nodes span{padding:7px 9px;font-size:6px}
+  .capability-diagram-media>div{width:44%;padding:10px}
+  .capability-diagram-media b{font-size:17px}
+  .capability-diagram-media small{font-size:6px}
+  .capability-tools{gap:9px 15px;font-size:8px;margin-top:25px}
+  .capability-note{font-size:8px;line-height:1.9}
+  .corridor-navigation{gap:16px;margin-top:30px;flex-direction:column}
+  .corridor-navigation a{min-height:44px;font-size:10px;flex:1 1 auto}
+  .immersive-capabilities[data-corridor-enhanced=true] .capability-corridor{height:auto;display:grid}
+  .immersive-capabilities[data-corridor-enhanced=true] .capability-card{position:relative;inset:auto;width:100%}
+  .immersive-work-viewport{margin-top:35px}
+  .immersive-work-track{gap:45px}
+  .immersive-project-image{aspect-ratio:1.35;border-radius:3px}
+  .immersive-project-copy{grid-template-columns:1fr;gap:15px;padding-top:20px}
+  .immersive-project-copy h3{font-size:29px;line-height:1.1}
+  .immersive-project-copy p{font-size:11px;line-height:1.9}
+  .immersive-project-copy>a{justify-self:start;font-size:10px}
+  .immersive-work-nav{gap:0 20px;margin-top:35px;display:grid;grid-template-columns:1fr 1fr}
+  .immersive-work-nav a{font-size:8px;gap:9px;min-height:44px;line-height:1.7;overflow-wrap:anywhere}
+  .immersive-work-nav a span{font-size:7px}
+  .immersive-work-directory{margin-top:35px}
+  .immersive-work-directory>summary{font-size:11px}
+  .immersive-work-directory ul{grid-template-columns:1fr;gap:0}
+  .immersive-work-directory>div{grid-template-columns:1fr;gap:0}
+  .immersive-work-directory>div>a{font-size:11px;min-height:53px;gap:15px}
+  .immersive-work-directory>div>a>small{font-size:6px;max-width:12ch}
+  .immersive-work-directory>p{font-size:9px}
+  .immersive-work-directory li>a{font-size:11px;min-height:52px}
+  .arsenal-bento{grid-template-columns:1fr;gap:14px}
+  .bento-cell{grid-column:auto;min-height:0;padding:26px 23px}
+  .bento-stack h3{font-size:39px}
+  .bento-cell>p{font-size:12px}
+  .bento-label{font-size:8px;margin-bottom:25px}
+  .skill-field{gap:10px;margin-top:30px}
+  .skill-field li{font-size:10px;padding:11px 12px;gap:10px}
+  .skill-field li i{margin-left:4px;font-size:12px}
+  .bento-experience dl{gap:35px}
+  .bento-experience dt{font-size:65px}
+  .bento-experience dd{font-size:9px;max-width:17ch}
+  .bento-experience dl>div+div{margin-top:0}
+  .bento-experience>p{font-size:10px;margin-top:25px}
+  .performance-target{display:inline-block;vertical-align:top;margin:0 30px 25px 0}
+  .performance-target strong{font-size:45px}
+  .performance-target strong>span{font-size:11px;margin-left:6px}
+  .bento-workflow h3{font-size:55px}
+  .bento-growth h3{font-size:35px}
+  .growth-orbit{height:125px;max-width:260px;margin:20px auto}
+  .immersive-workshop{margin-top:80px}
+  .immersive-workshop-section{padding:70px 0}
+  .workshop-heading{margin-bottom:35px;gap:23px}
+  .workshop-heading h2{font-size:clamp(36px,10vw,62px);line-height:1.03}
+  .workshop-heading>p:not(.immersive-index){font-size:12px;line-height:1.9}
+  .workshop-heading>.workshop-note{grid-column:1}
+  /* On a phone the row stacks, so the copy belongs on the page's LEFT
+     line - not in a second column that starts 40px in. The coordinate
+     becomes an inline label above the headline. */
+  .immersive-service{grid-template-columns:1fr;gap:0;padding:30px 0}
+  .immersive-portfolio #services{padding-top:70px}
+  .service-coordinate{font-size:8px;padding-top:0;margin-bottom:10px}
+  .immersive-service>div{display:block;grid-column:1}
+  .immersive-service h3{font-size:29px;max-width:16ch;margin-bottom:22px}
+  .immersive-service p{font-size:12px;line-height:1.9}
+  .immersive-service ul{font-size:10px;margin:22px 0 10px;line-height:1.9}
+  .immersive-service .service-qualification{font-size:9px;line-height:1.9}
+  .immersive-service-actions{gap:7px;margin-top:19px}
+  .immersive-service-actions a{font-size:10px;gap:18px;line-height:1.7}
+  .immersive-service-actions a+a{font-size:9px}
+  .immersive-seo-details{margin-top:20px}
+  .immersive-seo-details summary{font-size:9px}
+  .immersive-seo-details figure{padding:18px}
+  .immersive-seo-details h4{font-size:21px}
+  .immersive-portfolio .immersive-cms .cms-section{padding:70px 0}
+  .immersive-cms .cms-section .section-heading{display:grid;grid-template-columns:1fr;gap:23px;margin-bottom:35px}
+  .immersive-cms .cms-section .section-heading h2{font-size:clamp(36px,10vw,62px);line-height:1.03}
+  .immersive-cms .cms-section .section-kicker{font-size:8px}
+  .immersive-cms .cms-workspace{grid-template-columns:1fr;gap:25px;margin-top:0}
+  .immersive-cms .cms-editor,.immersive-cms .cms-preview{padding:0 20px 23px}
+  .immersive-cms .cms-window-bar{margin:0 -20px 23px;padding:15px 16px;font-size:8px}
+  .immersive-cms .cms-window-bar>span:last-child{font-size:6px}
+  .immersive-cms .field input,.immersive-cms .field textarea{font-size:16px;padding:12px 8px}
+  .immersive-cms .cms-preview h3{font-size:40px}
+  .immersive-cms .cms-preview p{font-size:12px}
+  .immersive-portfolio .button,.immersive-portfolio .button-secondary{font-size:10px;min-height:46px;padding:12px 16px;gap:14px}
+  .immersive-process ol{grid-template-columns:1fr;gap:30px}
+  .immersive-process li{padding:25px 0 0 55px;min-height:170px}
+  .process-node{position:absolute;left:0;top:25px;width:32px;height:32px;font-size:8px;margin:0}
+  .immersive-process li:not(:last-child)::after{height:calc(100% - 25px);width:1px;left:16px;top:70px;right:auto;background:linear-gradient(#38bdf840,#2f7fb815)}
+  .immersive-process h3{font-size:30px;line-height:1.1;max-width:17ch;margin-bottom:20px}
+  .immersive-process li>p{font-size:12px;line-height:1.9}
+  .immersive-about>.wrap{grid-template-columns:1fr;gap:45px}
+  /* The desktop rule places the figure in column 2; on a phone the section
+     stacks, so that must be reset or it creates an implicit second column
+     and pushes the portrait off the left line. */
+  .immersive-about>.wrap>figure{grid-column:1;justify-self:start;max-width:460px;width:100%}
+  .immersive-about figure{max-width:460px}
+  .immersive-about figcaption{font-size:7px;gap:15px}
+  .immersive-about h2{font-size:48px;margin-bottom:25px}
+  .immersive-about h3{font-size:28px;line-height:1.17;margin-bottom:25px}
+  .immersive-about>div>p:not(.immersive-index):not(.workshop-note){font-size:12px;line-height:1.95}
+  .immersive-about .workshop-note{font-size:8px;line-height:1.9}
+  .immersive-faq>.wrap{grid-template-columns:1fr;gap:35px}
+  .immersive-faq .workshop-heading>.immersive-index{margin-bottom:23px}
+  .immersive-faq .workshop-heading h2{font-size:42px}
+  .immersive-faq summary{font-size:12px;line-height:1.7;gap:13px;padding:22px 0}
+  .immersive-faq .faq-coordinate{font-size:7px;min-width:14px}
+  .immersive-faq summary>i{font-size:23px}
+  .immersive-faq details>p{font-size:11px;line-height:1.95;padding:0 12px 25px 27px}
+  .portal-stage{min-height:100svh;padding:72px 0 84px}
+  .portal-stage>.immersive-index{margin-bottom:88px}
+  .portal-intro{font-size:11px;margin-bottom:25px}
+  .immersive-portfolio .portal-stage h2{font-size:clamp(44px,10.7vw,79px);line-height:1.04;letter-spacing:-.065em;margin:0 -4px 25px}
+  .portal-description{font-size:12px;line-height:1.9;margin-bottom:35px}
+  .portal-button{min-height:62px;padding:17px 25px;gap:36px;font-size:12px}
+  .portal-button>i{font-size:22px}
+  .portal-coordinate{font-size:7px;margin-top:35px}
+  .immersive-contact>.wrap{grid-template-columns:1fr;gap:45px}
+  .immersive-contact{padding:75px 0 80px}
+  .immersive-contact h2{font-size:clamp(95px,30vw,155px);margin-bottom:30px}
+  .immersive-contact-copy>p:not(.immersive-index){font-size:12px;line-height:1.9;max-width:41ch}
+  .immersive-contact .contact-email{font-size:24px;margin-top:30px}
+  .contact-locale{display:none}
+  .immersive-contact .inquiry-form{margin-top:0}
+  .immersive-contact .field input,.immersive-contact .field select,.immersive-contact .field textarea{font-size:16px}
+  .immersive-contact .cms-choice{font-size:11px;gap:13px;line-height:1.8}
+  .immersive-contact .cms-choice small{font-size:9px}
+  .immersive-contact .brief-summary{padding:20px;margin:25px 0}
+  .immersive-contact .brief-summary dl{font-size:10px}
+  .immersive-contact .brief-summary-label{font-size:7px}
+  .immersive-footer{display:grid;grid-template-columns:1fr 1fr;gap:17px;padding:25px 0 45px;font-size:7px}
+  .immersive-footer>a:first-child{font-size:12px}
+  .immersive-footer>span:nth-child(2){grid-column:1;grid-row:2}
+  .immersive-footer>a:nth-child(3){grid-column:2;grid-row:1;text-align:right}
+  .immersive-footer>span:last-child{text-align:right}
+}
+@media(max-width:370px){
+  .immersive-portfolio .hero-composition{min-height:665px}
+  .immersive-portfolio .hero-actions{top:580px;gap:12px}
+  .immersive-portfolio .hero-promise{top:160px}
+  .capability-card{padding:21px 18px}
+  .capability-card h3{font-size:29px}
+  .capability-diagram-interface>div{padding:10px}
+  .capability-diagram-interface small{font-size:5px}
+  .capability-diagram-media b{font-size:15px}
+  .capability-diagram-media small{font-size:5px}
+  .bento-cell{padding:23px 20px}
+  .bento-stack h3{font-size:35px}
+  .bento-experience dl{gap:25px}
+  .bento-experience dt{font-size:55px}
+  .skill-field{gap:9px}
+  .skill-field li{font-size:9px;padding:10px 11px;gap:8px}
+  .skill-index{font-size:6px}
+  .immersive-service{grid-template-columns:1fr;gap:0}
+  .immersive-service h3{font-size:27px}
+  .immersive-service-actions a{font-size:9px}
+  .immersive-portfolio .portal-stage h2{font-size:10.6vw}
+  .immersive-contact .contact-email{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .immersive-portfolio .immersive-project-image>img,.immersive-portfolio .portal-button,.immersive-portfolio [data-skill-pill],.immersive-portfolio [data-work-tilt],.immersive-portfolio [data-work-skew]{transform:none!important;transition:none!important}
+  .immersive-portfolio .immersive-faq summary>i{transition:none}
+}
+html[data-motion=paused] .immersive-portfolio .immersive-project-image>img,html[data-motion=paused] .immersive-portfolio .portal-button,html[data-motion=paused] .immersive-portfolio [data-skill-pill],html[data-motion=paused] .immersive-portfolio [data-work-tilt],html[data-motion=paused] .immersive-portfolio [data-work-skew]{transform:none!important;transition:none!important}
+/* Keep the complete horizontal composition inside both standard desktop heights. */
+.immersive-portfolio .immersive-work[data-work-enhanced=true] .immersive-section-heading{margin-bottom:20px;gap:18px 7vw}
+.immersive-portfolio .immersive-work[data-work-enhanced=true] .immersive-section-heading h2{font-size:clamp(42px,4.7vw,68px)}
+.immersive-portfolio .immersive-work[data-work-enhanced=true] .immersive-work-viewport{margin-top:24px;padding-top:10px;padding-bottom:20px}
+.immersive-portfolio .immersive-work[data-work-enhanced=true] .immersive-project-image{width:100%;height:min(37svh,360px);max-height:37svh;aspect-ratio:auto}
+.immersive-portfolio .immersive-work[data-work-enhanced=true] .immersive-project-copy{padding-top:15px;gap:10px 22px}
+.immersive-portfolio .immersive-work[data-work-enhanced=true] .immersive-project-copy h3{font-size:clamp(25px,2.5vw,36px)}
+.immersive-portfolio .immersive-work[data-work-enhanced=true] .immersive-work-nav{margin-top:18px}
+.immersive-portfolio{overflow-x:clip}
+html:not([data-immersive]) .immersive-telemetry{display:none}
+.immersive-portfolio .immersive-capabilities[data-corridor-enhanced=true] .immersive-act-heading{margin-bottom:22px;align-items:center}
+/* On the page grid: the first track spans seven columns, the second five,
+   and the copy column starts on column 8. */
+.immersive-portfolio .immersive-capabilities[data-corridor-enhanced=true] .immersive-act-heading>div{grid-template-columns:calc(7 * var(--col) + 6 * var(--gutter)) calc(5 * var(--col) + 4 * var(--gutter));gap:var(--gutter);align-items:center}
+/* The capability index lives in the act heading's right-hand column, so the
+   heading band and the index share one row instead of stacking. This keeps the
+   pinned block inside the viewport - a pinned act that overflows silently
+   disables its own scroll story. */
+.immersive-portfolio .immersive-capabilities[data-corridor-enhanced=true] .capability-index{
+  grid-column:2;grid-row:1;margin:0;border-top:0;align-self:center;max-width:none}
+.immersive-portfolio .immersive-capabilities[data-corridor-enhanced=true] .capability-index>div{
+  grid-template-columns:auto 1fr;gap:4px 14px;padding:6px 0;border-bottom:1px solid #ffffff1a;align-items:baseline}
+.immersive-portfolio .immersive-capabilities[data-corridor-enhanced=true] .capability-index dt{font-size:10.5px;gap:8px}
+.immersive-portfolio .immersive-capabilities[data-corridor-enhanced=true] .capability-index dd{font-size:10px;line-height:1.45;color:#9aa8bc;max-width:none}
+.immersive-portfolio .immersive-capabilities[data-corridor-enhanced=true] .capability-index>div:hover dd{color:#cbd5e1}
+/* Below the enhancement breakpoint the act is a normal stacked section, so
+   the index returns to full width under the heading. */
+@media(max-width:1023px){
+  .immersive-portfolio .immersive-capabilities .capability-index{grid-column:1/-1;grid-row:auto;margin-top:26px;border-top:1px solid #ffffff1f}
+  .immersive-portfolio .immersive-capabilities .capability-index>div{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:6px 24px;padding:12px 0}
+}
+.immersive-portfolio .immersive-capabilities[data-corridor-enhanced=true] .immersive-act-heading h2{font-size:clamp(30px,3.1vw,46px);line-height:1.02}
+.immersive-portfolio .immersive-capabilities[data-corridor-enhanced=true] .immersive-act-heading>div>p{font-size:11.5px;line-height:1.65;padding-bottom:0}
+.immersive-portfolio .immersive-capabilities[data-corridor-enhanced=true] .capability-axis{margin-top:8px;padding-top:7px;gap:3px 14px;font-size:8px}
+.immersive-portfolio .immersive-capabilities[data-corridor-enhanced=true] .capability-corridor{height:clamp(330px,46svh,470px)}
+@media(max-width:767px),(pointer:coarse){.immersive-telemetry{display:none}}
+@media(max-width:1023px){.immersive-act-nav .immersive-telemetry{display:none}}
+@media(prefers-reduced-motion:reduce){.immersive-act-nav .immersive-telemetry{transition:none}}
+
+
+/* ─────────────────────────────────────────────────────────────
+   [02] The hybrid architect — blueprint stage
+   Decoration only. The GSAP corridor owns every card transform,
+   so nothing here sets `transform` on [data-corridor-card].
+   ───────────────────────────────────────────────────────────── */
+
+.immersive-capabilities { position: relative; }
+
+.capability-pin > :is(.immersive-act-heading, .capability-corridor, .corridor-navigation) {
+  position: relative;
+  z-index: 1;
+}
+
+/* The blueprint is a fixed-size stage layer. It must never contribute to the
+   pinned element's scroll height, or the corridor pin stops fitting the
+   viewport and the whole scroll story silently disables itself. */
+.capability-pin { position: relative; }
+.capability-blueprint,
+.capability-ticks,
+.capability-spine {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.capability-blueprint { inset: -4% -3%; height: auto; }
+.capability-ticks { inset: 8% auto 8% 2.6%; width: 14px; height: auto; }
+.capability-spine { inset: 4% auto 10% 50%; width: 2px; height: auto; }
+
+.capability-blueprint {
+  border-radius: 8px;
+}
+
+.capability-blueprint-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(160, 178, 205, 0.20) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.13) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(72% 62% at 50% 42%, #000 12%, transparent 82%);
+  -webkit-mask-image: radial-gradient(72% 62% at 50% 42%, #000 12%, transparent 82%);
+}
+
+.capability-blueprint-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(52% 40% at 22% 18%, rgba(56, 189, 248, 0.24), transparent 62%),
+    radial-gradient(46% 38% at 82% 74%, rgba(99, 102, 241, 0.26), transparent 66%),
+    radial-gradient(38% 30% at 62% 8%, rgba(168, 85, 247, 0.18), transparent 70%);
+}
+
+.capability-cross {
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  opacity: 1;
+}
+.capability-cross::before,
+.capability-cross::after {
+  content: '';
+  position: absolute;
+  background: rgba(56, 189, 248, 0.75);
+}
+.capability-cross::before { left: 50%; top: 0; width: 1px; height: 100%; transform: translateX(-50%); }
+.capability-cross::after  { top: 50%; left: 0; height: 1px; width: 100%; transform: translateY(-50%); }
+.capability-cross-1 { left: 3%;  top: 6%; }
+.capability-cross-2 { right: 3%; top: 6%; }
+.capability-cross-3 { left: 3%;  bottom: 6%; }
+.capability-cross-4 { right: 3%; bottom: 6%; }
+
+/* Vertical progress spine, aligned to the three-corridor rhythm */
+.capability-spine {
+  background: linear-gradient(to bottom,
+    transparent,
+    rgba(56, 189, 248, 0.34) 12%,
+    rgba(99, 102, 241, 0.32) 50%,
+    rgba(168, 85, 247, 0.34) 88%,
+    transparent);
+  opacity: 1;
+}
+
+.capability-spine i {
+  position: absolute;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #06070a;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
+}
+.capability-spine i:nth-child(1) { top: 8%; }
+.capability-spine i:nth-child(2) { top: 50%; border-color: rgba(99, 102, 241, 0.55); box-shadow: 0 0 14px rgba(99, 102, 241, 0.4); }
+.capability-spine i:nth-child(3) { top: 92%; border-color: rgba(168, 85, 247, 0.55); box-shadow: 0 0 14px rgba(168, 85, 247, 0.4); }
+
+/* Card watermark index */
+.capability-card { isolation: isolate; }
+
+.capability-card-watermark {
+  position: absolute;
+  right: 18px;
+  bottom: 4px;
+  z-index: 0;
+  font-family: var(--mono, 'Geist Mono', monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(74px, 9vw, 122px);
+  font-weight: 700;
+  line-height: 0.72;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(165, 185, 210, 0.22);
+  pointer-events: none;
+  user-select: none;
+}
+
+.capability-card-1 .capability-card-watermark { -webkit-text-stroke-color: rgba(129, 140, 248, 0.26); }
+.capability-card-2 .capability-card-watermark { -webkit-text-stroke-color: rgba(192, 132, 252, 0.26); }
+
+.capability-card > :not(.capability-card-watermark) { position: relative; z-index: 1; }
+
+/* Card surface: sharper specular edge + accent sheen on hover */
+.capability-card {
+  border-top-color: rgba(56, 189, 248, 0.45);
+  transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.capability-card-1 { border-top-color: rgba(99, 102, 241, 0.45); }
+.capability-card-2 { border-top-color: rgba(168, 85, 247, 0.45); }
+
+.capability-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(90% 60% at 50% -10%, rgba(56, 189, 248, 0.07), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.capability-card-1::after { background: radial-gradient(90% 60% at 50% -10%, rgba(99, 102, 241, 0.09), transparent 62%); }
+.capability-card-2::after { background: radial-gradient(90% 60% at 50% -10%, rgba(168, 85, 247, 0.09), transparent 62%); }
+
+.capability-card:is(:hover, :focus-within) { box-shadow: 0 45px 110px rgba(0, 0, 0, 0.45); }
+.capability-card:is(:hover, :focus-within)::after { opacity: 1; }
+
+/* Axis chip under the section intro */
+.capability-axis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 10px 0 0;
+  padding: 8px 0 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-family: var(--mono, 'Geist Mono', monospace);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.86);
+}
+.capability-axis li { display: inline-flex; align-items: center; gap: 6px; }
+.capability-axis b {
+  font-weight: 500;
+  color: #38bdf8;
+  letter-spacing: 0;
+}
+.capability-axis li:nth-child(2) b { color: #818cf8; }
+.capability-axis li:nth-child(3) b { color: #c084fc; }
+
+/* Diagram motion: travelling dashes on the connection lines */
+.capability-diagram-network svg path {
+  stroke-dasharray: 5 7;
+  animation: capability-flow 5.5s linear infinite;
+}
+.capability-diagram svg { overflow: visible; }
+
+@keyframes capability-flow { to { stroke-dashoffset: -96; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .capability-diagram-network svg path { animation: none; stroke-dasharray: none; }
+}
+
+@media (max-width: 900px) {
+  .capability-blueprint-grid { background-size: 48px 48px; }
+  .capability-spine { display: none; }
+  .capability-card-watermark { font-size: 66px; right: 12px; }
+  .capability-cross-1, .capability-cross-2 { display: none; }
+}
+
+
+/* ── Blueprint HUD: corner brackets, scan sweep, measurement ticks ── */
+.capability-blueprint::before {
+  content: '';
+  position: absolute;
+  inset: 3% 2.5%;
+  background:
+    linear-gradient(to right, rgba(56, 189, 248, 0.5) 0 22px, transparent 22px) left 0 top 0 / 100% 1px no-repeat,
+    linear-gradient(to right, rgba(56, 189, 248, 0.5) 0 22px, transparent 22px) right 0 top 0 / 100% 1px no-repeat,
+    linear-gradient(to right, rgba(56, 189, 248, 0.5) 0 22px, transparent 22px) left 0 bottom 0 / 100% 1px no-repeat,
+    linear-gradient(to right, rgba(56, 189, 248, 0.5) 0 22px, transparent 22px) right 0 bottom 0 / 100% 1px no-repeat,
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.5) 0 22px, transparent 22px) left 0 top 0 / 1px 100% no-repeat,
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.5) 0 22px, transparent 22px) right 0 top 0 / 1px 100% no-repeat,
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.5) 0 22px, transparent 22px) left 0 bottom 0 / 1px 100% no-repeat,
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.5) 0 22px, transparent 22px) right 0 bottom 0 / 1px 100% no-repeat;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* Slow vertical scan across the blueprint field. */
+.capability-blueprint::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 180px;
+  background: linear-gradient(to bottom, transparent, rgba(56, 189, 248, 0.055) 55%, rgba(56, 189, 248, 0.09) 50%, transparent);
+  animation: capability-scan 9s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes capability-scan {
+  0%   { transform: translateY(-180px); }
+  100% { transform: translateY(100%); }
+}
+
+/* Measurement ticks along the left edge. */
+.capability-ticks {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(170, 190, 215, 0.55) 0 1px,
+    transparent 1px 22px
+  );
+  background-size: 7px 100%;
+  background-repeat: no-repeat;
+  opacity: 0.85;
+}
+
+/* ── Card polish: corner notch + hover lift ────────────────────────────────
+   This rule must NOT set `position`. The enhanced corridor layout needs
+   `.capability-card` to be `position:absolute` so the three cards stack in
+   Z-space inside the pinned corridor; declaring `position:relative` here
+   silently disabled the whole pinned scroll story (the cards stacked to
+   5461px, the pin stopped fitting the viewport, and the flag was reverted).
+   ───────────────────────────────────────────────────────────────────────── */
+.capability-card { --card-position: relative; }
+
+.capability-card::before {
+  content: '+';
+  position: absolute;
+  top: -10px;
+  left: -5px;
+  font-family: var(--mono);
+  font-size: 16px;
+  color: #38bdf88f;
+}
+
+.capability-card-1::before { color: #7fc4e88f; }
+.capability-card-2::before { color: #c084fc8f; }
+
+/* Fine inner rule echoing the blueprint. */
+.capability-card > .capability-card-top::after {
+  content: '';
+  position: absolute;
+  left: 34px;
+  right: 34px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(56, 189, 248, 0.45), transparent);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ── Diagram: make the travelling flow more legible ── */
+.capability-diagram { overflow: visible; }
+
+.capability-diagram-interface > div {
+  box-shadow: inset 0 0 22px rgba(56, 189, 248, 0.05);
+}
+.capability-diagram-media > div {
+  box-shadow: inset 0 0 22px rgba(168, 85, 247, 0.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capability-blueprint::after { animation: none; opacity: 0; }
+}
+
+
+/* ── Work act: delivery facts strip fills the lower half of the section ── */
+.immersive-work-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-top-color: rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.work-fact {
+  position: relative;
+  display: grid;
+  gap: 9px;
+  align-content: start;
+  padding: 26px 24px 24px;
+  background: rgba(14, 17, 24, 0.72);
+  transition: background 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-fact::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(56, 189, 248, 0.55), transparent);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.work-fact:hover { background: rgba(18, 23, 32, 0.88); }
+.work-fact:hover::before { opacity: 1; }
+
+.work-fact-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.86);
+}
+
+.work-fact strong {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--sans);
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+}
+
+.work-fact strong span {
+  font-size: 0.42em;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #38bdf8;
+  padding-left: 3px;
+}
+
+.work-fact-stack {
+  font-family: var(--mono) !important;
+  font-size: clamp(19px, 1.9vw, 26px) !important;
+  letter-spacing: -0.03em !important;
+}
+
+.work-fact-stack span { color: #7fc4e8 !important; }
+
+.work-fact p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--silver);
+  max-width: 30ch;
+}
+
+/* Fill the remaining vertical space in the work act with an editorial band. */
+.upgraded-work [data-work-pin] {
+  display: flex;
+  flex-direction: column;
+  min-height: min(100svh - 120px, 940px);
+}
+.upgraded-work .production-work-group [data-work-pin] { min-height: 0; }
+.upgraded-work .immersive-work-facts { margin-top: auto; }
+.upgraded-work .immersive-work-nav { margin-top: 28px; }
+
+@media (max-width: 1100px) {
+  .immersive-work-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .immersive-work-facts { grid-template-columns: 1fr; }
+  .work-fact { padding: 20px 18px; }
+  .work-fact p { max-width: none; }
+}
+
+
+/* ── Capability diagrams: real wireframes, not skeleton placeholders ── */
+.capability-diagram { gap: 18px; }
+
+.diagram-panel {
+  position: relative;
+  width: 42%;
+  min-width: 0;
+  padding: 11px 13px 12px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 3px;
+  background: linear-gradient(160deg, rgba(56, 189, 248, 0.055), rgba(10, 14, 22, 0.5));
+  color: #38bdf8;
+  overflow: hidden;
+  transition: border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), background 0.45s ease;
+}
+
+.capability-card:hover .diagram-panel {
+  border-color: rgba(56, 189, 248, 0.42);
+  background: linear-gradient(160deg, rgba(56, 189, 248, 0.1), rgba(10, 14, 22, 0.55));
+}
+
+.capability-card-1 .diagram-panel {
+  border-color: rgba(99, 102, 241, 0.24);
+  color: #818cf8;
+  background: linear-gradient(160deg, rgba(99, 102, 241, 0.06), rgba(10, 14, 22, 0.5));
+}
+.capability-card-1:hover .diagram-panel {
+  border-color: rgba(99, 102, 241, 0.45);
+  background: linear-gradient(160deg, rgba(99, 102, 241, 0.11), rgba(10, 14, 22, 0.55));
+}
+.capability-card-2 .diagram-panel {
+  border-color: rgba(168, 85, 247, 0.24);
+  color: #c084fc;
+  background: linear-gradient(160deg, rgba(168, 85, 247, 0.06), rgba(10, 14, 22, 0.5));
+}
+.capability-card-2:hover .diagram-panel {
+  border-color: rgba(168, 85, 247, 0.45);
+  background: linear-gradient(160deg, rgba(168, 85, 247, 0.11), rgba(10, 14, 22, 0.55));
+}
+
+.diagram-panel-label {
+  position: absolute;
+  top: 9px;
+  left: 12px;
+  font-family: var(--mono);
+  font-size: 7px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.85);
+}
+
+.diagram-panel-index {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: currentColor;
+}
+
+.diagram-wire {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 16px;
+}
+
+.diagram-panel-foot {
+  display: block;
+  margin-top: 7px;
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.05em;
+  color: rgba(148, 163, 184, 0.86);
+}
+
+/* Old generic skeleton rules are replaced by the panel system above. */
+.capability-diagram-interface > div { width: auto; height: auto; border: 0; padding: 0; background: none; }
+.capability-diagram-interface > div > span { display: none; }
+.capability-diagram-interface > div > b { display: none; }
+.capability-diagram-interface i { display: none; }
+.capability-diagram-interface small { display: none; }
+
+.capability-diagram-media > div { width: 42%; height: auto; border: 0; padding: 0; background: none; position: relative; }
+.capability-diagram-media small { position: absolute; top: 9px; left: 12px; font-size: 7px; letter-spacing: 0.09em; text-transform: uppercase; }
+.capability-diagram-media b {
+  display: block;
+  margin: 15px 0 9px;
+  font-size: 15px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: #8fc4e6;
+}
+.capability-diagram-media i { top: 11px; right: 12px; }
+.capability-diagram-media .diagram-panel-prompt { color: #c084fc; }
+.capability-diagram-media .diagram-wire { margin-top: 0; }
+.capability-diagram-media .diagram-panel-media small { position: static; display: block; margin-top: 7px; font-size: 7.5px; letter-spacing: 0.05em; text-transform: none; color: rgba(148, 163, 184, 0.86); }
+
+/* The prompt panel needs breathing room above its headline. */
+.diagram-panel-prompt { padding-top: 26px; }
+.diagram-panel-prompt b { color: #8fc4e6 !important; }
+
+/* Network diagram pulse travel. */
+.diagram-pulse {
+  position: absolute;
+  inset: 10px 0;
+  width: 100%;
+  height: calc(100% - 20px);
+  fill: none;
+  stroke: #2f7fb8;
+  stroke-width: 1.4;
+  stroke-dasharray: 4 10;
+  opacity: 0;
+  animation: diagram-pulse 3.4s linear infinite;
+}
+
+@keyframes diagram-pulse {
+  0%   { stroke-dashoffset: 28; opacity: 0; }
+  18%  { opacity: 0.85; }
+  82%  { opacity: 0.85; }
+  100% { stroke-dashoffset: -28; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diagram-pulse { animation: none; opacity: 0.4; stroke-dasharray: none; }
+}
+
+/* ── Legibility scrim ───────────────────────────────────────────────────────
+   The persistent WebGL canvas renders behind every section. Where a section's
+   copy sits over a bright part of the scene the type loses contrast. A soft
+   radial scrim anchored to the reading column guarantees the copy always has a
+   dark ground without dimming the 3D itself.
+   ───────────────────────────────────────────────────────────────────────── */
+.immersive-process ol,
+.immersive-service-list,
+.immersive-faq>.wrap>div:not(.workshop-heading),
+.arsenal-bento,
+.workshop-heading{position:relative;isolation:isolate}
+.immersive-process ol::before,
+.immersive-service-list::before,
+.immersive-faq>.wrap>div:not(.workshop-heading)::before,
+.arsenal-bento::before,
+.workshop-heading::before{content:'';position:absolute;inset:-6% -4%;z-index:-1;pointer-events:none;
+  background:radial-gradient(115% 95% at 28% 50%,rgba(6,7,10,.94) 0%,rgba(6,7,10,.86) 42%,rgba(6,7,10,.55) 68%,transparent 88%)}
+/* The process row is three equal columns, so the scrim must cover the whole
+   row evenly - a left-weighted radial would leave step 03 exposed to the
+   sculpture while steps 01 and 02 sat on flat ground. */
+.immersive-process ol::before{inset:-8% -6%;background:linear-gradient(180deg,rgba(6,7,10,.97) 0%,rgba(6,7,10,.93) 55%,rgba(6,7,10,.78) 82%,transparent 100%)}
+
+/* The about portrait sits on a white plate that breaks the dark canvas.
+   Feather it into the page instead of letting a hard white rectangle cut the
+   composition in half. */
+.immersive-about figure{background:#06070a;border-radius:2px;overflow:hidden;position:relative}
+.immersive-about figure::after{content:'';position:absolute;inset:-8% -6% -6% -6%;pointer-events:none;
+  background:radial-gradient(78% 70% at 42% 36%,rgba(56,189,248,.09) 0%,transparent 68%)}
+
+/* The capability act is a pinned corridor: the heading floats over the scene.
+   Give it its own scrim so the paragraph never falls below the contrast floor. */
+/* The act heading's scrim must cover the WHOLE heading, not clip its last
+   line. A 96px display line with line-height .95 is taller than its box, so
+   a scrim that stops at the box's bottom edge cut straight through the
+   second line - the bottom of the letters was visibly dimmed and the
+   heading read as sliced in half. The scrim is sized in px, not in
+   percentages, because a percentage of a tall box is unpredictable. */
+.immersive-act-heading{position:relative;isolation:isolate}
+.immersive-act-heading::before{content:'';position:absolute;inset:-90px -10% -70px -6%;z-index:-1;pointer-events:none;
+  background:radial-gradient(100% 100% at 22% 50%,rgba(6,7,10,.93) 0%,rgba(6,7,10,.8) 45%,transparent 82%)}
+
+/* ── Capability index ──────────────────────────────────────────────────────
+   The act heading was a headline and three axis chips in a mostly empty
+   frame. The index turns it into a specification the visitor can scan:
+   three disciplines, what each one delivers, in a ruled Swiss column.
+   ───────────────────────────────────────────────────────────────────────── */
+.capability-index{display:grid;gap:0;margin:30px 0 0;border-top:1px solid #ffffff1f;max-width:62ch}
+.capability-index>div{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:10px 28px;align-items:baseline;
+  padding:13px 0;border-bottom:1px solid #ffffff1f}
+.capability-index dt{display:flex;align-items:baseline;gap:12px;font-size:13px;font-weight:500;color:#e2e8f0;letter-spacing:-.01em}
+.capability-index dt span{font-family:var(--mono);font-size:9px;color:#38bdf8;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.capability-index>div:nth-child(2) dt span{color:#7fc4e8}
+.capability-index>div:nth-child(3) dt span{color:#e0a371}
+.capability-index dd{margin:0;font-size:12px;line-height:1.75;color:#94a3b8;max-width:44ch}
+.capability-index>div:hover dt{color:#7dd3fc}
+.capability-index>div:hover dd{color:#cbd5e1}
+@media(max-width:860px){
+  .capability-index>div{grid-template-columns:1fr;gap:6px;padding:12px 0}
+  .capability-index dd{max-width:none}
+}
+
+/* ── Deliverables cell ─────────────────────────────────────────────────────
+   The arsenal bento read as a stat gallery: five equal cards, three of them
+   a big number and a caption. The sixth cell replaces that filler with the
+   concrete list of what a client actually receives, which is the thing the
+   numbers were standing in for.
+   ───────────────────────────────────────────────────────────────────────── */
+.bento-deliverables{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.bento-deliverables h3{font-size:clamp(26px,2.6vw,38px);line-height:1.06;letter-spacing:-.025em}
+.deliverable-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+.deliverable-list li{display:flex;align-items:baseline;gap:13px;padding:11px 0;border-bottom:1px solid #ffffff1a;
+  font-size:13px;color:#cbd5e1;transition:color .22s ease,translate .22s ease}
+.deliverable-list li span{font-family:var(--mono);font-size:9px;color:#c9793f;font-variant-numeric:tabular-nums;letter-spacing:.04em;flex:none}
+.deliverable-list li:hover{color:#f8fafc;translate:3px 0}
+@media(max-width:1100px){
+  .bento-deliverables{grid-column:span 2}
+  .deliverable-list{grid-template-columns:1fr 1fr;gap:0 26px}
+}
+@media(max-width:760px){
+  .bento-deliverables{grid-column:span 1}
+  .deliverable-list{grid-template-columns:1fr}
+  .deliverable-list li{font-size:12px;padding:10px 0}
+}

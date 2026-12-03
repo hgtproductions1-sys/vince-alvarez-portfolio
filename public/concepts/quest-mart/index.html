@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-concept="quest-mart">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>QUEST MART/Pixel Art — Vince Alvarez</title><meta name="description" content="A pixel-art indie game and collectible shop. Inspect original illustrated items and fill an interactive sample backpack."><link rel="canonical" href="https://vincealvarez.site/concepts/quest-mart/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">  <script type="module" crossorigin src="/assets/questmart-Ch_GTKyZ.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="/assets/concept-pagination-DA6efiHx.js">
+  <link rel="stylesheet" crossorigin href="/assets/concept-pagination-B5ATYpXn.css">
+  <link rel="stylesheet" crossorigin href="/assets/questmart-Bf5oVefI.css">
+  <link rel="stylesheet" href="/assets/concept-hud.css">
+  <link rel="stylesheet" href="/assets/concept-upgrades.css">
+  <style id="quest-polish">
+    .world-hero {
+      padding-top: clamp(16px, 2.5vh, 32px) !important;
+      padding-bottom: clamp(20px, 3vh, 40px) !important;
+    }
+    .hero-top {
+      margin-bottom: 12px !important;
+    }
+    #hero-title {
+      font-size: clamp(40px, 5.2vw, 68px) !important;
+      line-height: 1.05 !important;
+      margin-bottom: 20px !important;
+    }
+    .world-window {
+      max-width: 1040px !important;
+      margin: 0 auto !important;
+      box-shadow: 6px 6px 0 #172d46 !important;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .world-window:hover {
+      transform: translateY(-2px) !important;
+    }
+    .pixel-button, .add-button {
+      transition: all 0.15s ease !important;
+    }
+    .pixel-button:hover, .add-button:hover {
+      transform: translate(-2px, -2px) !important;
+      box-shadow: 4px 4px 0 #172d46 !important;
+    }
+    .pixel-button:active, .add-button:active {
+      transform: translate(1px, 1px) !important;
+      box-shadow: 1px 1px 0 #172d46 !important;
+    }
+    .product {
+      transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    }
+    .product:hover {
+      transform: translateY(-4px) !important;
+      box-shadow: 4px 4px 0 #172d46 !important;
+    }
+    .cloud-a {
+      animation: cloud-float 20s ease-in-out infinite alternate !important;
+    }
+    .cloud-b {
+      animation: cloud-float 25s ease-in-out infinite alternate-reverse !important;
+    }
+    @keyframes cloud-float {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(24px); }
+    }
+    .hero-coin {
+      animation: coin-bob 2.5s ease-in-out infinite alternate !important;
+    }
+    @keyframes coin-bob {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-6px); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="sprite-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="sprite-console" viewBox="0 0 120 120"><path d="M25 15h60v5h10v80H85v10H25v-5H15V25h10z" fill="#172d46"/><path d="M25 25h60v70H25z" fill="#d7d6ad"/><path d="M32 32h46v34H32z" fill="#172d46"/><path d="M38 38h34v22H38z" fill="#8ea577"/><path d="M43 49h6v-5h17v6H54v5H43z" fill="#d8e7b3"/><path d="M35 75h7v-7h7v7h7v7h-7v7h-7v-7h-7z" fill="#172d46"/><path d="M68 76h8v8h-8zM79 68h7v8h-7z" fill="#cd6546"/><path d="M61 98h22v4H61z" fill="#f8eccb"/></symbol>
+    <symbol id="sprite-cat" viewBox="0 0 120 120"><path d="M22 14h17v14h43V14h17v75H88v16H30V89H20V40H12V25h10z" fill="#172d46"/><path d="M29 27h9v11h44V27h10v55H82v15H37V82H28z" fill="#df954e"/><path d="M38 47h10v12H38zm34 0h10v12H72z" fill="#172d46"/><path d="M54 64h12v7H54zM48 77h24v6H48z" fill="#172d46"/><path d="M14 71H5v22h9v10h20v-9H22V82h-8z" fill="#df954e"/><path d="M39 89h14v8H39zm30 0h13v8H69z" fill="#fff0c9"/></symbol>
+    <symbol id="sprite-map" viewBox="0 0 120 120"><path d="m12 24 31-8 34 8 31-8v82l-31 8-34-8-31 8z" fill="#172d46"/><path d="m20 31 23-6 34 8 23-6v63l-23 6-34-8-23 7z" fill="#f7e5ac"/><path d="m43 25 7 2v63l-7-2zm34 8 6-2v63l-6 2z" fill="#c4b887"/><path d="M28 43h8v8h-8zm28 17h8v8h-8zm32 14h8v8h-8z" fill="#759565"/><path d="M27 73h9v-9h8v9h9v9h-9v9h-8v-9h-9z" fill="#cd6546"/></symbol>
+    <symbol id="sprite-robot" viewBox="0 0 120 120"><path d="M54 10h12v15h19v10h10v45H84v23H72v9H48v-9H36V80H25V35h10V25h19z" fill="#172d46"/><path d="M35 36h50v35H35zm12 44h26v20H47z" fill="#b6c7a2"/><path d="M44 44h10v13H44zm22 0h10v13H66z" fill="#172d46"/><path d="M47 62h27v4H47z" fill="#f8eccb"/><path d="M54 84h12v10H54z" fill="#cd6546"/><path d="M14 43h11v29H14zm81 0h11v29H95z" fill="#df954e"/></symbol>
+    <symbol id="sprite-sword" viewBox="0 0 120 120"><path d="M83 9h27v27L64 82l9 9-10 10-15-15-19 19-14-14 19-19-15-15 10-10 9 9z" fill="#172d46"/><path d="M87 19h13v13L54 78l-13-13z" fill="#dce7dd"/><path d="m87 19 7 7-47 47-6-8z" fill="#91b0b6"/><path d="m29 57 34 34-4 4-34-34zm12 23 8 8-20 18-8-8z" fill="#df954e"/></symbol>
+    <symbol id="sprite-cartridge" viewBox="0 0 120 120"><path d="M24 14h72v15h8v74H16V29h8z" fill="#172d46"/><path d="M29 25h62v10h3v58H26V35h3z" fill="#b6c7a2"/><path d="M35 35h50v40H35z" fill="#f7e5ac"/><path d="M40 60h10V48h10v-8h10v15h10v13H40z" fill="#6e8e5e"/><path d="M35 83h50v8H35z" fill="#172d46"/><path d="M45 83h5v8h-5zm15 0h5v8h-5zm15 0h5v8h-5z" fill="#df954e"/></symbol>
+  </defs></svg>
+  <div class="concept-bar"><span>Fictional concept by Vince Alvarez</span><span><button type="button" class="motion-toggle" aria-pressed="false">Pause motion</button><a href="/#work">Back to portfolio</a></span></div>
+  <header class="shop-header"><a class="logo" href="#" aria-label="Quest Mart home"><span class="logo-spark" aria-hidden="true">✦</span><span>QUEST<br>MART</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="shop-nav">Menu +</button><nav id="shop-nav" aria-label="Main navigation"><a href="#shop">The item shop</a><a href="#quest-log">Quest log</a><a href="#backpack" class="nav-backpack">Backpack <span id="nav-count">0</span></a></nav><span class="open-sign"><i></i> Shop is open</span></header>
+  <main id="main">
+    <section class="world-hero" aria-labelledby="hero-title"><div class="hero-top"><p class="intro-label">A small shop for your next big adventure.</p><p class="coordinates" aria-hidden="true">SAVE POINT 01<br>36.08 N / 140.11 E</p></div><h1 id="hero-title">GOOD FINDS.<br>GREAT QUESTS.</h1><div class="world-window"><div class="window-bar"><span><i></i><i></i><i></i></span><p>Welcome to the neighbourhood</p><span aria-hidden="true">− □ ×</span></div><div class="pixel-world"><svg viewBox="0 0 1120 480" role="img" aria-label="Original pixel-art illustration of a small game shop in a forest village, with a winding path, trees, clouds and a traveller."><defs><pattern id="grass" width="36" height="30" patternUnits="userSpaceOnUse"><path d="M5 20h3v-5h3v8H5zm20-10h3V6h3v7h-6z" fill="#789163"/></pattern><pattern id="roof" width="24" height="16" patternUnits="userSpaceOnUse"><path d="M0 0h24v16H0z" fill="#b45139"/><path d="M0 12h24v4H0zM18 0h4v12h-4z" fill="#813b35"/></pattern></defs><path fill="#c5dac1" d="M0 0h1120v480H0z"/><g class="pixel-cloud cloud-a" fill="#f7f0d5"><path d="M110 45h55V30h75v15h30v35H95V60h15z"/><path d="M820 35h45V20h60v15h35v25H805V45h15z"/></g><g class="pixel-cloud cloud-b" fill="#e7ead2"><path d="M510 27h33V15h50v12h31v24H500V38h10z"/></g><path d="M0 185h80v-25h105v-25h120v27h110v-33h90v35h112v-25h105v25h110v-29h125v27h163v50H0z" fill="#93ae86"/><path d="M0 211h100v-15h100v20h113v-23h143v18h92v-19h160v20h129v-17h109v18h174v267H0z" fill="#aec18b"/><path d="M0 240h1120v240H0z" fill="url(#grass)"/><path d="M426 480v-25h35v-27h48v-25h53v-27h53v-26h58v-25h49v-27h44v-23h65v23h-31v27h-44v25h-50v26h-58v26h-53v26h-53v25h-47v27z" fill="#e5c58a"/><path d="M440 480v-12h35v-27h48v-25h54v-27h52v-26h58v-25h49v-27h45v-23h39" stroke="#c7a679" stroke-width="5" fill="none"/>
+      <g fill="#355d49"><path d="M49 69h30v20h20v27h19v48H11v-48h19V89h19z"/><path d="M103 134h31v19h22v29h17v49H63v-49h18v-29h22z"/><path d="M210 78h25v23h21v28h15v42H169v-42h16v-28h25z"/><path d="M949 65h30v22h20v26h21v50H909v-50h20V87h20z"/><path d="M1035 128h31v20h20v28h20v49H995v-49h20v-28h20z"/></g><g fill="#244939"><path d="M20 146h89v18H20zm52 64h93v20H72zm106-56h83v17h-83zm740-9h93v18h-93zm85 60h94v20h-94z"/></g><g fill="#8a6546"><path d="M51 164h23v78H51zm56 66h23v83h-23zm103-59h22v69h-22zm740-8h24v84h-24zm87 62h24v91h-24z"/></g>
+      <g class="shop-building"><path d="M397 183h352v174H397z" fill="#e1d5aa"/><path d="M412 198h322v146H412z" fill="#f8eccc"/><path d="M383 174h381v22H383z" fill="#172d46"/><path d="M412 147h322v28H412zm20-27h281v27H432zm22-26h237v26H454zm22-26h194v26H476z" fill="url(#roof)"/><path d="M467 60h213v15H467z" fill="#172d46"/><path d="M383 176v-16h30v-27h20v-26h22V81h21V60h15v20h-15v27h-22v26h-21v27h-20v16zm381 0v-16h-30v-27h-21v-26h-22V81h-21V60h-15v20h15v27h22v26h21v27h21v16z" fill="#172d46"/><path d="M425 216h81v80h-81zm213 0h73v80h-73z" fill="#172d46"/><path d="M435 226h61v60h-61zm213 0h53v60h-53z" fill="#7b9b91"/><path d="M460 226h7v60h-7zm-25 26h61v7h-61zm236-26h7v60h-7zm-23 26h53v7h-53z" fill="#172d46"/><path d="M542 216h70v128h-70z" fill="#172d46"/><path d="M553 227h48v117h-48z" fill="#bd6a47"/><path d="M583 270h10v10h-10z" fill="#f4d46e"/><path d="M392 344h365v14H392zm-13 14h390v14H379z" fill="#8b7960"/><path d="M490 182h167v37H490z" fill="#172d46"/><path d="M496 188h155v25H496z" fill="#e7a556"/><text x="573" y="206" text-anchor="middle" fill="#172d46" font-size="14" font-family="monospace" font-weight="bold">QUEST MART</text><path d="M716 278h20v66h-20" fill="#759565"/><path d="M707 302h39v43h-39z" fill="#c77749"/><path d="M390 303h28v43h-28z" fill="#c77749"/><path d="M384 286h40v22h-40z" fill="#759565"/></g>
+      <g fill="#f7e5ac" stroke="#172d46" stroke-width="6"><path d="M792 350h72v61h-72z"/><path d="M803 335h50v15h-50z"/></g><path d="M802 364h51v6h-51zm12 12h27v6h-27z" fill="#172d46"/><g class="hero-traveller"><path d="M292 302h25v10h14v17h-13v12h-26v-12h-9v-17h9z" fill="#172d46"/><path d="M293 313h24v17h-24z" fill="#edbd86"/><path d="M286 336h41v39h-41z" fill="#cd6546"/><path d="M290 375h12v20h-12zm21 0h12v20h-12z" fill="#172d46"/><path d="M278 346h8v23h-8zm49 0h9v23h-9z" fill="#edbd86"/><path d="M286 296h35v17h-35zm-10 17h54v7h-54z" fill="#dfa154"/><path d="M305 323h5v5h-5z" fill="#172d46"/></g><g fill="#e7a556"><path d="M186 337h9v9h-9zm16 12h9v9h-9zm-18 13h9v9h-9zm699 50h9v9h-9zm17 12h9v9h-9z"/></g><g class="hero-coin"><path d="M851 111h25v8h9v31h-9v8h-25v-8h-9v-31h9z" fill="#172d46"/><path d="M854 120h20v29h-20z" fill="#e7a556"/><path d="M861 125h6v19h-6z" fill="#f7e5ac"/></g></svg><div class="world-hint"><span class="pixel-dot" aria-hidden="true"></span><span>New things. Familiar feeling.</span></div><a class="world-enter pixel-button" href="#shop">Enter the item shop <span aria-hidden="true">↓</span></a></div></div><div class="hero-bottom"><p>Indie games, tiny treasures,<br>and equipment for the everyday adventurer.</p><a class="text-link" href="#quest-log">First time here? Read the quest log ↗</a></div></section>
+    <section class="shop-section" id="shop" aria-labelledby="shop-heading"><div class="section-top"><h2 id="shop-heading">THE ITEM SHOP</h2><p>Find something worth carrying.</p></div><div class="shop-layout"><div class="stock"><div class="filters" role="group" aria-label="Filter items"><button type="button" data-category="all" aria-pressed="true">All items <span>6</span></button><button type="button" data-category="games" aria-pressed="false">Games</button><button type="button" data-category="gear" aria-pressed="false">Gear</button><button type="button" data-category="collectibles" aria-pressed="false">Collectibles</button></div><div class="product-grid">
+      <article class="product" data-item="pocket-player" data-kind="gear"><div class="product-art green"><span class="item-number">ITEM 001</span><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sprite-console"/></svg><span class="rarity">UNCOMMON</span></div><div class="product-info"><span>Gear / Handheld</span><h3>Pocket Player</h3><p>A little screen. A whole new world.</p><div><strong>₱1,800</strong><button type="button" data-inspect="pocket-player" aria-label="Inspect Pocket Player">Inspect ↗</button></div><button class="add-button" type="button" data-add="pocket-player">+ Add to backpack</button></div></article>
+      <article class="product" data-item="mosswood" data-kind="games"><div class="product-art yellow"><span class="item-number">ITEM 002</span><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sprite-cartridge"/></svg><span class="rarity">INDIE PICK</span></div><div class="product-info"><span>Games / Adventure</span><h3>Mosswood Tales</h3><p>Get lost. Find a little magic.</p><div><strong>₱640</strong><button type="button" data-inspect="mosswood" aria-label="Inspect Mosswood Tales">Inspect ↗</button></div><button class="add-button" type="button" data-add="mosswood">+ Add to backpack</button></div></article>
+      <article class="product" data-item="puddle-cat" data-kind="collectibles"><div class="product-art orange"><span class="item-number">ITEM 003</span><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sprite-cat"/></svg><span class="rarity">VERY GOOD PAL</span></div><div class="product-info"><span>Collectibles / Companion</span><h3>Puddle Cat</h3><p>Excellent at absolutely nothing.</p><div><strong>₱380</strong><button type="button" data-inspect="puddle-cat" aria-label="Inspect Puddle Cat">Inspect ↗</button></div><button class="add-button" type="button" data-add="puddle-cat">+ Add to backpack</button></div></article>
+      <article class="product" data-item="wayfinder" data-kind="gear"><div class="product-art cream"><span class="item-number">ITEM 004</span><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sprite-map"/></svg><span class="rarity">EXPLORER KIT</span></div><div class="product-info"><span>Gear / Field notes</span><h3>Wayfinder Notes</h3><p>For the routes you make yourself.</p><div><strong>₱290</strong><button type="button" data-inspect="wayfinder" aria-label="Inspect Wayfinder Notes">Inspect ↗</button></div><button class="add-button" type="button" data-add="wayfinder">+ Add to backpack</button></div></article>
+      <article class="product" data-item="little-bolt" data-kind="collectibles"><div class="product-art blue"><span class="item-number">ITEM 005</span><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sprite-robot"/></svg><span class="rarity">LIMITED PAL</span></div><div class="product-info"><span>Collectibles / Companion</span><h3>Little Bolt</h3><p>Brings exactly one useful idea.</p><div><strong>₱420</strong><button type="button" data-inspect="little-bolt" aria-label="Inspect Little Bolt">Inspect ↗</button></div><button class="add-button" type="button" data-add="little-bolt">+ Add to backpack</button></div></article>
+      <article class="product" data-item="tiny-hero" data-kind="games"><div class="product-art pink"><span class="item-number">ITEM 006</span><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sprite-sword"/></svg><span class="rarity">NEW QUEST</span></div><div class="product-info"><span>Games / Action</span><h3>Tiny Hero</h3><p>A very small sword. A very big day.</p><div><strong>₱520</strong><button type="button" data-inspect="tiny-hero" aria-label="Inspect Tiny Hero">Inspect ↗</button></div><button class="add-button" type="button" data-add="tiny-hero">+ Add to backpack</button></div></article>
+    </div><p class="stock-status" role="status" aria-live="polite">Showing 6 items.</p></div><aside class="backpack" id="backpack" aria-labelledby="pack-title"><div class="pack-header"><h3 id="pack-title">YOUR BACKPACK</h3><span id="pack-count">0 / 6</span></div><div class="inventory-slots" aria-label="Backpack inventory"><div class="inventory-slot"><span>+</span></div><div class="inventory-slot"><span>+</span></div><div class="inventory-slot"><span>+</span></div><div class="inventory-slot"><span>+</span></div><div class="inventory-slot"><span>+</span></div><div class="inventory-slot"><span>+</span></div></div><p id="pack-hint">Every adventure starts with an empty bag.</p><ul id="pack-items"></ul><div class="pack-total"><span>Sample total</span><strong id="pack-price">₱0</strong></div><button class="pixel-button checkout" id="review-pack" type="button" disabled>Review your finds <span aria-hidden="true">↗</span></button><button class="empty-pack" type="button" id="empty-pack" hidden>Empty backpack</button><p class="demo-caption">A local shop preview. Your inventory stays in this page session.</p><span class="pack-status visually-hidden" role="status" aria-live="polite"></span></aside></div></section>
+    <section class="quest-log" id="quest-log"><div class="quest-icon" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#sprite-map"/></svg></div><div class="quest-log-content"><p class="quest-label">A note from the shopkeeper</p><h2>TAKE THE<br>SCENIC ROUTE.</h2><p>Some of the best things are the ones you stumble across. A game made by three friends. A tiny desk companion. A notebook for the idea you haven’t had yet.</p><p>Quest Mart is an imagined corner shop for people who still like to play.</p><a href="#shop" class="pixel-button">See what’s in store <span aria-hidden="true">↑</span></a></div><div class="quest-stamp" aria-hidden="true">SIDE<br>QUEST<br>ACCEPTED</div></section>
+    <section class="cu-section" data-od-id="quest-mart-counter" aria-labelledby="cu-quest-title">
+      <div class="cu-head">
+        <div>
+          <p class="cu-kicker">Save Point 02 // Inside the Counter</p>
+          <h2 id="cu-quest-title" class="cu-title">EXPLORE THE PIXEL SHELVES.</h2>
+        </div>
+        <p class="cu-lead">Lantern-lit shelves, a sleeping cat above the cartridges, and field-tested loot ready to pack into your inventory.</p>
+      </div>
+      <div class="cu-grid">
+        <article class="cu-card"><figure class="cu-figure"><div class="cu-media"><img src="/images/concept-upgrades/quest-mart-interior.webp" alt="16-bit pixel art illustration of the cozy Quest Mart shop counter with potions, handhelds, and a sleeping orange cat" width="1440" height="960" loading="lazy" decoding="async"></div><figcaption class="cu-caption"><div class="cu-caption-meta"><span>ZONE 01</span><span>COUNTER</span></div><h3>The Lantern Counter</h3><p>Stocked with handheld consoles, forest maps, and one very unbothered shop cat.</p></figcaption></figure></article>
+        <article class="cu-card"><figure class="cu-figure"><div class="cu-media"><img src="/images/concept-upgrades/quest-mart-loot.webp" alt="16-bit isometric pixel art flat-lay of a cartridge, explorer journal, brass compass, sword charm, and backpack" width="1440" height="960" loading="lazy" decoding="async"></div><figcaption class="cu-caption"><div class="cu-caption-meta"><span>ZONE 02</span><span>FIELD KIT</span></div><h3>Everyday Adventurer Loot</h3><p>Isometric cartridges, compasses, and pocket relics ready for your next detour.</p></figcaption></figure></article>
+      </div>
+      <div class="cu-workbench" id="cu-quest-dialogue">
+        <div class="cu-tabs" role="group" aria-label="Talk to the shopkeeper">
+          <button type="button" class="cu-tab" data-cu-choice="hello" aria-pressed="true"><span><strong>SAY HELLO</strong><small>Ask what just arrived</small></span><span aria-hidden="true">▶</span></button>
+          <button type="button" class="cu-tab" data-cu-choice="rumours" aria-pressed="false"><span><strong>TOWN RUMOURS</strong><small>Hints from Mosswood</small></span><span aria-hidden="true">▶</span></button>
+          <button type="button" class="cu-tab" data-cu-choice="pick" aria-pressed="false"><span><strong>DAILY PICK</strong><small>Shopkeeper favourite</small></span><span aria-hidden="true">▶</span></button>
+        </div>
+        <div class="cu-panel" aria-live="polite">
+          <h3 class="cu-panel-title" data-cu-title>“Welcome in! Shake the rain off your boots.”</h3>
+          <p class="cu-panel-copy" data-cu-copy>Every cartridge on that shelf was tested on an actual Friday night. Need a Pocket Player or a sleepy Puddle Cat for your desk?</p>
+          <div class="cu-bars">
+            <div class="cu-bar-row"><span>COZY STAT</span><div class="cu-bar-track"><div class="cu-bar-fill" data-cu-bar="0" style="width:90%"></div></div><span>MAX</span></div>
+            <div class="cu-bar-row"><span>CHARM</span><div class="cu-bar-track"><div class="cu-bar-fill" data-cu-bar="1" style="width:95%"></div></div><span>+9</span></div>
+            <div class="cu-bar-row"><span>LORE DEPTH</span><div class="cu-bar-track"><div class="cu-bar-fill" data-cu-bar="2" style="width:76%"></div></div><span>HIGH</span></div>
+          </div>
+          <dl class="cu-specs">
+            <div><dt>Dialogue</dt><dd data-cu-spec="0">LVL 01 Greeting</dd></div>
+            <div><dt>Checkpoint</dt><dd data-cu-spec="1">Save Point Active</dd></div>
+            <div><dt>Inventory</dt><dd data-cu-spec="2">6 Items Stocked</dd></div>
+          </dl>
+          <button type="button" class="cu-action" data-cu-action>Inspect Mosswood Tales ↗</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div><a class="logo" href="#">QUEST<br>MART</a><p>Keep a little room<br>for adventure.</p><a class="footer-contact" href="/?concept=quest-mart#contact">Build a world for your business ↗</a></div><p class="footer-meta"><span>QUEST MART/Pixel Art</span><span>Original fictional shop, games and pixel illustrations.</span><a href="/#work">Return to portfolio</a></p></footer>
+  <dialog id="item-dialog" aria-labelledby="item-title"><div class="dialog-bar"><span>ITEM INSPECTOR</span><button type="button" class="close-dialog" aria-label="Close item details">×</button></div><div class="dialog-art"><svg viewBox="0 0 120 120" aria-hidden="true"><use id="detail-sprite" href="#sprite-console"/></svg></div><p id="detail-category"></p><h2 id="item-title">Pocket Player</h2><p id="detail-copy"></p><div class="detail-price"><span>Sample price</span><strong id="detail-price"></strong></div><button class="pixel-button" id="detail-add" type="button">Add to backpack +</button><p class="dialog-status" role="status"></p></dialog>
+  <dialog id="pack-dialog" aria-labelledby="review-title"><div class="dialog-bar"><span>INVENTORY SAVED</span><button type="button" class="close-dialog" aria-label="Close backpack review">×</button></div><div class="review-body"><span class="review-star" aria-hidden="true">✦</span><h2 id="review-title">GOOD FINDS,<br>TRAVELLER.</h2><ul id="review-items"></ul><div class="detail-price"><span>Sample total</span><strong id="review-price"></strong></div><p>Your backpack is a local demonstration. This preview creates a selection summary.</p><button type="button" class="pixel-button close-review">Back to the adventure</button></div></dialog>
+  <script>window.__CONCEPT_ORDER__=["aurel-house","opera-sol","northline","aeris","buddy-pantry","quest-mart","maison-vela","stillform","cherry-byte","raw-index","cipher-grid","afterhours"];window.__CONCEPT_TITLES__={"aurel-house":"Aurel House","opera-sol":"Opera Sol","northline":"Northline","aeris":"Aeris","buddy-pantry":"Buddy Pantry","quest-mart":"Quest Mart","maison-vela":"Maison Vela","stillform":"Stillform","cherry-byte":"Cherry Byte","raw-index":"Raw Index","cipher-grid":"Cipher Grid","afterhours":"Afterhours"};</script>
+  <script src="/assets/concept-hud.js" defer></script>
+  <script src="/assets/concept-upgrades.js" defer></script>
+</body>
+</html>

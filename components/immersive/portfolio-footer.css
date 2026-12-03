@@ -1,0 +1,54 @@
+/* Finish on the same grid as the contact section, with one shared baseline. */
+.immersive-portfolio .immersive-footer.portfolio-footer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-areas: 'brand copyright social location';
+  align-items: center;
+  gap: 16px clamp(24px, 3vw, 52px);
+  padding: 24px 0;
+  border-top: 1px solid #ffffff26;
+  background: transparent;
+  color: #b5c3d4;
+  font-size: 11px;
+  line-height: 1.65;
+}
+.immersive-portfolio .portfolio-footer > * { min-width: 0; margin: 0; }
+.immersive-portfolio .portfolio-footer .portfolio-footer-brand {
+  grid-area: brand;
+  justify-self: start;
+  justify-content: flex-start;
+  gap: 14px;
+  font-size: 14px;
+  color: #e2e8f0;
+}
+.immersive-portfolio .portfolio-footer .portfolio-footer-brand > span { margin-left: 0; color: #38bdf8; }
+.immersive-portfolio .portfolio-footer .portfolio-footer-copyright { grid-area: copyright; justify-self: center; }
+.immersive-portfolio .portfolio-footer .portfolio-footer-social {
+  grid-area: social;
+  justify-self: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: #e2e8f0;
+}
+.immersive-portfolio .portfolio-footer .portfolio-footer-social > span { color: #38bdf8; }
+.immersive-portfolio .portfolio-footer .portfolio-footer-location { grid-area: location; text-align: right; }
+@media (max-width: 900px) {
+  .immersive-portfolio .immersive-footer.portfolio-footer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'brand social' 'copyright location';
+  }
+  .immersive-portfolio .portfolio-footer .portfolio-footer-copyright { justify-self: start; }
+  .immersive-portfolio .portfolio-footer .portfolio-footer-social { justify-self: end; }
+}
+@media (max-width: 767px) {
+  .immersive-portfolio .immersive-footer.portfolio-footer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'brand social' 'copyright copyright' 'location location';
+    gap: 6px 20px;
+    padding: 20px 0 28px;
+    font-size: 10px;
+  }
+  .immersive-portfolio .portfolio-footer .portfolio-footer-brand { font-size: 13px; }
+  .immersive-portfolio .portfolio-footer .portfolio-footer-location { text-align: left; color: #91a4bc; }
+}

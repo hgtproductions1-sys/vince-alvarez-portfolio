@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-concept="maison-vela">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MAISON VELA/Luxury Typography</title>
+  <meta name="description" content="MAISON VELA/Luxury Typography. A fictional jewellery atelier exploring sculptural silver, quiet gestures and personal appointments. A website concept by Vince Alvarez.">
+  <link rel="canonical" href="https://vincealvarez.site/concepts/maison-vela/">
+  <meta name="theme-color" content="#171719">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/italiana-400.ttf" as="font" type="font/ttf" crossorigin>
+  <script type="module" crossorigin src="/assets/maisonvela-BQz-lvjm.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="/assets/concept-pagination-DA6efiHx.js">
+  <link rel="stylesheet" crossorigin href="/assets/concept-pagination-B5ATYpXn.css">
+  <link rel="stylesheet" crossorigin href="/assets/maisonvela-CAgz8ILq.css">
+  <link rel="stylesheet" href="/assets/concept-hud.css">
+  <link rel="stylesheet" href="/assets/concept-upgrades.css">
+  <style id="vela-polish">
+    .vela-hero {
+      padding-top: clamp(24px, 4vh, 48px) !important;
+      padding-bottom: clamp(20px, 3vh, 36px) !important;
+    }
+    .hero-edition {
+      color: #d2d1cd !important;
+      font-weight: 400 !important;
+      letter-spacing: 0.05em !important;
+    }
+    .hero-note p {
+      color: #f1f0eb !important;
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+      letter-spacing: -0.01em !important;
+    }
+    .line-link {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      color: #d2d1cd !important;
+      border-bottom: 1px solid rgba(210, 209, 205, 0.4) !important;
+      padding-bottom: 4px !important;
+      transition: all 0.25s ease !important;
+    }
+    .line-link:hover {
+      color: #ffffff !important;
+      border-color: #ffffff !important;
+      transform: translateX(3px) !important;
+    }
+    .hero-object {
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7) !important;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .hero-object:hover {
+      transform: translateY(-4px) scale(1.01) !important;
+    }
+    .piece-row {
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .piece-row:hover {
+      background: rgba(255, 255, 255, 0.06) !important;
+      transform: translateX(4px) !important;
+    }
+    .appointment-submit, .piece-appointment {
+      background: linear-gradient(135deg, rgba(210, 209, 205, 0.15), rgba(36, 36, 37, 0.9)) !important;
+      border: 1px solid rgba(210, 209, 205, 0.4) !important;
+      color: #ffffff !important;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
+      transition: all 0.25s ease !important;
+    }
+    .appointment-submit:hover, .piece-appointment:hover {
+      transform: translateY(-2px) !important;
+      border-color: #ffffff !important;
+      box-shadow: 0 10px 30px rgba(210, 209, 205, 0.2) !important;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="object-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="vela-silver" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#747674"/><stop offset=".18" stop-color="#fcfcf9"/><stop offset=".34" stop-color="#a9aaa7"/><stop offset=".53" stop-color="#eff0eb"/><stop offset=".69" stop-color="#777b7a"/><stop offset=".87" stop-color="#dedfd9"/><stop offset="1" stop-color="#a2a5a2"/></linearGradient>
+      <linearGradient id="vela-silver-dark" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#5e6260"/><stop offset=".35" stop-color="#b7bab5"/><stop offset=".65" stop-color="#4e5250"/><stop offset="1" stop-color="#b0b4ad"/></linearGradient>
+      <linearGradient id="vela-pearl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fdfcf6"/><stop offset=".28" stop-color="#e6dfcf"/><stop offset=".6" stop-color="#f7f2e9"/><stop offset="1" stop-color="#bbb4a4"/></linearGradient>
+      <linearGradient id="vela-gold" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="#716047"/><stop offset=".18" stop-color="#eedeb6"/><stop offset=".45" stop-color="#b39968"/><stop offset=".7" stop-color="#f1e2bb"/><stop offset="1" stop-color="#826c47"/></linearGradient>
+      <symbol id="vela-orbit" viewBox="0 0 600 600"><ellipse cx="300" cy="477" rx="158" ry="15" fill="currentColor" opacity=".07"/><g transform="rotate(-24 300 300)"><ellipse cx="300" cy="303" rx="157" ry="183" fill="none" stroke="url(#vela-silver-dark)" stroke-width="41"/><ellipse cx="300" cy="294" rx="157" ry="183" fill="none" stroke="url(#vela-silver)" stroke-width="34"/><ellipse cx="300" cy="290" rx="147" ry="174" fill="none" stroke="#f8f9f5" stroke-width="2" opacity=".7"/><path d="M204 151c29-26 64-36 99-35" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></g></symbol>
+      <symbol id="vela-arc" viewBox="0 0 600 600"><ellipse cx="300" cy="463" rx="198" ry="16" fill="currentColor" opacity=".07"/><g transform="rotate(-19 300 300)"><path d="M180 377c-61-31-83-79-59-127 36-74 196-112 299-67 82 36 103 109 45 161" fill="none" stroke="url(#vela-silver-dark)" stroke-width="66" stroke-linecap="round"/><path d="M182 362c-61-31-83-79-59-127 36-74 196-112 299-67 82 36 103 109 45 161" fill="none" stroke="url(#vela-silver)" stroke-width="58" stroke-linecap="round"/><path d="M134 236c38-73 193-103 283-64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".65"/><ellipse cx="182" cy="361" rx="23" ry="29" transform="rotate(-38 182 361)" fill="url(#vela-silver-dark)"/><ellipse cx="466" cy="329" rx="25" ry="29" transform="rotate(29 466 329)" fill="url(#vela-silver-dark)"/></g></symbol>
+      <symbol id="vela-line" viewBox="0 0 600 600"><ellipse cx="300" cy="503" rx="70" ry="8" fill="currentColor" opacity=".07"/><path d="M140 28c29 108 89 216 160 281C378 236 428 127 460 28" fill="none" stroke="url(#vela-gold)" stroke-width="5"/><path d="M144 28c29 108 87 212 156 277" fill="none" stroke="#f6e8c3" stroke-width="1"/><ellipse cx="300" cy="319" rx="12" ry="19" fill="none" stroke="url(#vela-gold)" stroke-width="7"/><path d="M300 326c42 25 63 72 47 108-11 26-27 40-47 40s-36-14-47-40c-16-36 5-83 47-108Z" fill="url(#vela-pearl)" stroke="url(#vela-gold)" stroke-width="8"/><path d="M299 347c-25 21-38 51-28 76" fill="none" stroke="#fff" stroke-width="3" opacity=".65"/></symbol>
+    </defs>
+  </svg>
+  <aside class="concept-strip" aria-label="Concept preview"><p>MAISON VELA/Luxury Typography <span>— a fictional jewellery atelier</span></p><div><button class="motion-control" type="button" aria-pressed="false">Pause motion</button><a href="/#work">Vince Alvarez portfolio</a></div></aside>
+  <header class="atelier-header">
+    <a class="atelier-monogram" href="#main" aria-label="Maison Vela home">MV<span aria-hidden="true">/</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="atelier-navigation" hidden>Menu</button>
+    <nav id="atelier-navigation" aria-label="Main navigation"><a href="#collection">The collection</a><a href="#atelier">The atelier</a><a href="#appointments">Personal appointments</a></nav>
+    <a class="header-visit" href="#appointments">A moment for you <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main">
+    <section class="vela-hero" aria-labelledby="hero-title">
+      <h1 id="hero-title"><span>Maison</span><span>Vela</span></h1>
+      <figure class="hero-object" data-tilt-object><img src="/images/new-concepts/maison-vela-hero.webp" alt="Sculptural platinum jewellery against a deep charcoal background" width="1400" height="1600" fetchpriority="high" loading="lazy" decoding="async"><figcaption>Form, held in silver.</figcaption></figure>
+      <div class="hero-note"><p>Jewellery for the<br>way you move.</p><a class="line-link" href="#collection">Enter the collection <span aria-hidden="true">↘</span></a></div>
+      <p class="hero-edition">Objects of lasting<br>affection.</p>
+      <div class="hero-baseline"><span>A study in sculptural jewellery</span><span>Made to feel like you</span><span aria-hidden="true">Scroll to discover ↓</span></div>
+    </section>
+    <section class="manifesto" aria-labelledby="manifesto-title"><p class="side-note">The Vela point of view</p><div><h2 id="manifesto-title">What you wear<br>becomes part<br>of your story.</h2><p>A familiar curve. A satisfying weight. A piece you reach for without thinking. We imagine jewellery at its most personal: quietly expressive, beautifully made and entirely your own.</p></div><span class="manifesto-mark" aria-hidden="true">v.</span></section>
+    <section id="collection" class="collection-section" aria-labelledby="collection-title">
+      <div class="collection-heading"><h2 id="collection-title">The forms.</h2><p>Three studies in the art<br>of wearing something well.</p></div>
+      <div class="collection-layout">
+        <figure class="collection-stage"><svg id="collection-object" viewBox="0 0 600 600" role="img" aria-labelledby="collection-object-title"><title id="collection-object-title">Sculptural silver Orbit ring</title><use href="#vela-orbit"></use></svg><figcaption><span id="preview-name">The Orbit ring</span><span>Design illustration</span></figcaption></figure>
+        <div class="piece-directory"><p class="directory-intro">Discover the collection</p><button class="piece-row" type="button" data-piece="orbit" aria-haspopup="dialog"><span class="piece-type">Ring</span><span class="piece-name">Orbit</span><span class="piece-material">Polished silver</span><span class="piece-open" aria-hidden="true">↗</span></button><button class="piece-row" type="button" data-piece="arc" aria-haspopup="dialog"><span class="piece-type">Cuff</span><span class="piece-name">Arc</span><span class="piece-material">Brushed silver</span><span class="piece-open" aria-hidden="true">↗</span></button><button class="piece-row" type="button" data-piece="line" aria-haspopup="dialog"><span class="piece-type">Pendant</span><span class="piece-name">Still</span><span class="piece-material">Gold &amp; pearl</span><span class="piece-open" aria-hidden="true">↗</span></button><p class="collection-note">Consider each form in detail. Every piece here is an original illustrative design for this concept.</p></div>
+      </div>
+    </section>
+    <section id="atelier" class="atelier-section" aria-labelledby="atelier-title"><div class="atelier-title"><p>The atelier</p><h2 id="atelier-title">A line.<br>A curve.<br>A feeling.</h2></div><div class="atelier-study"><div class="study-frame"><svg viewBox="0 0 600 600" role="img" aria-label="An open silver Arc cuff, exploring curved form and light"><use href="#vela-arc"></use></svg><span class="study-axis axis-horizontal" aria-hidden="true"></span><span class="study-axis axis-vertical" aria-hidden="true"></span><span class="study-caption">Arc / a study of proportion</span></div><div class="atelier-copy"><h3>Less, considered closely.</h3><p>We begin with a simple gesture and follow it. How a curve catches the light. Where an edge meets the skin. The smallest decision changes the way a piece feels.</p><p>The collection is imagined in familiar, lasting materials: silver, warm gold and the quiet irregularity of a pearl.</p><a class="line-link" href="#appointments">Take a closer look <span aria-hidden="true">↗</span></a></div></div></section>
+    <section id="appointments" class="appointment-section" aria-labelledby="appointment-title"><div class="appointment-heading"><p>A personal appointment</p><h2 id="appointment-title">Find the piece<br>that feels<br>like you.</h2></div><div class="appointment-content"><p>Some things are best discovered slowly. Choose a piece, bring your questions, and imagine a little time in the atelier.</p><form id="appointment-form"><label for="appointment-piece">I would like to explore<select id="appointment-piece" name="piece"><option value="all">The complete collection</option><option value="orbit">The Orbit ring</option><option value="arc">The Arc cuff</option><option value="line">The Still pendant</option></select></label><div class="appointment-fields"><label for="appointment-date">Your preferred day<input id="appointment-date" name="day" type="date" required></label><label for="appointment-time">Your preferred time<select id="appointment-time" name="time"><option value="10:00">10:00 in the morning</option><option value="13:00">13:00 in the afternoon</option><option value="16:00">16:00 in the afternoon</option></select></label></div><button class="appointment-submit" type="submit"><span>Preview your appointment</span><span aria-hidden="true">↗</span></button><p class="form-note" role="status" id="appointment-status">A local preview for a fictional atelier.</p></form></div></section>
+    <section class="cu-section" data-od-id="maison-vela-savoir-faire" aria-labelledby="cu-vela-title">
+      <div class="cu-head">
+        <div>
+          <p class="cu-kicker">Savoir-Faire &amp; Bench Craft</p>
+          <h2 id="cu-vela-title" class="cu-title">Cast in silver, shaped at the bench.</h2>
+        </div>
+        <p class="cu-lead">Close studies of brushed sterling cuffs, sculptural rings, and raw baroque pearls photographed under quiet studio chiaroscuro.</p>
+      </div>
+      <div class="cu-grid">
+        <article class="cu-card"><figure class="cu-figure"><div class="cu-media"><img src="/images/concept-upgrades/maison-vela-craft.webp" alt="Brushed sterling silver cuff bracelet and domed silver ring on dark volcanic slate" width="1440" height="960" loading="lazy" decoding="async"></div><figcaption class="cu-caption"><div class="cu-caption-meta"><span>Study I</span><span>925 Silver</span></div><h3>Orbit &amp; Arc in Slate</h3><p>Radial hand-brushed surfaces balanced against softly domed proportions.</p></figcaption></figure></article>
+        <article class="cu-card"><figure class="cu-figure"><div class="cu-media"><img src="/images/concept-upgrades/maison-vela-atelier.webp" alt="Jeweller's dark walnut workbench with baroque pearl, 18k gold wire, chasing hammer, and loupe" width="1440" height="960" loading="lazy" decoding="async"></div><figcaption class="cu-caption"><div class="cu-caption-meta"><span>Study II</span><span>The Bench</span></div><h3>Gold Wire &amp; Nacre</h3><p>Fine 18k wirework matched to unbleached freshwater baroque pearls.</p></figcaption></figure></article>
+      </div>
+      <div class="cu-workbench" id="cu-vela-assay">
+        <div class="cu-tabs" role="group" aria-label="Material and hallmark assay">
+          <button type="button" class="cu-tab" data-cu-choice="silver" aria-pressed="true"><span><strong>925 Sterling Silver</strong><small>Hand-brushed satin</small></span><span aria-hidden="true">↗</span></button>
+          <button type="button" class="cu-tab" data-cu-choice="gold" aria-pressed="false"><span><strong>18k Recycled Gold</strong><small>Warm architectural wire</small></span><span aria-hidden="true">↗</span></button>
+          <button type="button" class="cu-tab" data-cu-choice="pearl" aria-pressed="false"><span><strong>Baroque Pearl</strong><small>Singular natural nacre</small></span><span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="cu-panel" aria-live="polite">
+          <h3 class="cu-panel-title" data-cu-title>925 Sterling Silver — Hand-Brushed Satin</h3>
+          <p class="cu-panel-copy" data-cu-copy>Cast in solid recycled 925 silver and finished by hand with radial brushing so highlights soften gently with daily wear.</p>
+          <dl class="cu-specs">
+            <div><dt>Hallmark</dt><dd data-cu-spec="0">925 Hallmark</dd></div>
+            <div><dt>Provenance</dt><dd data-cu-spec="1">Recycled European silver</dd></div>
+            <div><dt>Atelier Care</dt><dd data-cu-spec="2">Soft cloth polish</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="vela-footer"><div class="footer-wordmark" aria-label="Maison Vela">Maison Vela<span aria-hidden="true">®</span></div><div class="footer-details"><p>Jewellery, personally.</p><p>A fictional brand and original website concept.<br>Designed by Vince Alvarez.</p><a href="/?concept=maison-vela#contact">Imagine your brand here <span aria-hidden="true">↗</span></a><a href="#main">Return to the top ↑</a></div></footer>
+  <dialog id="piece-dialog" aria-labelledby="piece-dialog-title"><button class="dialog-close" data-close="piece-dialog" type="button" aria-label="Close piece details">Close <span aria-hidden="true">×</span></button><div class="piece-dialog-layout"><figure><svg id="piece-dialog-object" viewBox="0 0 600 600" role="img" aria-labelledby="piece-object-title"><title id="piece-object-title">Orbit ring design illustration</title><use href="#vela-orbit"></use></svg><figcaption>Original design illustration</figcaption></figure><div class="piece-dialog-copy"><p id="piece-dialog-category">A study in silver</p><h2 id="piece-dialog-title">Orbit</h2><p id="piece-dialog-description">A softly rounded ring with a continuous profile. Its sculptural surface finds a different expression in every light.</p><dl><div><dt>Material</dt><dd id="piece-dialog-material">Polished sterling silver</dd></div><div><dt>Proportion</dt><dd id="piece-dialog-proportion">A softly domed, 6 mm profile</dd></div><div><dt>The idea</dt><dd id="piece-dialog-idea">An everyday signature</dd></div></dl><button class="piece-appointment" type="button">Imagine it in person <span aria-hidden="true">↗</span></button><p class="piece-fiction-note">Concept design. No products are offered for sale.</p></div></div></dialog>
+  <dialog id="appointment-dialog" aria-labelledby="appointment-dialog-title"><button class="dialog-close" data-close="appointment-dialog" type="button" aria-label="Close appointment preview">Close <span aria-hidden="true">×</span></button><p>A moment, imagined.</p><h2 id="appointment-dialog-title">Your time<br>at Vela.</h2><dl id="appointment-summary"></dl><p class="appointment-disclaimer">This is a sample appointment for a fictional atelier. Your choices stay in this page session.</p><button class="line-link appointment-done" type="button">Back to the collection <span aria-hidden="true">↗</span></button></dialog>
+
+
+  <script>window.__CONCEPT_ORDER__=["aurel-house","opera-sol","northline","aeris","buddy-pantry","quest-mart","maison-vela","stillform","cherry-byte","raw-index","cipher-grid","afterhours"];window.__CONCEPT_TITLES__={"aurel-house":"Aurel House","opera-sol":"Opera Sol","northline":"Northline","aeris":"Aeris","buddy-pantry":"Buddy Pantry","quest-mart":"Quest Mart","maison-vela":"Maison Vela","stillform":"Stillform","cherry-byte":"Cherry Byte","raw-index":"Raw Index","cipher-grid":"Cipher Grid","afterhours":"Afterhours"};</script>
+  <script src="/assets/concept-hud.js" defer></script>
+  <script src="/assets/concept-upgrades.js" defer></script>
+</body>
+</html>

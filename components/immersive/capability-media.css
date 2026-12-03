@@ -1,0 +1,120 @@
+.immersive-portfolio .capability-card.capability-card-media {
+  width: min(100%, 860px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.immersive-portfolio .capability-card-media::before,
+.immersive-portfolio .capability-card-media::after { content: none; }
+
+.capability-card-media .spatial-chassis__viewport { aspect-ratio: 2 / 1; }
+
+.immersive-portfolio .capability-media-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+  min-height: 34px;
+  padding: 8px 3px 0;
+}
+
+.immersive-portfolio .capability-media-copy .capability-media-category {
+  margin: 0;
+  color: #a6bed4;
+  font: 400 10px/1.4 var(--mono);
+}
+
+.capability-media-category span { color: #75d0f0; }
+
+.immersive-portfolio .capability-media-copy .capability-tools {
+  gap: 4px;
+  margin: 0;
+  font-size: 10px;
+}
+
+.immersive-portfolio .capability-media-copy .capability-tools li {
+  padding: 4px 6px;
+  border: 1px solid #94a3b839;
+  border-radius: 4px;
+  box-shadow: inset 0 1px #ffffff14;
+}
+
+.immersive-portfolio .capability-media-copy .capability-tools li:has(a) { padding: 0; }
+.capability-media-copy .capability-tools li::before { content: none; }
+.capability-tools a {
+  display: block;
+  padding: 4px 6px;
+  border-radius: inherit;
+}
+.capability-tools a:hover { background: #78c8ed26; color: #ecfbff; }
+.capability-media-copy a:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }
+
+.immersive-portfolio .capability-media-copy .capability-note {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #c1cddd;
+  font-size: 10px;
+  line-height: 1.45;
+}
+.capability-note a { display: inline-flex; align-items: center; gap: 4px; color: #b1e9ff; }
+.capability-note a:hover { text-decoration: underline; }
+.capability-spec-coord { display: none; }
+
+@media (min-width: 768px) {
+  .immersive-portfolio .capability-media-copy .capability-tools,
+  .immersive-portfolio .capability-media-copy .capability-note:not(:has(a)) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .capability-spec-coord {
+    display: inline-flex;
+    align-items: center;
+    font: 400 10px/1.4 var(--mono);
+    letter-spacing: .12em;
+    color: #82a2be;
+  }
+}
+
+.capability-gif-section .corridor-navigation { position: relative; }
+.capability-journey-progress { display: none; }
+[data-corridor-enhanced="true"] .capability-journey-progress {
+  display: block;
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: #53d2f7;
+  box-shadow: 0 0 9px #38bdf877;
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.capability-gif-section[data-corridor-enhanced="true"] .capability-corridor {
+  overflow: clip;
+  overflow-clip-margin: 18px;
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced=true] .capability-card-media {
+    width: min(100%, 860px, calc((100cqh - 83px) * 2));
+  }
+}
+
+@media (max-width: 767px) {
+  .immersive-portfolio .capability-media-copy { justify-content: start; padding: 9px 3px 3px; }
+  .immersive-portfolio .capability-media-copy .capability-note { flex-basis: 100%; }
+  .capability-tools a, .capability-note a { display: inline-flex; min-height: 44px; align-items: center; }
+}

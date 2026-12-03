@@ -1,0 +1,12 @@
+/* A continuous tool line; the complete, semantic toolkit remains in the card below. */
+.arsenal-ticker{position:relative;overflow:hidden;max-width:100%;margin:0 0 clamp(36px,4vw,64px);padding:22px 0;border-block:1px solid #ffffff1a}
+.arsenal-ticker-viewport{position:relative;overflow:hidden;max-width:100%;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.arsenal-ticker-track{display:flex;width:max-content;animation:arsenal-tool-line 38s linear infinite;animation-play-state:paused;will-change:transform}
+.arsenal-ticker[data-running=true] .arsenal-ticker-track{animation-play-state:running}
+.arsenal-ticker-group{display:flex;flex:none;align-items:center}
+.arsenal-ticker-tool{display:inline-flex;flex:none;align-items:center;gap:32px;padding-right:32px;font-size:clamp(25px,3.2vw,48px);font-weight:500;line-height:1.25;letter-spacing:-.045em;color:#d7e2ef;white-space:nowrap}
+.arsenal-ticker-tool i{font-size:.4em;font-style:normal;color:#38bdf8}
+@keyframes arsenal-tool-line{to{transform:translateX(-50%)}}
+html[data-motion=paused] .arsenal-ticker-track{animation:none;transform:none}
+@media(prefers-reduced-motion:reduce){.arsenal-ticker-track{animation:none;transform:none}}
+@media(max-width:767px){.arsenal-ticker{padding:16px 0}.arsenal-ticker-tool{gap:22px;padding-right:22px}}

@@ -1,0 +1,404 @@
+/* Original schematic artwork for the two groups that use GIFs inside their cards. */
+.schematic-art {
+  --schematic-grid: #52bfff1a;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 78% 34%, #12446585, transparent 63%),
+    radial-gradient(ellipse at 10% 84%, #18344686, transparent 60%),
+    linear-gradient(155deg, #040811 12%, #07192a 66%, #050810);
+}
+
+.schematic-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--schematic-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--schematic-grid) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at 74% 46%, black, transparent 72%);
+}
+
+.schematic-array {
+  position: absolute;
+  top: 50%;
+  right: 4%;
+  width: min(52vw, 780px);
+  aspect-ratio: 1;
+  transform: translateY(-50%) rotate(-24deg);
+}
+
+.schematic-array i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid #6dd2ff47;
+  box-shadow: inset 0 0 29px #31b5ff18, 0 0 32px #31b5ff12;
+}
+
+.schematic-array i:nth-child(2) {
+  inset: 9%;
+  border: 16px solid transparent;
+  border-top-color: #5eaff831;
+  border-bottom-color: #40caff20;
+  box-shadow: 0 0 0 1px #51baef47, inset 0 0 0 1px #51baef35;
+  animation: schematic-orbit 42s linear infinite paused;
+}
+
+.schematic-array i:nth-child(3) { inset: 20%; border-style: dashed; }
+.schematic-art[data-visible=true] .schematic-array i:nth-child(2) { animation-play-state: running; }
+html[data-motion=paused] .schematic-art .schematic-array i:nth-child(2) { animation-play-state: paused; }
+
+.schematic-rails {
+  position: absolute;
+  inset: 11% 4%;
+  border-block: 1px solid #70caff47;
+  background:
+    linear-gradient(90deg, #70caff80 5%, transparent 5% 92%, #f5ae6d8c 92%) top left / 100% 2px no-repeat,
+    linear-gradient(90deg, #f5ae6d8c 2%, transparent 2% 88%, #70caff80 88%) bottom left / 100% 2px no-repeat;
+  mask-image: linear-gradient(90deg, black, #0008 26%, #0003 70%, black);
+}
+
+.section-backdrop-services .schematic-art {
+  background: radial-gradient(ellipse at 76% 58%, #143459cf, transparent 59%), #050a12;
+}
+
+.section-backdrop-services .schematic-array { right: 2%; width: min(64vw, 1050px); transform: translateY(-50%) rotate(-25deg) scaleY(.63); }
+.section-backdrop-services .schematic-array i:nth-child(2) { border-top-color: #f5ae6d42; }
+@keyframes schematic-orbit { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { .schematic-art .schematic-array i:nth-child(2) { animation: none; } }
+
+/* Finish the chapter interfaces with the same edge lighting and dark glass. */
+.immersive-portfolio .immersive-dom .arsenal-overview-heading {
+  background: linear-gradient(140deg, #071623e8, #07131bc9 68%, #12334d60);
+  border: 1px solid #6dc5f342;
+  border-top-color: #91d9fb85;
+  border-radius: 4px;
+}
+
+.immersive-portfolio .immersive-dom .services-media-art {
+  outline: 1px solid #79cfff5e;
+  outline-offset: 5px;
+  box-shadow: 0 0 48px #3698dd25;
+}
+
+.immersive-portfolio .immersive-dom .work-filter-bar {
+  border-color: #70caff45;
+  border-top-color: #91d9fb75;
+  background: linear-gradient(150deg, #0b2535ec, #07101cf0);
+}
+
+.immersive-portfolio .immersive-dom .corridor-navigation a[aria-current=step] {
+  background: linear-gradient(0deg, #1f79a52f, transparent 85%);
+}
+
+.immersive-portfolio .immersive-dom .immersive-work-directory {
+  padding-inline: clamp(14px, 2vw, 25px);
+  border: 1px solid #70caff48;
+  border-radius: 4px;
+  background: linear-gradient(120deg, #071c2ae6, #050b13ed);
+}
+
+.workshop-observatory {
+  --observatory-cyan: #9bdcf5;
+  --observatory-amber: #f2b884;
+  --observatory-rail: #71adc66b;
+  --observatory-inset: clamp(14px, 2.5vw, 33px);
+  --observatory-glass: linear-gradient(125deg, #0b1c2aeb, #071321d4 58%, #0a1d2bbd);
+}
+
+.immersive-portfolio .immersive-dom .workshop-observatory > .wrap {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(28px, 8vw, 124px);
+  row-gap: clamp(22px, 3svh, 38px);
+}
+
+.immersive-portfolio .immersive-dom .workshop-observatory :is(.about-copy, .workshop-heading) > .immersive-index {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  margin-bottom: clamp(12px, 2.2svh, 26px);
+  color: var(--observatory-amber);
+}
+
+.workshop-observatory .immersive-index::before {
+  content: '';
+  width: 21px;
+  height: 1px;
+  background: currentColor;
+  box-shadow: 0 0 9px #efad7159;
+}
+
+.immersive-portfolio .immersive-dom .workshop-observatory :is(.about-copy, .workshop-heading) > h2 {
+  font-size: clamp(40px, min(4.4vw, 6svh), 64px);
+  line-height: .99;
+  letter-spacing: -.055em;
+  color: #f4f9ff;
+  text-shadow: 0 4px 25px #020810c4;
+}
+
+.immersive-portfolio .immersive-dom .about-refined .about-copy h2 { margin-bottom: 12px; }
+.immersive-portfolio .immersive-dom .about-refined .about-copy h3 {
+  font-size: clamp(20px, 2.8svh, 28px);
+  line-height: 1.23;
+  margin-bottom: 12px;
+  color: #dbeafa;
+}
+.immersive-portfolio .immersive-dom .about-refined .about-bio { max-width: 59ch; color: #c6d5e6; }
+.immersive-portfolio .immersive-dom .about-refined .about-experience {
+  gap: 0;
+  margin-top: clamp(15px, 2.1svh, 24px);
+  padding-top: 0;
+  border-block: 1px solid #83baca55;
+}
+.immersive-portfolio .immersive-dom .about-refined .about-experience > div { padding-block: 11px; }
+.immersive-portfolio .immersive-dom .about-refined .about-experience > div + div {
+  padding-inline-start: var(--observatory-inset);
+  border-inline-start: 1px solid #83baca40;
+}
+.immersive-portfolio .immersive-dom .about-refined .about-experience dt { color: var(--observatory-cyan); }
+.immersive-portfolio .immersive-dom .about-refined .about-experience dd { margin: 3px 0 0; color: #c6d5e6; }
+.immersive-portfolio .immersive-dom .about-refined .about-attribution { margin-top: 9px; color: #acbed1; }
+
+.immersive-portfolio .immersive-dom .about-refined > .wrap > .about-portrait {
+  width: min(100%, 535px);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.immersive-portfolio .immersive-dom .about-portrait::before,
+.immersive-portfolio .immersive-dom .about-portrait::after { content: none; }
+
+.about-capture {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  aspect-ratio: 1.34;
+  max-height: 45svh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 50%, #58beed28, #06182920 62%, #05111f74),
+    linear-gradient(90deg, #08142172, transparent 48%, #08142172);
+  border: 1px solid var(--observatory-rail);
+  border-block-end: 0;
+}
+.about-capture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, #71b4d019 0 1px, transparent 1px 29px),
+    repeating-linear-gradient(90deg, #71b4d019 0 1px, transparent 1px 29px),
+    radial-gradient(ellipse closest-side, transparent 92%, #a2dcf65c 93% 94%, transparent 96%),
+    radial-gradient(ellipse closest-side, transparent 76%, #83c9ed48 77% 78%, transparent 80%);
+  mask-image: radial-gradient(ellipse at center, black 46%, transparent 85%);
+}
+.about-capture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--observatory-amber), var(--observatory-amber)) 0 0 / 26px 1px,
+    linear-gradient(var(--observatory-amber), var(--observatory-amber)) 0 0 / 1px 26px,
+    linear-gradient(var(--observatory-cyan), var(--observatory-cyan)) 100% 0 / 23px 1px,
+    linear-gradient(var(--observatory-cyan), var(--observatory-cyan)) 100% 0 / 1px 23px,
+    linear-gradient(transparent 74%, #081421a6);
+  background-repeat: no-repeat;
+}
+.immersive-portfolio .immersive-dom .about-capture img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: auto;
+  height: 96%;
+  max-height: none;
+  max-width: 82%;
+  transform: translateX(-50%);
+  padding-top: 17px;
+  object-fit: contain;
+  object-position: center bottom;
+  mask-image: linear-gradient(black 83%, #000b);
+  filter: saturate(.9) drop-shadow(0 0 17px #57ade64e);
+}
+.immersive-portfolio .immersive-dom .about-refined .about-portrait figcaption {
+  margin: 0;
+  padding: 11px 14px;
+  color: #c6dded;
+  background: linear-gradient(90deg, #0c1f2dea, #0a1624c4);
+  border: 1px solid var(--observatory-rail);
+}
+.about-portrait figcaption > span { color: var(--observatory-cyan); }
+
+.immersive-portfolio .immersive-dom .workshop-observatory :is(.about-certificates, .faq-archive) {
+  border: 1px solid var(--observatory-rail);
+  border-top-color: #9bdcf5a0;
+  border-radius: 2px;
+  min-width: 0;
+  background: var(--observatory-glass);
+  box-shadow: inset 0 3px #77b8d012, 0 22px 55px #02071048;
+  scrollbar-color: #568caa #0a1622;
+  scrollbar-width: thin;
+  overscroll-behavior: auto;
+}
+.immersive-portfolio .immersive-dom .about-refined .about-certificates { padding-inline: var(--observatory-inset); }
+.immersive-portfolio .immersive-dom .about-refined .certificate-meta { color: #b3c2d3; }
+.immersive-portfolio .immersive-dom .about-refined .certificate-link:focus-visible { outline-offset: -1px; }
+
+.immersive-portfolio .immersive-dom .immersive-faq > .wrap {
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.16fr);
+  align-items: center;
+  padding-inline-end: 0;
+}
+.immersive-portfolio .immersive-dom .immersive-faq .workshop-heading {
+  align-self: center;
+  position: relative;
+  top: auto;
+  margin: 0;
+}
+.immersive-portfolio .immersive-dom .immersive-faq .workshop-heading h2 {
+  max-width: 11ch;
+  text-wrap: balance;
+}
+.immersive-portfolio .immersive-dom .immersive-faq .workshop-heading::before,
+.immersive-portfolio .immersive-dom .immersive-faq .faq-archive::before { content: none; }
+.immersive-portfolio .immersive-dom .immersive-faq .faq-archive {
+  --observatory-glass: linear-gradient(125deg, #0a1928f0, #091726d9 52%, #0b1d30b8);
+  overflow-x: clip;
+  padding-inline: var(--observatory-inset);
+  scrollbar-gutter: auto;
+}
+.immersive-portfolio .immersive-dom .faq-archive details { border-color: #a4c8df32; }
+.immersive-portfolio .immersive-dom .faq-archive details:first-child { border-top: 0; }
+.immersive-portfolio .immersive-dom .faq-archive details:last-child { border-bottom: 0; }
+.immersive-portfolio .immersive-dom .faq-archive summary {
+  cursor: pointer;
+  padding: 12px 4px;
+  align-items: center;
+  min-height: clamp(50px, 6svh, 64px);
+  font-size: clamp(14.5px, 1.15vw, 17.5px);
+  color: #e5f0fa;
+}
+.immersive-portfolio .immersive-dom .faq-archive summary:focus-visible { outline-offset: -2px; }
+.immersive-portfolio .immersive-dom .faq-archive summary > i {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 27px;
+  aspect-ratio: 1;
+  color: var(--observatory-cyan);
+  font-size: 20px;
+  border: 1px solid #8ac4df57;
+  border-radius: 50%;
+}
+.immersive-portfolio .immersive-dom .faq-archive summary:is(:hover, :focus-visible),
+.immersive-portfolio .immersive-dom .faq-archive details[open] summary { color: var(--observatory-amber); }
+.immersive-portfolio .immersive-dom .faq-archive details[open] summary > i {
+  color: var(--observatory-amber);
+  border-color: var(--observatory-amber);
+}
+.immersive-portfolio .immersive-dom .faq-archive details > p {
+  max-width: 65ch;
+  margin: 0;
+  padding: 0 36px 16px 4px;
+  color: #c6d5e6;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+@media (max-width: 767px) {
+  .immersive-portfolio .immersive-dom .workshop-observatory > .wrap { grid-template-columns: minmax(0, 1fr); }
+  .immersive-portfolio .immersive-dom .workshop-observatory :is(.about-copy, .workshop-heading) > h2 {
+    font-size: clamp(42px, 11vw, 68px);
+  }
+  .immersive-portfolio .immersive-dom .about-refined > .wrap > .about-portrait {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    width: min(100%, 435px);
+  }
+  .immersive-portfolio .immersive-dom .about-capture { max-height: 340px; }
+  .immersive-portfolio .immersive-dom .faq-archive details > p { padding-right: 4px; }
+}
+
+.immersive-portfolio .immersive-dom .project-convergence {
+  --convergence-top: 24px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 100svh;
+  padding-block: var(--convergence-top) 20px;
+  scroll-margin-top: 0;
+  overflow-anchor: none;
+}
+
+.convergence-content {
+  display: grid;
+  flex: 1;
+  width: 100%;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 110px);
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-block: clamp(20px, 4vh, 62px);
+}
+
+.immersive-portfolio .convergence-copy { position: relative; isolation: isolate; }
+.immersive-portfolio .convergence-copy::before {
+  content: '';
+  position: absolute;
+  inset: -28px -36px -24px -28px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 35% 50%, #04070cf2 0%, #04070cc4 56%, transparent 92%);
+}
+.immersive-portfolio .convergence-copy > .immersive-index { margin-bottom: 18px; }
+.immersive-portfolio .convergence-copy > .immersive-index > i { display: none; }
+.immersive-portfolio .convergence-copy h2 { font-size: clamp(48px, min(5.2vw, 7.6svh), 88px); line-height: .98; }
+.immersive-portfolio .convergence-copy > p:not(.immersive-index) { color: #cadae9; margin: 18px 0; max-width: 47ch; font-size: 14.5px; line-height: 1.68; text-wrap: pretty; }
+.convergence-email { display: inline-flex; align-items: center; min-height: 44px; gap: 10px; color: #9fddff; overflow-wrap: anywhere; }
+.immersive-portfolio .convergence-copy .copy-email-control .button-secondary { padding-inline: 0; color: #b7cada; border: 0; background: none; }
+.immersive-portfolio .convergence-copy .copy-email-control .form-status:empty { display: none; }
+.immersive-portfolio .immersive-dom .project-convergence .portfolio-footer {
+  min-height: 58px;
+  padding-block: 8px;
+  border-color: #77c9f259;
+  background: linear-gradient(90deg, #061724cc, #06132099 65%, #061724cc);
+  padding-inline: 18px;
+}
+
+@media (max-width: 1023px), (max-height: 699px) {
+  .immersive-portfolio .immersive-dom .project-convergence { padding-block: 60px 28px; }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  .immersive-portfolio .immersive-dom .project-convergence {
+    --convergence-top: 40px;
+    min-height: 100svh;
+    padding-block: var(--convergence-top) 20px;
+    box-sizing: border-box;
+    scroll-margin-top: -72px;
+  }
+
+  .convergence-content {
+    padding-block: clamp(12px, 2.2svh, 32px);
+    scroll-margin-top: calc(var(--convergence-top) - 72px);
+  }
+}
+
+@media (max-width: 767px) {
+  .schematic-grid { background-size: 36px 36px; }
+  .schematic-array { width: 115vw; right: -40%; }
+  .immersive-portfolio .immersive-dom .arsenal-overview-heading { padding: 18px; }
+  .convergence-content { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 0; }
+  .immersive-portfolio .convergence-copy h2 { font-size: clamp(42px, 12vw, 65px); }
+  .immersive-portfolio .convergence-copy > p:not(.immersive-index) { margin-block: 14px; }
+}

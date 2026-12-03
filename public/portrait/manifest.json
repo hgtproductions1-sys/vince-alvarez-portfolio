@@ -1,0 +1,80 @@
+{
+  "format": "VPT1",
+  "flags": 2,
+  "count": 66000,
+  "bytes": 660016,
+  "stride": 10,
+  "headerBytes": 16,
+  "sha256": "a3927235219920619a1deda61285413d196405c1af9824ab6aa86664ffbab5ee",
+  "positionScale": 0.00016666666666666666,
+  "normalScale": 0.007874015748031496,
+  "bounds": {
+    "min": [
+      -1.790510944094105,
+      -2.4,
+      -1.642032646106784
+    ],
+    "max": [
+      1.790510944094105,
+      2.4,
+      1.642032646106784
+    ]
+  },
+  "normalization": {
+    "center": [
+      0.00015485286712646484,
+      0.00018380582332611084,
+      0.003940477967262268
+    ],
+    "scale": 4.803471069425951,
+    "height": 4.8,
+    "mode": "uniform full-mesh normalization"
+  },
+  "yawDegrees": 0,
+  "frontAxis": "+Z",
+  "source": {
+    "file": "clay-bust-to3d.glb",
+    "bytes": 2388612,
+    "sha256": "69ec2d8fc73c8cf0e7d76dd35286141cd8f20a04fda2d894e569cd73f4660f70"
+  },
+  "surface": {
+    "triangles": 45534,
+    "primitives": 1
+  },
+  "sampling": {
+    "method": "three/addons/math/MeshSurfaceSampler.js",
+    "distribution": "Unweighted surface area",
+    "seed": 1986621027,
+    "completeSurface": true,
+    "normals": {
+      "missingNormalPrimitives": 1,
+      "sourceVertices": 28628,
+      "weldedPositions": 22765,
+      "creaseDegrees": 70,
+      "method": "Original normals retained; missing normals reconstructed from area-weighted incident faces with 70-degree crease preservation"
+    },
+    "kinds": {
+      "0": "bust"
+    },
+    "glasses": false
+  },
+  "poster": {
+    "file": "vince-dots.webp",
+    "width": 800,
+    "height": 900,
+    "bytes": 131198,
+    "projection": "Orthographic +Z, fitted to 744x842 pixels",
+    "color": "#c4c6cb",
+    "lighting": "Uniform grey with normal key shading; no photo texture"
+  },
+  "generator": {
+    "script": "scripts/bake-portrait.mjs",
+    "seed": 1986621027,
+    "notes": [
+      "Actual full-mesh sampling with Three.js MeshSurfaceSampler and a deterministic random generator.",
+      "Uniform height normalization preserves source XYZ proportions, transformed smooth normals and the complete closed surface.",
+      "Each record: signed int16 LE XYZ, signed int8 normal XYZ, uint8 kind (0=bust). Header flag 2 identifies kind records.",
+      "Uniform grey dot material; no photo luminance, photo projection, invented glasses or color texture enters this bake."
+    ]
+  }
+}

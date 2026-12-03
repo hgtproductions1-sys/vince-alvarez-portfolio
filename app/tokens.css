@@ -1,0 +1,24 @@
+:root {
+  --surface-void: #05070b;
+  --surface-hull: #0a0d14;
+  --surface-panel: #101520;
+  --surface-glass: #0c1019ad;
+  --surface-glass-elevated: #121826c7;
+  --border-hairline: #dce3f018;
+  --border-specular: #dce3f02e;
+  --border-ion: #38bdf85c;
+  --text-primary: #f4f7fb;
+  --text-secondary: #aab6c9;
+  --text-muted: #8b98ae;
+  --accent-ion: #38bdf8;
+  --accent-ion-soft: #38bdf824;
+  --accent-emerald: #34d399;
+  --accent-amber: #f59e0b;
+  --radius-panel: 16px;
+  --radius-control: 10px;
+  --radius-pill: 9999px;
+  --dur-instant: 120ms;
+  --dur-micro: 220ms;
+  --dur-ui: 420ms;
+  --ease-orbital: cubic-bezier(.16, 1, .3, 1);
+}

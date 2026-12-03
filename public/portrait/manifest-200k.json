@@ -1,0 +1,77 @@
+{
+  "format": "VPT1",
+  "flags": 2,
+  "count": 200000,
+  "uniqueQuantizedPositions": 200000,
+  "stride": 10,
+  "headerBytes": 16,
+  "positionScale": 0.00016666666666666666,
+  "normalScale": 0.007874015748031496,
+  "frontAxis": "+Z",
+  "bounds": {
+    "min": [
+      -1.790510944094105,
+      -2.4,
+      -1.642032646106784
+    ],
+    "max": [
+      1.790510944094105,
+      2.4,
+      1.642032646106784
+    ]
+  },
+  "normalization": {
+    "center": [
+      0.00015485286712646484,
+      0.00018380582332611084,
+      0.003940477967262268
+    ],
+    "scale": 4.803471069425951,
+    "height": 4.8,
+    "mode": "uniform full-mesh normalization"
+  },
+  "source": {
+    "file": "clay-bust-to3d.glb",
+    "bytes": 2388612,
+    "sha256": "69ec2d8fc73c8cf0e7d76dd35286141cd8f20a04fda2d894e569cd73f4660f70"
+  },
+  "surface": {
+    "triangles": 45534,
+    "primitives": 1
+  },
+  "sampling": {
+    "method": "three/addons/math/MeshSurfaceSampler.js",
+    "distribution": "Unweighted surface area",
+    "seed": 1986621027,
+    "completeSurface": true,
+    "normals": {
+      "missingNormalPrimitives": 1,
+      "sourceVertices": 28628,
+      "weldedPositions": 22765,
+      "creaseDegrees": 70,
+      "method": "Original normals retained; missing normals reconstructed from area-weighted incident faces with 70-degree crease preservation"
+    },
+    "kinds": {
+      "0": "bust"
+    },
+    "glasses": false
+  },
+  "files": [
+    {
+      "file": "vince-points-200k.bin",
+      "bytes": 2000016,
+      "sha256": "85745d584eb85d8ca079619c5134f6a6306578663ac5bd33fa6e33130145f8c8"
+    },
+    {
+      "file": "vince-portrait-200k.webp",
+      "bytes": 127684,
+      "sha256": "855033672463613b5d99e11a40323244e8ef4b8f43202217f7b9f9bfb905a34f"
+    },
+    {
+      "file": "vince-portrait-200k-mobile.webp",
+      "bytes": 68986,
+      "sha256": "e596b4f86d33c36fdb012ec5191e656188ec42ae0cdab06b02f72cdb50599742"
+    }
+  ],
+  "generator": "scripts/bake-portrait-200k.mjs"
+}

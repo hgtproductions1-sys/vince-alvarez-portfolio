@@ -1,0 +1,20 @@
+.stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+
+.poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+}
+
+:global(html[data-immersive-scene='ready'][data-hero-live-ready='true'][data-immersive-portrait='ready']:not([data-motion='paused'])) .poster {
+  visibility: hidden;
+}

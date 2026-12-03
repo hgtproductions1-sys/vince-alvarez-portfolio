@@ -1,0 +1,71 @@
+/* The portrait remains the opening anchor; each animated layer owns its transform. */
+.immersive-portfolio{--slate:#a3b4ca;--specular:rgba(255,255,255,.10)}
+.immersive-portfolio .hero-copy button{pointer-events:auto}
+.immersive-portfolio .hero-role{min-height:3.2em;max-width:49ch;font-size:12px;line-height:1.45;margin-bottom:24px;text-wrap:balance}
+.immersive-portfolio .hero-name .ct-host{display:inline-grid;max-width:none}
+.immersive-portfolio .hero-name .ct-reserve{display:grid}
+.immersive-portfolio .hero-name .ct-stage{display:block}
+.immersive-portfolio .hero-name .ct-phrase{white-space:nowrap;max-width:none}
+.immersive-portfolio .hero-name .ct-glyph{white-space:pre}
+.immersive-portfolio .hero-actions{gap:12px}
+.immersive-portfolio .hero-actions .animated-button{font-size:11px;min-height:48px;padding:14px 18px;gap:15px}
+.immersive-portfolio .hero-actions .hero-contact-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:8px}
+.immersive-portfolio .hero-promise .ct-host{perspective:none}
+.immersive-portfolio .hero-promise-accent .ct-phrase{white-space:nowrap;max-width:none}
+/* Fit the longest contact word inside its own column, including animated copies. */
+.immersive-contact-copy{min-width:0;container-type:inline-size}
+.immersive-portfolio .immersive-contact h2{font-size:clamp(40px,6vw,84px);font-size:clamp(40px,14cqi,84px);line-height:1;letter-spacing:-.05em}
+.header-availability{display:inline-flex;align-items:center;gap:9px;font-size:10px;line-height:1.6;color:#b9c6d8}
+.header-availability>i{width:6px;height:6px;flex:none;border-radius:50%;background:#8dd9b4;box-shadow:0 0 16px #8dd9b455}
+.header-availability .ct-badge{max-width:145px;white-space:normal}
+.site-header nav a{display:inline-flex;align-items:center;gap:4px;min-width:44px;min-height:44px}
+.site-header .brand{min-height:44px}
+.site-header .brand-copy {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  column-gap: 5px;
+  white-space: nowrap;
+}
+.site-header .brand-copy .brand-word {
+  display: block;
+  width: auto;
+  height: 13px;
+}
+.site-header .brand-copy > span { grid-column: 1 / -1; }
+.site-header .brand>span>span{font-weight:400}
+.site-header nav a:focus-visible,.site-header .brand:focus-visible{outline:2px solid #38bdf8;outline-offset:4px}
+.site-header .effects summary{min-width:44px;min-height:44px;justify-content:center}
+.site-header .sound-toggle{min-width:44px;min-height:44px}
+.immersive-portfolio :is(.capability-diagram,.capability-diagram-interface small,.corridor-navigation a>span,.skill-index,.service-coordinate,.immersive-cms .cms-window-bar>span:last-child,.immersive-film-chrome>span:nth-child(2)){color:#a3b4ca}
+.immersive-portfolio :is(.immersive-index>i,.immersive-about figcaption,.immersive-faq .faq-coordinate,.portal-coordinate,.contact-locale,.immersive-footer){color:#a3b4ca}
+.immersive-portfolio :is(.immersive-act-nav a,.corridor-navigation a,.immersive-work-nav a,.immersive-text-link,.immersive-footer a){min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+.immersive-portfolio .immersive-act-nav{gap:8px}
+.immersive-portfolio :is(.immersive-work-nav,.corridor-navigation,.immersive-footer){gap:8px}
+.immersive-portfolio :is(a,button,input,textarea,select,summary):focus-visible,.sample-page :is(a,button,input,summary):focus-visible{outline:2px solid #38bdf8;outline-offset:4px}
+.immersive-portfolio :is(.pantry-demo,.raw-demo) :is(a,button,input,summary):focus-visible{outline-color:#1c5c45}
+.immersive-portfolio :is(.immersive-meta,.immersive-index,.skill-index,.service-coordinate,.faq-coordinate,.immersive-telemetry,.bento-experience dd,.bento-experience dt){font-variant-numeric:tabular-nums}
+.immersive-portfolio::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");background-size:180px}
+@media(max-width:1200px){.header-availability{display:none}}
+@media(max-width:767px){
+  .site-header nav{gap:8px}
+  .site-header nav a:nth-child(2){display:none}
+  .immersive-portfolio .hero-role{max-width:100%;min-height:4.3em;font-size:10px;margin-bottom:18px}
+  /* Keep the portrait's open space while allowing wrapped controls to grow the hero. */
+  .immersive-portfolio .portrait-hero .hero-actions{position:static;width:100%;gap:8px;align-items:stretch;margin-top:clamp(426px,117vw,456px)}
+  .immersive-portfolio .hero-actions .animated-button{font-size:10px;padding:12px 13px;gap:10px;min-height:46px}
+  .immersive-portfolio .hero-actions .hero-contact-link{font-size:11px;min-height:44px}
+  .immersive-portfolio .hero-composition{min-height:775px}
+  .immersive-portfolio .hero-promise{top:220px}
+  .immersive-portfolio .hero-foot{gap:16px}
+}
+@media(max-width:360px){.immersive-portfolio .hero-actions{display:grid;grid-template-columns:1fr}.immersive-portfolio .hero-actions .animated-button{justify-content:space-between;min-height:44px}.immersive-portfolio .hero-actions .hero-contact-link{justify-content:center}.immersive-portfolio .hero-composition{min-height:850px}}
+@media(max-width:480px){
+  .site-header{height:76px;column-gap:12px}
+  .site-header .brand{flex:none;gap:7px;font-size:13px}
+  .site-header .brand > svg{width:26px;height:26px}
+  .site-header .brand-copy{grid-template-columns:max-content;row-gap:3px}
+  .site-header .brand-copy .brand-word{height:9px}
+  .site-header .brand>span>span,.site-header nav sup{display:none}
+  .site-header nav{margin-left:auto;gap:12px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.immersive-portfolio::after{display:none}}

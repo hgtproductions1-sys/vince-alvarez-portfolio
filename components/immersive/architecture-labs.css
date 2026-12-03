@@ -1,0 +1,302 @@
+.architecture-labs {
+  --lab-ink: #f4f7fb;
+  --lab-muted: #a9b8ca;
+  --lab-line: #b2cbe838;
+  --lab-cyan: #75d7fc;
+  color: var(--lab-ink);
+}
+
+.immersive-portfolio .immersive-dom .architecture-labs .capability-pin > .architecture-layout {
+  width: 100%;
+  display: grid;
+  gap: clamp(26px, 4vw, 60px);
+  align-items: center;
+  align-content: center;
+  padding: 0;
+}
+
+.architecture-intro { min-width: 0; }
+
+.immersive-portfolio .immersive-dom .architecture-labs .architecture-intro h2 {
+  max-width: 17ch;
+  margin: 18px 0 24px;
+  color: var(--lab-ink);
+  font-size: clamp(29px, 3.7vw, 61px);
+  line-height: 1.03;
+  letter-spacing: -.06em;
+  text-wrap: balance;
+}
+
+.architecture-steps { position: relative; display: grid; padding-left: 15px; }
+.architecture-spine {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: var(--lab-line);
+}
+.architecture-spine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--lab-cyan);
+  box-shadow: 0 0 14px #599efa9c;
+  transform: scaleY(var(--architecture-progress, 0));
+  transform-origin: top;
+}
+.architecture-steps a {
+  min-height: 57px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  color: var(--lab-ink);
+  border: 1px solid transparent;
+  border-bottom-color: var(--lab-line);
+}
+.architecture-steps a:last-child { border-bottom-color: transparent; }
+.architecture-steps a:hover,
+.architecture-steps a[aria-current] {
+  background: linear-gradient(90deg, #123344da, #10243178);
+  border-color: var(--lab-line);
+}
+.architecture-step-number,
+.architecture-panel > header > span {
+  color: var(--lab-cyan);
+  font: 11px/1.2 var(--mono, ui-monospace);
+  font-variant-numeric: tabular-nums;
+}
+.architecture-steps strong {
+  display: block;
+  font-size: clamp(14px, 1.3vw, 19px);
+  font-weight: 690;
+  line-height: 1.3;
+}
+.architecture-steps small { display: block; margin-top: 3px; color: var(--lab-muted); font-size: 12px; line-height: 1.4; }
+.architecture-stage { position: relative; display: grid; width: 100%; gap: 18px; min-width: 0; }
+
+.architecture-panel {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  border: 1px solid var(--lab-line);
+  border-top-color: #bfdbfc60;
+  border-radius: 7px;
+  background: #090e15;
+  box-shadow: 0 22px 74px #02050980;
+  scroll-margin-top: 82px;
+}
+.architecture-panel > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px clamp(14px, 2vw, 21px);
+  border-bottom: 1px solid var(--lab-line);
+  background: linear-gradient(110deg, #17202c, #0d131d);
+}
+.architecture-panel > header h3 { margin: 0; font-size: clamp(14px, 1.45vw, 20px); font-weight: 680; line-height: 1.35; }
+.architecture-preview { min-height: 0; min-width: 0; }
+
+.architecture-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 9px 16px;
+  padding: 11px clamp(12px, 1.35vw, 18px) 12px;
+  border-top: 1px solid var(--lab-line);
+  background: #0c131d;
+}
+.architecture-choice { padding: 0; margin: 0; border: 0; min-width: 0; }
+.architecture-choice legend,
+.architecture-status {
+  color: var(--lab-muted);
+  margin-bottom: 5px;
+  font: 10px/1.25 var(--mono, ui-monospace);
+}
+.architecture-choice > div,
+.architecture-switches { display: flex; gap: 4px; flex-wrap: wrap; }
+.architecture-status { align-self: center; margin: 0 0 0 auto; }
+.architecture-controls button {
+  min-height: 38px;
+  padding: 4px 10px;
+  color: #dbe7f6;
+  background: #151e2a;
+  border: 1px solid #91b0cd4d;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.architecture-controls button:hover { border-color: #b3e4f8a8; }
+.architecture-controls button:disabled { color: #98a9bf; border-color: #91b0cd3b; cursor: default; }
+.architecture-controls button[aria-pressed="true"] {
+  color: #d1f4ff;
+  border-color: #78d7ff8c;
+  background: #133345;
+}
+.architecture-labs :is(button, a):focus-visible { outline: 2px solid var(--lab-cyan); outline-offset: 2px; }
+
+.architecture-interface-preview {
+  min-height: 259px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  position: relative;
+  padding: clamp(14px, 3vw, 42px);
+  overflow: hidden;
+  background: #080f19;
+}
+.architecture-interface-preview .architecture-prism,
+.architecture-fleet .architecture-topography {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: -1;
+}
+.architecture-interface-preview .architecture-prism {
+  mask-image: radial-gradient(ellipse at center, #000 25%, #0006 75%, transparent);
+  opacity: .36;
+}
+.architecture-mini-site {
+  width: min(100%, 594px);
+  overflow: hidden;
+  border-radius: 5px;
+  border: 1px solid #bfdcff59;
+  background: #0b1119;
+  box-shadow: 0 14px 40px #0009;
+}
+.architecture-mini-site > header {
+  padding: 9px clamp(10px, 2vw, 20px);
+  border-bottom: 1px solid #bedcff33;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--lab-muted);
+  font-size: 9px;
+}
+.architecture-mini-site > header > span:first-child { color: var(--lab-ink); font: 9px/1.2 var(--mono, ui-monospace); letter-spacing: .07em; }
+.architecture-mini-site > header i { display: inline-block; height: 2px; margin: 0 3px 2px; width: 2px; background: currentColor; }
+.architecture-mini-hero {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  min-height: 153px;
+  gap: 12px;
+  align-items: stretch;
+  padding: clamp(10px, 2vw, 23px);
+}
+.architecture-mini-hero > div:first-child { align-self: center; }
+.architecture-mini-hero span { display: block; font: 9px/1.3 var(--mono, ui-monospace); color: var(--lab-muted); }
+.architecture-mini-hero strong {
+  display: block;
+  margin: 7px 0 10px;
+  font-size: clamp(16px, 2.4vw, 34px);
+  line-height: 1.02;
+  letter-spacing: -.05em;
+  color: var(--lab-ink);
+}
+.architecture-mini-hero em { display: inline-block; padding: 5px 7px; border: 1px solid #b2d6eb4d; color: #c0e8fa; font-size: 9px; font-style: normal; }
+.architecture-mini-art { width: 100%; height: 100%; min-height: 90px; border-radius: 3px; background: #0b1826; object-fit: cover; }
+.architecture-mini-site[data-viewport="mobile"] { width: min(100%, 184px); }
+.architecture-mini-site[data-viewport="mobile"] .architecture-mini-hero { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.architecture-mini-site[data-viewport="mobile"] .architecture-mini-hero strong { font-size: 20px; }
+.architecture-mini-site[data-viewport="mobile"] .architecture-mini-art { min-height: 70px; }
+
+.architecture-fleet {
+  position: relative;
+  isolation: isolate;
+  min-height: 250px;
+  display: grid;
+  align-content: center;
+  gap: clamp(12px, 2.4vh, 27px);
+  padding: clamp(18px, 4vw, 44px);
+  background: #070e17;
+}
+.architecture-fleet .architecture-topography { mask-image: linear-gradient(105deg, #0001, #000b 70%); opacity: .85; }
+.architecture-fleet-evidence { display: grid; justify-items: start; gap: 5px; }
+.architecture-fleet-evidence strong {
+  color: var(--lab-ink);
+  font-size: clamp(43px, 7vw, 85px);
+  font-weight: 640;
+  line-height: 1.02;
+  letter-spacing: -.07em;
+  font-variant-numeric: tabular-nums;
+}
+.architecture-fleet-evidence > span { font-size: clamp(12px, 1.4vw, 19px); color: var(--lab-muted); }
+.architecture-fleet dl { display: grid; margin: 0; border-top: 1px solid var(--lab-line); }
+.architecture-fleet dl > div {
+  display: grid;
+  grid-template-columns: minmax(106px, .85fr) minmax(0, 1.15fr);
+  gap: 9px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--lab-line);
+  font-size: clamp(11px, 1.15vw, 15px);
+}
+.architecture-fleet dt { display: flex; align-items: center; gap: 7px; color: var(--lab-ink); }
+.architecture-fleet dt span { width: 5px; height: 5px; border-radius: 50%; background: #54d9b0; }
+.architecture-fleet dd { margin: 0; color: var(--lab-muted); }
+
+.architecture-sculpture {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #05070b;
+}
+.architecture-sculpture :is(img, video, svg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.architecture-sculpture video { opacity: 0; }
+.architecture-sculpture video[data-playing="true"] { opacity: 1; }
+.architecture-sculpture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 64% 46%, #aae4ff3d, transparent 62%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.architecture-sculpture[data-light="silver"] :is(img, video) { filter: saturate(.18) brightness(1.15); }
+.architecture-sculpture[data-light="silver"]::after { background: radial-gradient(ellipse at 53% 41%, #e2eaff55, transparent 64%); }
+.architecture-sculpture .architecture-reticle { z-index: 1; stroke: #9ae0ffb8; stroke-width: 1px; pointer-events: none; }
+.architecture-media-controls { align-content: flex-end; }
+
+@media (min-width: 1024px) and (min-height: 700px) and (hover: hover) and (pointer: fine) {
+  .immersive-portfolio .immersive-dom .architecture-labs[data-corridor-enhanced="true"] .capability-pin > .wrap.architecture-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    min-height: min(100%, calc(100svh - 96px));
+    padding-inline-end: 17px;
+  }
+  .architecture-labs[data-corridor-enhanced="true"] .architecture-stage {
+    display: grid;
+    height: min(518px, calc(100svh - 121px));
+    isolation: isolate;
+  }
+  .architecture-labs[data-corridor-enhanced="true"] .architecture-panel {
+    position: absolute;
+    inset: 0;
+    scroll-margin-top: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .architecture-labs[data-corridor-enhanced="true"] .architecture-panel[data-architecture-active="true"] { z-index: 1; }
+  .architecture-labs[data-corridor-enhanced="true"] .architecture-sculpture { aspect-ratio: auto; }
+}
+
+@media (max-width: 540px), (pointer: coarse) {
+  .architecture-controls button { min-height: 44px; }
+  .immersive-portfolio .immersive-dom .architecture-labs .architecture-intro h2 { max-width: 19ch; }
+  .architecture-interface-preview { padding-inline: 13px; }
+  .architecture-mini-hero { min-height: 125px; }
+  .architecture-mini-site > header { padding: 8px 10px; }
+  .architecture-status { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .architecture-spine::after { display: none; }
+}

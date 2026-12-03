@@ -1,0 +1,50 @@
+body:has(.orbital-canvas-host[data-orbital-view='home']) .immersive-portfolio { isolation: auto; }
+
+.orbital-canvas-host {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity .38s ease;
+}
+
+.orbital-canvas-host[data-orbital-view='idle'] { visibility: hidden; }
+html[data-immersive-scene='ready'][data-live-station]:is(:not([data-live-backdrop='hero']), [data-hero-live-ready='true']):not([data-motion='paused']) .orbital-canvas-host[data-orbital-view='home'] { opacity: 1; }
+html[data-opening='pending'][data-hero-live-ready='true'] .orbital-canvas-host[data-orbital-view='home'] { transition: none; }
+html[data-immersive-scene='ready']:not([data-motion='paused']) .orbital-canvas-host[data-orbital-view='case'] {
+  opacity: .15;
+  mask-image: radial-gradient(ellipse 65% 60% at 68% 37%, black 18%, transparent 95%);
+}
+
+.orbital-canvas-host .immersive-scene-canvas { background: transparent; }
+.orbital-canvas-host .immersive-scene-canvas::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 48%, #04070c80, #04070c30 64%, transparent 100%),
+    linear-gradient(0deg, #04070c27, transparent 24%);
+}
+.orbital-canvas-host[data-orbital-view='case'] .immersive-scene-canvas::after { display: none; }
+html[data-live-backdrop='hero'] .orbital-canvas-host .immersive-scene-canvas::after {
+  background: linear-gradient(180deg, rgba(4, 7, 17, 0.38) 0px, transparent 140px),
+    radial-gradient(ellipse 42% 36% at 18% 88%, #04070c6b, transparent 100%),
+    linear-gradient(0deg, #04070c45, transparent 28%);
+}
+html:is([data-live-backdrop='about'], [data-live-backdrop='contact'], [data-live-backdrop='faq'], [data-live-backdrop='architecture'])
+  .orbital-canvas-host[data-orbital-view='home'] .immersive-scene-canvas::after {
+  background: linear-gradient(90deg, #04070cd9, #04070ca6 26%, #04070c29 58%, transparent 78%),
+    linear-gradient(0deg, #04070c55, transparent 29%);
+}
+html[data-live-backdrop='concepts'] .orbital-canvas-host[data-orbital-view='home'] .immersive-scene-canvas::after {
+  background: linear-gradient(0deg, #04070cc7, transparent 39%),
+    radial-gradient(ellipse at 50% 38%, #04070c52, transparent 82%);
+}
+
+.case-study > :is(section, dl, figure) { position: relative; z-index: 3; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbital-canvas-host { visibility: hidden; transition: none; }
+}

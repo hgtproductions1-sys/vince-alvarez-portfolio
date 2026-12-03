@@ -1,0 +1,17 @@
+@media (max-width: 1023px), (max-height: 699px), (hover: none), (pointer: coarse) {
+  html[data-section-scroll] {
+    scroll-snap-type: y mandatory;
+  }
+
+  html[data-section-scroll] .immersive-dom :is(
+    .immersive-origin, #architecture, .work-overview, #homepage-concepts,
+    .work-outro, .arsenal-overview, #services, #about, .immersive-faq, #convergence
+  ) {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  html[data-section-scroll] .immersive-dom .immersive-origin {
+    scroll-margin-top: 120px;
+  }
+}

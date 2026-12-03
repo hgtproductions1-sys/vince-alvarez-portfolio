@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "date": "2026-11-05",
+  "timezone": "Asia/Singapore",
+  "description": "Deterministic point sampling of the previous portfolio opening artwork; no new image generation or raster deliverable.",
+  "format": {
+    "magic": "VCO1",
+    "headerBytes": 16,
+    "recordBytes": 6,
+    "pointCount": 32000,
+    "coordinateScale": 0.03125,
+    "fields": [
+      "int16 localX",
+      "int16 localY",
+      "uint8 tone",
+      "uint8 flags"
+    ],
+    "flags": {
+      "group": "bit0: left=0, right=1",
+      "palette": "bit1: cobalt=1, paper/charcoal=0",
+      "reserved": "bits2..7=0"
+    },
+    "tone": "Non-blue: source sRGB luma (Rec.709). Cobalt: source blue-channel brightness. 0=dark,255=light."
+  },
+  "binary": {
+    "path": "creation-dots.bin",
+    "bytes": 192016,
+    "sha256": "20087b1387a9b0254d5774e4ffe4f4db0e0e6483efe0817e0c474a547a816e8c"
+  },
+  "composition": {
+    "canonicalSize": [
+      1280,
+      720
+    ],
+    "contact": [
+      640,
+      360
+    ],
+    "coordinateOrigin": "Each group has an independent fingertip pivot at local(0,0); +X right, +Y down.",
+    "portrait": {
+      "size": [
+        720,
+        1280
+      ],
+      "contact": [
+        360,
+        614
+      ],
+      "rotationDegrees": -38
+    },
+    "timings": {
+      "previousOpeningDuration": 5.2,
+      "previousFingertipContact": 2.3
+    }
+  },
+  "sampling": {
+    "seed": 1129465153,
+    "method": "Jittered 2x2 source cells; weighted stratified CDF; ink, contour, face and fingertip emphasis; deterministic final shuffle.",
+    "alpha": "Only the largest 8-connected source alpha component at alpha>=64; disconnected atlas fragments excluded.",
+    "maximumCoordinateQuantizationError": 0.015625
+  },
+  "groups": [
+    {
+      "group": 0,
+      "name": "left",
+      "source": "../vince-portfolio/output/floating-opening/assets/left.png",
+      "sourceSha256": "af964dce99d4f54c6849cd67231f5e3e356e451e8c64abf17c750700fe91a86c",
+      "sourceBytes": 637275,
+      "sourceDimensions": [
+        890,
+        620
+      ],
+      "sourceFingertip": [
+        788,
+        188
+      ],
+      "canonicalWidth": 500,
+      "canonicalPixelScale": 0.561798,
+      "canonicalOrigin": [
+        -442.696629,
+        -105.617978
+      ],
+      "canonicalBounds": {
+        "minX": -432.303371,
+        "minY": -92.41573,
+        "maxX": 41.292135,
+        "maxY": 233.988764
+      },
+      "portraitWidth": 330,
+      "portraitScaleRelativeToCanonical": 0.66,
+      "points": 12496,
+      "bluePoints": 1426,
+      "alphaComponent": {
+        "threshold": 64,
+        "connectivity": 8,
+        "keptPixels": 204169,
+        "removedPixels": 0,
+        "components": 1,
+        "sourceBounds": {
+          "minX": 18,
+          "minY": 23,
+          "maxX": 861,
+          "maxY": 604
+        }
+      }
+    },
+    {
+      "group": 1,
+      "name": "right",
+      "source": "../vince-portfolio/output/floating-opening/assets/right.png",
+      "sourceSha256": "0f8aed62fd817e92c8457c19602266bb1554c04fcbefe50baea3ca953f55ad05",
+      "sourceBytes": 1383516,
+      "sourceDimensions": [
+        1175,
+        745
+      ],
+      "sourceFingertip": [
+        13,
+        320
+      ],
+      "canonicalWidth": 580,
+      "canonicalPixelScale": 0.493617,
+      "canonicalOrigin": [
+        -6.417021,
+        -157.957447
+      ],
+      "canonicalBounds": {
+        "minX": 1.234043,
+        "minY": -148.825532,
+        "maxX": 558.034043,
+        "maxY": 205.591489
+      },
+      "portraitWidth": 310,
+      "portraitScaleRelativeToCanonical": 0.534483,
+      "points": 19504,
+      "bluePoints": 11448,
+      "alphaComponent": {
+        "threshold": 64,
+        "connectivity": 8,
+        "keptPixels": 412767,
+        "removedPixels": 0,
+        "components": 1,
+        "sourceBounds": {
+          "minX": 15,
+          "minY": 18,
+          "maxX": 1145,
+          "maxY": 738
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "sourceRecord": "../vince-portfolio/output/floating-opening/asset-provenance.json",
+    "originalAssetDate": "2026-11-01",
+    "originalTool": "OpenAI built-in imagegen edit, from owner-approved previous opening artwork",
+    "sourcePolicy": "Existing local sprites read only. No image generation, model service, or external request."
+  }
+}
