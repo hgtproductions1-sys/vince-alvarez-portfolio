@@ -121,15 +121,16 @@ const vertexShader = /* glsl */ `
     float shine = exp(-dot(cursor, cursor) * 4.9) * uCursorActive;
     p += n * (.014 * shine);
 
-    // Sculpted 3-point orbital lighting: platinum key, dual cyan + Earthlight rims, and warm comet starlight.
-    vec3 keyDirection = normalize(vec3(-.42, .63, .96));
-    float key = smoothstep(-.14, 1., dot(n, keyDirection));
-    float fill = max(0., dot(n, normalize(vec3(.59, .06, .84))));
-    float edgeRim = pow(1. - clamp(n.z, 0., 1.), 1.95);
-    float coolRim = edgeRim * smoothstep(-.75, .48, -n.x + n.y * .42);
-    float azureRim = edgeRim * smoothstep(-.22, .80, n.x);
-    float sky = mix(.58, 1., aSky);
-    float star = exp(-.62 * dot(uLight - p, uLight - p)) * .27;
+    // Sculpted 3-point orbital lighting: high-contrast platinum key, dual cyan + Earthlight rims, and warm comet starlight.
+    vec3 keyDirection = normalize(vec3(-.38, .62, .96));
+    float key = smoothstep(-.16, .92, dot(n, keyDirection));
+    float spec = pow(max(0., dot(n, normalize(vec3(-.22, .48, 1.)))), 5.5);
+    float fill = max(0., dot(n, normalize(vec3(.59, .08, .84))));
+    float edgeRim = pow(1. - clamp(n.z, 0., 1.), 1.75);
+    float coolRim = edgeRim * smoothstep(-.75, .52, -n.x + n.y * .45);
+    float azureRim = edgeRim * smoothstep(-.18, .82, n.x);
+    float sky = mix(.64, 1., aSky);
+    float star = exp(-.58 * dot(uLight - p, uLight - p)) * .38;
 
     vec4 mv = modelViewMatrix * vec4(p,1.);
     float shoulderRise = .11 * smoothstep(.76, 2.35, abs(position.x));
@@ -137,21 +138,21 @@ const vertexShader = /* glsl */ `
     #ifdef INK_GROUND
       // An invisible depth pass keeps rear points from bleeding through the face.
       vInk = vec3(0.);
-      float diameter = .044 * uPixelsPerUnit;
+      float diameter = .045 * uPixelsPerUnit;
       vCoverage = shoulderFade * smoothstep(-.14,.025,n.z);
       mv.z -= .040 * length(modelViewMatrix[0].xyz);
     #else
-      // Stellar color and magnitude vary per point, balancing cool sapphire-ice with warm alabaster-champagne highlights.
+      // Compensate for point-cloud open-space optical averaging so lit planes match the wordmark's alabaster brilliance.
       float temperature = fract(aSeed * 97.7);
-      vec3 tint = mix(vec3(.70,.86,1.), vec3(1.,.97,.90), smoothstep(.26,.86,temperature));
+      vec3 tint = mix(vec3(.74,.89,1.), vec3(1.,.98,.93), smoothstep(.22,.82,temperature));
       float twinkle = 1. + .09 * uMotion * sin(uTime * (1.4 + aSeed * 2.) + 517.3 * aSeed);
-      float brightness = (.35 + .94 * key * sky + .18 * fill + .22 * edgeRim) * mix(.68,1.22,aSeed) * twinkle;
-      vec3 rimLight = vec3(.46, .86, 1.) * (.30 * coolRim) + vec3(.28, .66, 1.) * (.26 * azureRim);
+      float brightness = (.42 + 1.24 * key * sky + .22 * spec * sky + .22 * fill + .28 * edgeRim) * mix(.74,1.28,aSeed) * twinkle;
+      vec3 rimLight = vec3(.52, .89, 1.) * (.44 * coolRim) + vec3(.32, .72, 1.) * (.36 * azureRim);
       vec3 starLight = vec3(1., .96, .88) * star;
-      vInk = tint * (brightness + .25 * shine + .20 * lift + .18 * min(excitation,1.)) + rimLight + starLight;
-      float diameter = min(1.42, mix(.0065,.0126,sqrt(aSeed)) * uPixelsPerUnit);
-      vCoverage = smoothstep(.18, .88, diameter) * shoulderFade * smoothstep(-.16,.13,n.z)
-        * clamp(.73 + .32 * key + .24 * fill + .24 * edgeRim, 0., 1.);
+      vInk = tint * (brightness + .30 * shine + .22 * lift + .20 * min(excitation,1.)) + rimLight + starLight;
+      float diameter = min(1.54, mix(.0070,.0135,sqrt(aSeed)) * uPixelsPerUnit);
+      vCoverage = smoothstep(.16, .84, diameter) * shoulderFade * smoothstep(-.16,.13,n.z)
+        * clamp(.80 + .34 * key + .24 * fill + .26 * edgeRim, 0., 1.);
     #endif
     gl_PointSize = max(1., diameter * uDpr);
     gl_Position = projectionMatrix * mv;

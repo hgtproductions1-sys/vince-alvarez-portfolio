@@ -31,9 +31,9 @@ const haloFragment = /* glsl */ `
     vec2 aura = (vUv - vec2(.49, .53)) * 2.;
     float radial = length(aura);
     float fade = 1. - smoothstep(.58, .99, radial);
-    float occlusion = exp(-3.4 * dot(core, core)) * fade * .36 * uOpacity;
-    float rimGlow = exp(-2.9 * dot(aura, aura)) * (1. - .42 * exp(-5.2 * dot(core, core))) * fade * .22 * uOpacity;
-    vec3 premul = vec3(.006, .016, .036) * occlusion + vec3(.20, .58, .92) * rimGlow;
+    float occlusion = exp(-3.4 * dot(core, core)) * fade * .40 * uOpacity;
+    float rimGlow = exp(-2.7 * dot(aura, aura)) * (1. - .38 * exp(-5.2 * dot(core, core))) * fade * .30 * uOpacity;
+    vec3 premul = vec3(.006, .016, .036) * occlusion + vec3(.24, .66, .98) * rimGlow;
     gl_FragColor = sRGBTransferEOTF(vec4(premul, occlusion));
     #include <colorspace_fragment>
   }
