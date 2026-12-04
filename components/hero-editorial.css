@@ -41,7 +41,7 @@
 .editorial-hero .sci-fi-section-context {
   font: 580 clamp(12px, 1.1vw, 15px)/1.45 var(--sans);
   letter-spacing: .01em;
-  color: #a2d9f4;
+  color: #b2e2fa;
   text-transform: none;
 }
 .editorial-hero .sci-fi-section-context::before {
@@ -59,7 +59,7 @@
   max-width: 47ch;
   font-size: clamp(16px, 1.32vw, 20px);
   line-height: 1.5;
-  color: #c3cddd;
+  color: #d3dfee;
   letter-spacing: -.012em;
 }
 .immersive-portfolio .immersive-dom .editorial-hero .hero-actions {
@@ -93,10 +93,10 @@
 .editorial-hero .hero-reel-duration { color: var(--text-secondary); font: 400 11px/1.4 var(--mono); }
 .editorial-hero .immersive-portrait-wrap .portrait-stage::before {
   inset: 4% 7% 0;
-  background: radial-gradient(ellipse at 50% 42%, #126d8c1b, transparent 66%);
+  background: radial-gradient(ellipse at 50% 42%, #187ea62b, transparent 66%);
 }
 .editorial-hero .immersive-portrait-wrap .portrait-poster {
-  filter: brightness(1.32) drop-shadow(0 0 2px #94d9ff3d);
+  filter: brightness(1.42) contrast(1.06) drop-shadow(0 0 8px #8fd8ff4d);
 }
 html[data-immersive-portrait=ready]:not([data-motion=paused]) .editorial-hero .immersive-portrait-wrap .portrait-stage {
   cursor: crosshair;

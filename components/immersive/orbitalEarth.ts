@@ -56,19 +56,19 @@ const surfaceFragment = /* glsl */ `
     float daylight = smoothstep(-.08, .2, incidence);
     vec2 shadowOffset = vec2(dot(east, uSun) * .5, dot(north, uSun)) * .0027;
     float clouds = smoothstep(.18, .77, texture2D(uClouds, atlasUv + shadowOffset + vec2(uCloudShift, 0.)).r);
-    float diffuse = (.052 * daylight + .94 * max(0., dot(n, uSun))) * (1. - clouds * .34);
-    vec3 darkness = vec3(.00017, .0004, .0008);
-    vec3 color = darkness + albedo * diffuse * vec3(.94, 1.02, 1.16) * (1. + .19 * uHandset);
+    float diffuse = (.044 * daylight + .82 * max(0., dot(n, uSun))) * (1. - clouds * .36);
+    vec3 darkness = vec3(.00014, .00034, .00072);
+    vec3 color = darkness + albedo * diffuse * vec3(.74, .85, 1.03) * (1. + .16 * uHandset);
     vec3 night = texture2D(uNight, atlasUv).rgb;
     float cities = max(max(night.r, night.g), night.b);
     float cityMask = smoothstep(.005, .058, cities);
-    color += vec3(1., .49, .19) * pow(cities, .83) * cityMask * (1.85 + .18 * uHandset)
+    color += vec3(1., .52, .21) * pow(cities, .83) * cityMask * (1.92 + .18 * uHandset)
       * (1. - smoothstep(-.14, .06, incidence));
     float glint = pow(max(dot(n, normalize(uSun + view)), 0.), 6.2 / (roughness * roughness));
-    color += vec3(.48, .70, .94) * glint * water * (1. - clouds) * diffuse * .48;
+    color += vec3(.42, .66, .92) * glint * water * (1. - clouds) * diffuse * .36;
     float limb = pow(1. - facing, 4.6);
     float twilight = exp(-88. * pow(incidence - .02, 2.));
-    color += limb * (vec3(.045, .31, .84) * daylight + vec3(.28, .088, .018) * twilight * .52) * (1. + .34 * uHandset);
+    color += limb * (vec3(.038, .27, .76) * daylight + vec3(.26, .084, .018) * twilight * .50) * (1. + .30 * uHandset);
     gl_FragColor = vec4(color, 1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -90,10 +90,10 @@ const cloudFragment = /* glsl */ `
     float density = pow(max(0., cloud - .1), 1.08);
     float sunlit = smoothstep(-.22, .57, incidence);
     float twilight = exp(-75. * pow(incidence + .025, 2.));
-    vec3 cloudLight = mix(vec3(.004, .009, .022), vec3(.72, .82, .98), sunlit);
-    cloudLight += vec3(.13, .06, .028) * twilight * density;
-    cloudLight += vec3(.015, .06, .17) * pow(1. - facing, 4.) * sunlit;
-    gl_FragColor = vec4(cloudLight, density * (.28 + .68 * sunlit));
+    vec3 cloudLight = mix(vec3(.003, .008, .019), vec3(.56, .68, .86), sunlit);
+    cloudLight += vec3(.12, .055, .025) * twilight * density;
+    cloudLight += vec3(.012, .052, .15) * pow(1. - facing, 4.) * sunlit;
+    gl_FragColor = vec4(cloudLight, density * (.24 + .58 * sunlit));
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }
@@ -129,18 +129,18 @@ const atmosphereFragment = /* glsl */ `
     float mie = (1. - g * g) / (12.5664 * pow(max(.045, 1. + g * g - 2. * g * angle), 1.5));
     float altitude = max(0., height);
     float aboveHorizon = smoothstep(-.0007, .0001, height);
-    float dayGate = .035 + .965 * light;
+    float dayGate = .032 + .968 * light;
     if (uOuter > .5) {
       float tail = exp(-altitude * 84.) * (1. - smoothstep(.050, .068, altitude));
       float twilight = exp(-pow((sunAlignment - .02) / .19, 2.));
-      vec3 haze = mix(vec3(.30, .75, 1.), vec3(.94, .48, .18), twilight * .42);
-      float strength = (.145 + min(.12, mie * .11)) * dayGate;
-      gl_FragColor = vec4(haze, aboveHorizon * tail * strength * (1. + .34 * uHandset));
+      vec3 haze = mix(vec3(.26, .68, .96), vec3(.90, .46, .18), twilight * .42);
+      float strength = (.112 + min(.095, mie * .09)) * dayGate;
+      gl_FragColor = vec4(haze, aboveHorizon * tail * strength * (1. + .28 * uHandset));
     } else {
-      float column = .72 * exp(-altitude * 330.) + .14 * exp(-altitude * 136.);
+      float column = .58 * exp(-altitude * 330.) + .11 * exp(-altitude * 136.);
       float outerEdge = 1. - smoothstep(.023, .0325, altitude);
-      vec3 sky = mix(vec3(.055, .35, .88), vec3(.16, .56, 1.), light) * rayleigh;
-      gl_FragColor = vec4(sky, aboveHorizon * outerEdge * column * dayGate * (1. + .30 * uHandset));
+      vec3 sky = mix(vec3(.046, .31, .80), vec3(.13, .49, .94), light) * rayleigh;
+      gl_FragColor = vec4(sky, aboveHorizon * outerEdge * column * dayGate * (1. + .26 * uHandset));
     }
   }
 `;

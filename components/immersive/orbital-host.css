@@ -29,9 +29,8 @@ html[data-immersive-scene='ready']:not([data-motion='paused']) .orbital-canvas-h
 }
 .orbital-canvas-host[data-orbital-view='case'] .immersive-scene-canvas::after { display: none; }
 html[data-live-backdrop='hero'] .orbital-canvas-host .immersive-scene-canvas::after {
-  background: linear-gradient(180deg, rgba(4, 7, 17, 0.38) 0px, transparent 140px),
-    radial-gradient(ellipse 42% 36% at 18% 88%, #04070c6b, transparent 100%),
-    linear-gradient(0deg, #04070c45, transparent 28%);
+  background: linear-gradient(180deg, rgba(3, 6, 15, 0.28) 0px, transparent 104px),
+    radial-gradient(ellipse 40% 34% at 16% 88%, rgba(3, 6, 15, 0.44), transparent 100%);
 }
 html:is([data-live-backdrop='about'], [data-live-backdrop='contact'], [data-live-backdrop='faq'], [data-live-backdrop='architecture'])
   .orbital-canvas-host[data-orbital-view='home'] .immersive-scene-canvas::after {

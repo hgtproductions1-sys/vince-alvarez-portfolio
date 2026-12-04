@@ -27,10 +27,14 @@ const haloFragment = /* glsl */ `
   uniform float uOpacity;
   varying vec2 vUv;
   void main() {
-    vec2 center = (vUv - vec2(.48,.53)) * 2.;
-    float radial = length(center);
-    float beam = exp(-3.6 * dot(center,center)) * (1. - smoothstep(.57,.99,radial));
-    gl_FragColor = sRGBTransferEOTF(vec4(.19,.43,.67, .19 * beam * uOpacity));
+    vec2 core = (vUv - vec2(.50, .47)) * vec2(2.35, 1.95);
+    vec2 aura = (vUv - vec2(.49, .53)) * 2.;
+    float radial = length(aura);
+    float fade = 1. - smoothstep(.58, .99, radial);
+    float occlusion = exp(-3.4 * dot(core, core)) * fade * .36 * uOpacity;
+    float rimGlow = exp(-2.9 * dot(aura, aura)) * (1. - .42 * exp(-5.2 * dot(core, core))) * fade * .22 * uOpacity;
+    vec3 premul = vec3(.006, .016, .036) * occlusion + vec3(.20, .58, .92) * rimGlow;
+    gl_FragColor = sRGBTransferEOTF(vec4(premul, occlusion));
     #include <colorspace_fragment>
   }
 `;
@@ -239,7 +243,9 @@ function PortraitAsset({ geometry, anchorSelector, active, software = false, onR
     <mesh position={[0, .22, -2.2]} renderOrder={3}>
       <planeGeometry args={[7.2, 6.0]} />
       <shaderMaterial uniforms={haloUniforms} vertexShader={haloVertex} fragmentShader={haloFragment}
-        transparent depthWrite={false} toneMapped={false} />
+        transparent depthWrite={false} toneMapped={false}
+        blending={THREE.CustomBlending} blendSrc={THREE.OneFactor} blendDst={THREE.OneMinusSrcAlphaFactor}
+        blendSrcAlpha={THREE.OneFactor} blendDstAlpha={THREE.OneMinusSrcAlphaFactor} />
     </mesh>
     <points geometry={geometry} material={ground} frustumCulled={false} renderOrder={4} />
     <points geometry={geometry} material={dots} frustumCulled={false} renderOrder={5} onAfterRender={() => {

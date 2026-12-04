@@ -44,16 +44,16 @@ const cameraAim = new THREE.CatmullRomCurve3([
   new THREE.Vector3(-.04, -.39, -10), new THREE.Vector3(.38, -.49, -10),
   new THREE.Vector3(.05, -.60, -10),
 ], false, 'catmullrom', .5);
-const environmentIntensity = [1.04, .96, .92, .94, 1.02];
+const environmentIntensity = [.72, .96, .92, .94, 1.02];
 const chapterKeyColor = {
-  hero: new THREE.Color('#afdcf9'),
+  hero: new THREE.Color('#9cd4f7'),
   architecture: new THREE.Color('#67e8f9'),
   work: new THREE.Color('#a5b4fc'),
   arsenal: new THREE.Color('#fcd34d'),
   contact: new THREE.Color('#6ee7b7'),
 } as const;
 const chapterRimColor = {
-  hero: new THREE.Color('#677fbd'),
+  hero: new THREE.Color('#5294d8'),
   architecture: new THREE.Color('#38bdf8'),
   work: new THREE.Color('#818cf8'),
   arsenal: new THREE.Color('#f59e0b'),
@@ -66,8 +66,8 @@ type World = ReturnType<typeof makeOrbitalEnvironment>;
 function rendererQuality(gl: THREE.WebGLRenderer): Quality {
   const context = gl.getContext();
   const debug = context.getExtension('WEBGL_debug_renderer_info');
-  const renderer = debug ? String(context.getParameter(debug.UNMASKED_RENDERER_WEBGL)) : '';
-  if (/SwiftShader|llvmpipe|Microsoft Basic/i.test(renderer)) return 'software';
+  const renderer = `${debug ? String(context.getParameter(debug.UNMASKED_RENDERER_WEBGL)) : ''} ${String(context.getParameter(context.RENDERER) ?? '')}`;
+  if (/SwiftShader|llvmpipe|Microsoft Basic|Subzero/i.test(renderer)) return 'software';
   if (gl.capabilities.maxTextureSize < 4096) return 'balanced';
   if (/RTX|Radeon RX [67-9]|Apple M[3-9]/i.test(renderer)) return 'ultra';
   return 'high';
@@ -436,19 +436,19 @@ function Orbit({ active, compact, software, highMaps, loader, view, onReady, onS
       keyLight.current.target.updateMatrixWorld();
       keyLight.current.color.lerp(paletteKey, colorBlend);
       const contactBoost = brief.current.ready ? 1.62 : [1.44, 1.48, 1.54, 1.62][brief.current.step] ?? 1.48;
-      keyLight.current.intensity = chapter === 'hero' ? 1.84 : chapter === 'architecture' ? 1.56 : chapter === 'work' ? 1.48 : chapter === 'contact' ? contactBoost : 1.52;
+      keyLight.current.intensity = chapter === 'hero' ? 1.32 : chapter === 'architecture' ? 1.56 : chapter === 'work' ? 1.48 : chapter === 'contact' ? contactBoost : 1.52;
     }
     if (rimLight.current) {
       rimLight.current.position.set(camera.position.x + 8, 4, camera.position.z - 15);
       rimLight.current.color.lerp(paletteRim, colorBlend);
-      rimLight.current.intensity = chapter === 'hero' ? .64 : .88;
+      rimLight.current.intensity = chapter === 'hero' ? .76 : .88;
     }
     if (nearLight.current) {
       nearLight.current.position.set(camera.position.x + 1.5, camera.position.y + .6, camera.position.z - 5.5);
       nearLight.current.color.lerp(paletteKey, colorBlend);
       nearLight.current.intensity = compact || software || hero ? 0 : .85;
     }
-    if (ambient.current) ambient.current.intensity = chapter === 'hero' ? 1.38 : 1.12;
+    if (ambient.current) ambient.current.intensity = chapter === 'hero' ? .84 : 1.12;
 
     const controls = worldInput.current;
     controls.camera = camera;
@@ -457,6 +457,7 @@ function Orbit({ active, compact, software, highMaps, loader, view, onReady, onS
     assets.current.tick(sceneClock.current);
     selectedWorld.update(progress, 0, activeDelta, controls);
     const sample = samples.current;
+    if (software) scene.environmentIntensity = environmentIntensity[act - 1];
     if (running && !hold && !software) {
       scene.environmentIntensity = THREE.MathUtils.damp(scene.environmentIntensity, environmentIntensity[act - 1], 5.2, delta);
       if (sample.warmup > 0) sample.warmup--;

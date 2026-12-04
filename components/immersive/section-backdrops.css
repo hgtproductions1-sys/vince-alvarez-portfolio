@@ -5,14 +5,15 @@
 .section-backdrop-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--art-position, 50% 50%); opacity: var(--art-opacity, .9); }
 .orbital-hero-poster { display: block; height: 100%; }
 .section-backdrop::after { content: ''; position: absolute; inset: 0; background: var(--art-shade, linear-gradient(180deg, #03081055, #0308100d 28%, #0308102b 75%, #03081099)); }
-.section-backdrop-hero { visibility: visible; --art-opacity: .88; --art-shade: linear-gradient(90deg,#05070b5c,transparent 70%); --art-position: right bottom; }
+.section-backdrop-hero { visibility: visible; --art-opacity: .70; --art-shade: radial-gradient(ellipse 68% 62% at 50% 42%, #03071159, #03071194 78%), linear-gradient(90deg, #03060e78, transparent 68%); --art-position: right bottom; }
+.section-backdrop-hero .section-backdrop-image { filter: brightness(.78) contrast(1.06) saturate(1.06); }
 .section-backdrop-hero::before {
   content: '';
   position: absolute;
   z-index: 1;
   inset: 0;
   pointer-events: none;
-  opacity: .48;
+  opacity: .34;
   mix-blend-mode: screen;
   mask-image: linear-gradient(black 0%, #0008 36%, transparent 67%);
   background: center top / cover no-repeat;
@@ -49,7 +50,8 @@ html[data-immersive-scene=ready] .immersive-portfolio[data-section-backdrops] .s
   background: linear-gradient(90deg, rgba(4, 7, 12, .76) 0%, rgba(4, 7, 12, .34) 38%, rgba(4, 7, 12, .08) 72%, rgba(4, 7, 12, .22) 100%), linear-gradient(0deg, rgba(4, 7, 12, .52), transparent 36%);
 }
 html[data-live-backdrop=hero] .immersive-portfolio[data-section-backdrops] .immersive-scene-canvas::after {
-  background: linear-gradient(90deg, #04070cb5, transparent 41%), linear-gradient(0deg, #04070c75, transparent 42%);
+  background: linear-gradient(180deg, rgba(3, 6, 15, .30) 0px, transparent 104px),
+    radial-gradient(ellipse 40% 34% at 16% 88%, rgba(3, 6, 15, .44), transparent 100%);
 }
 .immersive-portfolio[data-section-backdrops]::before { opacity: .2; }
 .immersive-portfolio[data-section-backdrops] .immersive-stage-grid { opacity: .12; }
