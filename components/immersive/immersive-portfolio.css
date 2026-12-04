@@ -4,7 +4,7 @@ html[data-immersive] body{background:#06070a;color:#f8fafc;overflow-x:clip}
 html[data-immersive] .site-header{background:transparent;border-bottom:0;z-index:30}
 @media (max-width:767px){html[data-immersive] .site-header{gap:10px;max-width:100%;overflow-x:clip}html[data-immersive] .site-header .brand{flex-shrink:1;min-width:0}html[data-immersive] .site-header nav{gap:12px;min-width:0}}
 html[data-immersive] .brand>span>span,html[data-immersive] .header-location{color:#94a3b8}
-html[data-immersive] .effects-panel{background:rgba(14,17,24,.96);color:#f8fafc;border:1px solid #ffffff1c;border-top-color:#ffffff30;box-shadow:0 20px 70px #0008;backdrop-filter:blur(20px) saturate(140%)}
+html[data-immersive] .effects-panel{z-index:60;background:rgba(14,17,24,.96);color:#f8fafc;border:1px solid #ffffff1c;border-top-color:#ffffff30;box-shadow:0 20px 70px #0008;backdrop-filter:blur(20px) saturate(140%)}
 html[data-immersive] .effects-panel button{border-color:#ffffff1a}
 html[data-immersive] .effects-panel p{color:#94a3b8}
 html[data-immersive] .sound-toggle{color:#f8fafc}

@@ -41,14 +41,17 @@ export function ArsenalTicker() {
     };
   }, []);
 
+  const [focused, setFocused] = useState(false);
+
   useEffect(() => {
     if (!running) return;
     const animation = track.current?.getAnimations()[0];
     if (!animation) return;
     let direction = 1;
     let previous = 1;
+    const slowed = hovered || focused;
     const update = () => {
-      if (hovered) {
+      if (slowed) {
         if (Math.abs(previous - .22) > .02) {
           animation.updatePlaybackRate(.22);
           previous = .22;
@@ -65,7 +68,7 @@ export function ArsenalTicker() {
     update();
     const unsubscribe = subscribeScrollStore(update);
     return () => { unsubscribe(); animation.updatePlaybackRate(1); };
-  }, [running, hovered]);
+  }, [running, hovered, focused]);
 
   const activeEntry = tools.find(tool => tool.name === activeTool) ?? tools[0];
 
@@ -76,6 +79,10 @@ export function ArsenalTicker() {
       data-running={running}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={event => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
+      }}
     >
       <div className="arsenal-ticker-viewport">
         <div ref={track} className="arsenal-ticker-track">

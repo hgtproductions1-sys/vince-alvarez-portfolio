@@ -21,11 +21,12 @@ type Props = {
   editorial?: boolean;
   shared?: boolean;
   drawer?: boolean;
+  catalog?: boolean;
   hardwareStatus?: string;
 };
 
-export function EditorialMediaFrame({ project, sizes, className = '', onInspect, editorial, shared, drawer, hardwareStatus }: Props) {
-  const { title, poster } = workDetails(project);
+export function EditorialMediaFrame({ project, sizes, className = '', onInspect, editorial, shared, drawer, catalog, hardwareStatus }: Props) {
+  const { title, poster, thumbnail } = workDetails(project);
   const { paused, reduced, openingComplete, galleryOpen, setGalleryOpen } = useExperience();
   const [prepared, setPrepared] = useState(false);
   const [manual, setManual] = useState(false);
@@ -119,7 +120,7 @@ export function EditorialMediaFrame({ project, sizes, className = '', onInspect,
     });
   }
 
-  const image = <Image src={poster} alt={`${title} website preview`} fill quality={82} sizes={sizes} loading="lazy" unoptimized={Boolean(hardwareStatus)} />;
+  const image = <Image src={catalog ? thumbnail : poster} alt={`${title} website preview`} fill quality={82} sizes={sizes} loading={hardwareStatus || drawer || catalog ? 'eager' : 'lazy'} fetchPriority={hardwareStatus ? 'low' : undefined} unoptimized={Boolean(hardwareStatus || drawer || catalog)} />;
   const previewVideo = prepared && !unavailable && <video
     key={previewFormat}
     ref={video}

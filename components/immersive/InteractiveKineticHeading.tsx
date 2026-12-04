@@ -32,27 +32,70 @@ export function InteractiveKineticHeading({
   useGSAP(() => {
     const host = hostRef.current;
     if (!host || !activeMotion) return;
-    if (host.closest('[data-story-stage]') && matchMedia('(min-width: 1024px) and (min-height: 700px) and (hover: hover) and (pointer: fine)').matches) {
-      return;
-    }
     const chars = host.querySelectorAll<HTMLElement>('.kh-char');
     if (!chars.length) return;
 
+    const slide = host.closest<HTMLElement>('[data-dossier-slide]');
+    const slides = slide?.parentElement
+      ? Array.from(slide.parentElement.querySelectorAll<HTMLElement>('[data-dossier-slide]'))
+      : [];
+    const slideIndex = slide ? slides.indexOf(slide) : -1;
+    const isDesktop = matchMedia('(min-width: 1024px) and (min-height: 700px) and (hover: hover) and (pointer: fine)').matches;
+
+    let played = false;
+    const runReveal = () => {
+      if (played) return;
+      played = true;
+      host.dataset.headingRevealed = 'true';
+      return gsap.fromTo(
+        chars,
+        { x: -14, yPercent: 48, rotateX: -52, opacity: .05 },
+        {
+          x: 0,
+          yPercent: 0,
+          rotateX: 0,
+          opacity: 1,
+          stagger: .014,
+          duration: .52,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+        },
+      );
+    };
+
+    if (slide && slideIndex > 0 && isDesktop && host.closest('[data-dossier-enhanced="true"]')) {
+      let activeTween: gsap.core.Tween | undefined;
+      if (slide.dataset.dossierActive === 'true') activeTween = runReveal();
+      const observer = new MutationObserver(() => {
+        if (slide.dataset.dossierActive === 'true') {
+          activeTween = runReveal();
+          observer.disconnect();
+        }
+      });
+      observer.observe(slide, { attributes: true, attributeFilter: ['data-dossier-active'] });
+      return () => {
+        observer.disconnect();
+        activeTween?.kill();
+      };
+    }
+
     const tween = gsap.fromTo(
       chars,
-      { yPercent: 42, rotateX: -48, opacity: .05 },
+      { x: -14, yPercent: 48, rotateX: -52, opacity: .05 },
       {
+        x: 0,
         yPercent: 0,
         rotateX: 0,
         opacity: 1,
-        stagger: .015,
-        duration: .54,
+        stagger: .014,
+        duration: .52,
         ease: 'power3.out',
         clearProps: 'opacity,transform',
         scrollTrigger: {
           trigger: host,
-          start: 'top 92%',
+          start: 'top 90%',
           once: true,
+          onEnter: () => { host.dataset.headingRevealed = 'true'; },
         },
       },
     );
@@ -63,7 +106,7 @@ export function InteractiveKineticHeading({
     const host = hostRef.current;
     if (!host || !activeMotion) return;
     const fine = matchMedia('(hover: hover) and (pointer: fine)');
-    if (!fine.matches) return;
+    if (!fine.matches || document.querySelector('[data-3d-quality="software"]')) return;
 
     const chars = Array.from(host.querySelectorAll<HTMLElement>('.kh-char'));
     if (!chars.length) return;

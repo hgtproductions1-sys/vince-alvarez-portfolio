@@ -23,16 +23,37 @@
       padding-top: clamp(24px, 4vh, 48px) !important;
       padding-bottom: clamp(20px, 3vh, 36px) !important;
     }
+    .polar-landscape {
+      position: absolute !important;
+      inset: 0 !important;
+      overflow: hidden !important;
+    }
+    .polar-landscape video.polar-video {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      object-position: center 42% !important;
+      filter: contrast(1.06) saturate(1.08) !important;
+    }
+    .polar-landscape::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(11, 23, 40, 0.72) 0%, rgba(11, 23, 40, 0.28) 42%, rgba(11, 23, 40, 0.56) 76%, rgba(11, 23, 40, 0.88) 100%);
+    }
     .hero-heading p {
       margin-bottom: 16px !important;
       letter-spacing: 0.12em !important;
-      color: #b0c8d8 !important;
+      color: #c8dde8 !important;
     }
     .hero-heading h1 {
-      font-size: clamp(48px, 6.5vw, 84px) !important;
+      font-size: clamp(44px, 6.4vw, 84px) !important;
       line-height: 1.04 !important;
       letter-spacing: -0.03em !important;
-      text-shadow: 0 4px 28px rgba(11, 23, 40, 0.8) !important;
+      text-shadow: 0 6px 32px rgba(7, 17, 30, 0.88) !important;
     }
     .nav-plan {
       background: rgba(56, 189, 248, 0.08) !important;
@@ -59,8 +80,8 @@
     }
     .aurora-field i {
       animation-duration: 8s !important;
-      opacity: 0.75 !important;
-      filter: blur(48px) saturate(180%) !important;
+      opacity: 0.42 !important;
+      filter: blur(48px) saturate(160%) !important;
     }
     .route-selector button {
       transition: all 0.25s ease !important;
@@ -88,19 +109,10 @@
   <main id="main">
     <section class="polar-hero" aria-labelledby="hero-title">
       <div class="polar-landscape" aria-hidden="true">
-        <svg viewBox="0 0 1600 1040" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0c1930"/><stop offset=".5" stop-color="#183546"/><stop offset="1" stop-color="#b1bcc5"/></linearGradient><linearGradient id="mountain" x2=".5" y2="1"><stop stop-color="#b5ccd7"/><stop offset="1" stop-color="#284959"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#294c60"/><stop offset="1" stop-color="#071728"/></linearGradient><linearGradient id="snow" x2="1" y2="1"><stop stop-color="#d5e1e7"/><stop offset="1" stop-color="#7295a7"/></linearGradient><radialGradient id="star-glow"><stop stop-color="#d3f8d9" stop-opacity=".6"/><stop offset="1" stop-color="#c4f5d7" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="1040" fill="url(#sky)"/>
-          <g fill="#dceef4" opacity=".6"><circle cx="190" cy="125" r="1.7"/><circle cx="490" cy="86" r="1.2"/><circle cx="650" cy="200" r="1"/><circle cx="920" cy="67" r="2"/><circle cx="1230" cy="146" r="1.8"/><circle cx="1460" cy="310" r="1"/><circle cx="100" cy="350" r="1.3"/><circle cx="1100" cy="330" r="1"/><circle cx="700" cy="99" r="1.6"/><circle cx="1360" cy="65" r="1"/><circle cx="365" cy="260" r="1.4"/><circle cx="840" cy="295" r="1.3"/></g>
-          <circle cx="1210" cy="250" r="160" fill="url(#star-glow)"/><circle cx="1210" cy="250" r="2.5" fill="#f4f3df"/>
-          <path d="M0 665 153 603 258 473 331 546 453 384 552 505 643 411 781 593 873 520 960 622 1128 478 1268 558 1365 440 1490 523 1600 470v570H0Z" fill="#789aab"/>
-          <path d="m0 665 258-192 73 73 122-162 99 121 91-94 138 182 92-73 87 102 168-144 140 80 97-118 125 83 110-53v570H0Z" fill="url(#mountain)"/>
-          <path d="m258 473-53 87 71-35 55 21-29-37Zm195-89-86 164 66-29 28 35 22-53 69 4-38-37Zm190 27-36 99 42-35 32 32Zm485 67-53 88 49-17 37 34 17-58 90 33-59-42Zm237-38-58 92 60-30 24 24 12-39 47 9Z" fill="#d2e1e5" opacity=".83"/>
-          <path d="M0 703q290-48 530 0t560-2 510-14v353H0Z" fill="url(#water)"/>
-          <g fill="none" stroke="#88acb8" stroke-width="1" opacity=".25"><path d="m420 747 770 0m-850 18h920M220 790h1050M390 815h660M310 847h950m-630 32h680m-730 40h680m-875 28h840m-680 43h760"/></g>
-          <path d="M0 687q145 70 311 80l157 87-96 54-83 132H0Z" fill="#0f2638"/><path d="M0 687q145 70 311 80l157 87-182-46L0 750Z" fill="url(#snow)"/>
-          <path d="m1600 623-200 109-118 100-141 59 85 77 40 72h334Z" fill="#142c3d"/><path d="m1600 623-200 109-118 100-141 59 119-24 98-67 242-74Z" fill="url(#snow)"/>
-          <path d="m0 967 190-47 131 16-72 104H0Z" fill="#0a1727"/><path d="m1600 914-125 8-113 72-58 46h296Z" fill="#091a2b"/>
-          <g fill="#102737"><path d="m85 620-18 81h36Zm-27 45-14 62h29Zm11 36h4v66h-4ZM1490 583l-20 86h39Zm-13 47-17 73h34Zm5 40h4v78h-4Z"/></g>
-        </svg>
+        <video class="polar-video" data-cu-loop autoplay muted loop playsinline preload="metadata" poster="/images/concept-upgrades/northline-aurora-hero.webp">
+          <source src="/video/concepts/northline-aurora-loop.mp4" type="video/mp4">
+          <source src="/video/concepts/northline-aurora-loop.webm" type="video/webm">
+        </video>
       </div>
       <div class="aurora-field" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="hero-heading"><p>Journeys into the northern light.</p><h1 id="hero-title">Somewhere<br>you feel<br>something.</h1></div>

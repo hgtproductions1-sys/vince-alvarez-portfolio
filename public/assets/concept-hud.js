@@ -24,12 +24,27 @@
   var previous = order[(index - 1 + total) % total];
   var next = order[(index + 1) % total];
 
+  var themes = {
+    'aurel-house': 'Neoclassical',
+    'opera-sol': 'Baroque',
+    'northline': 'Aurora',
+    'aeris': 'Ethereal',
+    'buddy-pantry': 'Anthropomorphic',
+    'quest-mart': 'Pixel Art',
+    'maison-vela': 'Luxury Type',
+    'stillform': 'Japandi',
+    'cherry-byte': 'Y2K',
+    'raw-index': 'Brutalism',
+    'cipher-grid': 'Cybercore',
+    'afterhours': 'Synthwave'
+  };
+
   var bar = document.createElement('div');
   bar.className = 'concept-hud';
   bar.setAttribute('role', 'navigation');
   bar.setAttribute('aria-label', 'Concept lab navigation');
   bar.innerHTML = [
-    '<a class="concept-hud-back" href="/#homepage-concepts">',
+    '<a class="concept-hud-back" href="/#work">',
       '<span class="concept-hud-back-glyph" aria-hidden="true">←</span>',
       '<span class="concept-hud-back-text">Back to Vince Alvarez Portfolio</span>',
     '</a>',
@@ -42,12 +57,51 @@
     '</div>',
     '<span class="concept-hud-step">',
       '<a class="concept-hud-arrow" href="/concepts/' + previous + '/" rel="prev" aria-label="Previous concept: ' + (titles[previous] || previous) + '"><span aria-hidden="true">‹</span></a>',
-      '<span class="concept-hud-current">' + (titles[slug] || slug) + '</span>',
+      '<button class="concept-hud-current-btn" type="button" aria-expanded="false" aria-controls="concept-hud-atlas" aria-label="Switch concept website">',
+        '<span class="concept-hud-current">' + (titles[slug] || slug) + '</span>',
+        '<span class="concept-hud-caret" aria-hidden="true">▾</span>',
+      '</button>',
       '<a class="concept-hud-arrow" href="/concepts/' + next + '/" rel="next" aria-label="Next concept: ' + (titles[next] || next) + '"><span aria-hidden="true">›</span></a>',
-    '</span>'
+    '</span>',
+    '<span class="concept-hud-progress" aria-hidden="true"></span>'
   ].join('');
 
-  // Motion persistence and synchronization
+  var menu = document.createElement('div');
+  menu.id = 'concept-hud-atlas';
+  menu.className = 'concept-hud-menu';
+  menu.setAttribute('hidden', '');
+  menu.innerHTML = [
+    '<div class="concept-hud-menu-head"><span>12 Concept Worlds</span><span>' + coordinate + '</span></div>',
+    '<div class="concept-hud-menu-list">',
+    order.map(function (itemSlug, idx) {
+      var num = String(idx + 1).padStart(2, '0');
+      var isCurrent = itemSlug === slug;
+      return '<a class="concept-hud-menu-item" href="/concepts/' + itemSlug + '/"' + (isCurrent ? ' aria-current="page"' : '') + '>' +
+        '<span class="concept-hud-menu-idx">' + num + '</span>' +
+        '<span>' + (titles[itemSlug] || itemSlug) + '</span>' +
+        '<span class="concept-hud-menu-theme">' + (themes[itemSlug] || '') + '</span>' +
+      '</a>';
+    }).join(''),
+    '</div>'
+  ].join('');
+
+  function syncMediaMotion(paused) {
+    document.querySelectorAll('video[data-cu-loop]').forEach(function (vid) {
+      if (paused) {
+        try { vid.pause(); } catch (_) {}
+      } else {
+        var p = vid.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      }
+    });
+    document.querySelectorAll('img[data-cu-anim][data-cu-static]').forEach(function (img) {
+      var target = paused ? img.getAttribute('data-cu-static') : img.getAttribute('data-cu-anim');
+      if (target && img.getAttribute('src') !== target) {
+        img.setAttribute('src', target);
+      }
+    });
+  }
+
   function initMotion() {
     var motionBtn = bar.querySelector('.concept-hud-motion');
     var motionLabel = bar.querySelector('.concept-hud-motion-label');
@@ -63,11 +117,13 @@
       if (motionLabel) {
         motionLabel.textContent = paused ? 'Motion: Off' : 'Motion: On';
       }
-      var legacyBtn = document.querySelector('.motion-control');
+      var legacyBtn = document.querySelector('button.motion-control, button.motion-toggle, button[data-motion]');
       if (legacyBtn) {
         legacyBtn.setAttribute('aria-pressed', String(paused));
         legacyBtn.textContent = paused ? 'Play motion' : 'Pause motion';
       }
+      syncMediaMotion(paused);
+      window.dispatchEvent(new CustomEvent('concept:motion-change', { detail: { paused: paused } }));
     }
 
     applyMotion(isPaused);
@@ -86,13 +142,62 @@
     });
   }
 
+  function initScrollProgress() {
+    var progressEl = bar.querySelector('.concept-hud-progress');
+    if (!progressEl) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var ratio = Math.max(0, Math.min(1, window.scrollY / max));
+      progressEl.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+  }
+
+  function initAtlasMenu() {
+    var btn = bar.querySelector('.concept-hud-current-btn');
+    if (!btn) return;
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) menu.removeAttribute('hidden');
+      else menu.setAttribute('hidden', '');
+    }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(menu.hasAttribute('hidden'));
+    });
+    document.addEventListener('click', function (e) {
+      if (!menu.hasAttribute('hidden') && !menu.contains(e.target) && !btn.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hasAttribute('hidden')) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+  }
+
   function mount() {
     if (document.querySelector('.concept-hud')) return;
     document.body.insertBefore(bar, document.body.firstChild);
+    document.body.insertBefore(menu, bar.nextSibling);
     document.documentElement.setAttribute('data-concept-hud', 'on');
     initMotion();
+    initScrollProgress();
+    initAtlasMenu();
   }
 
   if (document.body) mount();
   else document.addEventListener('DOMContentLoaded', mount);
 })();
+

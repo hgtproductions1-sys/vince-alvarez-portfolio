@@ -23,7 +23,10 @@ export function OrbitalCanvasHost() {
     let idle = 0;
     const prepare = () => {
       const canvas = document.createElement('canvas');
-      const gl = canvas.getContext('webgl2', { powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
+      const gl =
+        canvas.getContext('webgl2', { powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true }) ??
+        canvas.getContext('webgl2', { powerPreference: 'high-performance' }) ??
+        canvas.getContext('webgl2');
       if (!gl) {
         document.documentElement.dataset.immersiveScene = 'fallback';
         document.documentElement.dataset.immersivePortrait = 'fallback';

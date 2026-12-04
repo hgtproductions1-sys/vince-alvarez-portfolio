@@ -34,12 +34,20 @@
   --chassis-depth: -5px;
 }
 
-.spatial-chassis__face, .spatial-chassis__body {
+.spatial-chassis__face {
   position: relative;
   height: 100%;
   min-width: 0;
   border-radius: inherit;
   transform-style: preserve-3d;
+}
+
+.spatial-chassis__body {
+  position: relative;
+  height: 100%;
+  min-width: 0;
+  border-radius: inherit;
+  transform-style: flat;
 }
 
 .spatial-chassis[data-chassis-tilting] > .spatial-chassis__face {
@@ -117,10 +125,6 @@
   width: 100%;
   height: auto;
   object-fit: contain;
-}
-
-.spatial-chassis[data-chassis-tilting] .spatial-chassis__meta {
-  transform: translateZ(12px);
 }
 
 .spatial-chassis--console .project-survey {

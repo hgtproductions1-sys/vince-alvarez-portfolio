@@ -620,10 +620,307 @@ html[data-concept="afterhours"] .cu-title {
 
 @media (prefers-reduced-motion: reduce) {
   .cu-media img,
+  .cu-media video,
   .cu-tab,
   .cu-action,
   .cu-bar-fill,
-  .cu-reader-progress > span {
-    transition: none;
+  .cu-reader-progress > span,
+  [data-cu-reveal] {
+    transition: none !important;
+    animation: none !important;
   }
 }
+
+/* ================================================================
+   V2 Concept Polish: Cinema Stage, Full-Frame Lightbox & Reveals
+   ================================================================ */
+
+.cu-title,
+.cu-panel-title,
+.cu-caption h3 {
+  text-wrap: balance;
+}
+
+.cu-specs dd,
+.cu-caption-meta {
+  font-variant-numeric: tabular-nums;
+}
+
+.cu-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cu-card {
+  position: relative;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.32s ease;
+}
+
+.cu-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--cu-mx, 50%) var(--cu-my, 35%), rgba(255, 255, 255, 0.14), transparent 65%);
+  transition: opacity 0.28s ease;
+}
+
+.cu-card:hover {
+  transform: translateY(-3px);
+}
+
+.cu-card:hover::after {
+  opacity: 1;
+}
+
+.cu-card:hover .cu-media video {
+  transform: scale(1.025);
+}
+
+/* Featured Living Cinema Stage */
+.cu-cinema {
+  margin-bottom: clamp(20px, 3vw, 32px);
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-border);
+  border-radius: var(--cu-radius);
+  box-shadow: var(--cu-shadow);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+  align-items: stretch;
+}
+
+.cu-cinema-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-height: 260px;
+  overflow: hidden;
+  background: var(--cu-surface-strong);
+  cursor: zoom-in;
+}
+
+.cu-cinema-media.is-portrait {
+  aspect-ratio: 4 / 3;
+}
+
+.cu-cinema-media video,
+.cu-cinema-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cu-cinema-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(8, 12, 18, 0.72);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--cu-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.cu-cinema-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cu-accent);
+  box-shadow: 0 0 8px var(--cu-accent);
+}
+
+.cu-cinema-body {
+  padding: clamp(20px, 2.8vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  border-left: 1px solid var(--cu-border);
+}
+
+.cu-cinema-body h3 {
+  margin: 0;
+  font-family: var(--cu-display);
+  font-size: clamp(24px, 2.5vw, 34px);
+  line-height: 1.12;
+  font-weight: 500;
+}
+
+.cu-cinema-body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--cu-muted);
+  max-width: 46ch;
+}
+
+.cu-media {
+  cursor: zoom-in;
+}
+
+.cu-media-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(8, 12, 18, 0.72);
+  color: #f8fafc;
+  font-family: var(--cu-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.cu-media:hover .cu-media-zoom,
+.cu-cinema-media:hover .cu-media-zoom {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Editorial Full-Frame Lightbox */
+dialog.cu-lightbox {
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  background: rgba(9, 12, 18, 0.96);
+  color: #f1f5f9;
+  width: min(1040px, 94vw);
+  max-height: 92vh;
+  overflow: hidden;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72);
+}
+
+dialog.cu-lightbox::backdrop {
+  background: rgba(4, 7, 12, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+.cu-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+}
+
+.cu-lightbox-close {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cu-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.cu-lightbox-stage {
+  background: #05070b;
+  display: grid;
+  place-items: center;
+  max-height: 76vh;
+  overflow: hidden;
+}
+
+.cu-lightbox-stage img,
+.cu-lightbox-stage video {
+  display: block;
+  width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+}
+
+.cu-lightbox-caption {
+  margin: 0;
+  padding: 12px 18px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(241, 245, 249, 0.8);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Smooth scroll reveals — strictly progressive & instant when motion paused */
+html[data-motion="enabled"] [data-cu-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--cu-delay, 0ms);
+}
+
+html[data-motion="enabled"][data-concept="quest-mart"] [data-cu-reveal],
+html[data-motion="enabled"][data-concept="raw-index"] [data-cu-reveal] {
+  transition-duration: 0.34s;
+  transition-timing-function: steps(6, end);
+}
+
+html[data-motion="enabled"] [data-cu-reveal="in"],
+html[data-motion="paused"] [data-cu-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+html[data-motion="paused"] .cu-card::after {
+  display: none;
+}
+
+html[data-concept="quest-mart"] .cu-cinema-media img,
+html[data-concept="quest-mart"] .cu-cinema-media video {
+  image-rendering: pixelated;
+}
+
+html[data-concept="buddy-pantry"] .cu-cinema,
+html[data-concept="cherry-byte"] .cu-cinema,
+html[data-concept="raw-index"] .cu-cinema {
+  border-width: 2px;
+}
+
+html[data-concept="quest-mart"] .cu-cinema {
+  border-width: 3px;
+}
+
+@media (max-width: 900px) {
+  .cu-cinema {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cu-cinema-media,
+  .cu-cinema-media.is-portrait {
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+    height: auto;
+  }
+  .cu-cinema-body {
+    border-left: 0;
+    border-top: 1px solid var(--cu-border);
+  }
+}
+

@@ -1,21 +1,19 @@
-export const SHOWREEL_DURATION = 56;
+export const SHOWREEL_DURATION = 42.1;
 
 export const showreelChapters = [
   { at: 0, label: 'Invitation' },
-  { at: 5, label: 'Website design' },
-  { at: 13, label: 'Shipped work' },
-  { at: 21, label: 'Concept collection' },
-  { at: 30, label: 'CMS and WordPress support' },
-  { at: 39, label: 'Process' },
-  { at: 48, label: 'Start a project' },
+  { at: 6.8, label: 'Architecture' },
+  { at: 14.8, label: 'Shipped work' },
+  { at: 20.9, label: 'Concept worlds' },
+  { at: 29.4, label: 'Direct process' },
+  { at: 36.3, label: 'Start a project' },
 ];
 
 export const showreelTranscript = [
-  'Let’s build your website. I’m Vince Alvarez, an independent web designer.',
-  'I design and build responsive websites that make it easy to understand what you offer and take the next step.',
-  'Here’s work I’ve shipped, from Fitness Vault’s gym management platform to The Faceless Prompts, a resource for creators.',
-  'My concept collection explores different industries, from hospitality to retail. Each starts with the people using it.',
-  'Need to update your own site? I build editable websites and help keep WordPress sites running, with technical SEO and ongoing support.',
-  'We define the goal, review an early build together, then refine the details for launch.',
-  'Ready to start? Visit Vince Alvarez dot site and tell me what you want your website to do.',
+  'I’m Vince Alvarez. I design and engineer custom websites with cinematic motion and interactive 3D.',
+  'From Next.js and edge systems to supporting 200+ WordPress sites, design and engineering stay in one pair of hands.',
+  'Explore live production builds — Fitness Vault’s operations platform and The Faceless Prompts for creators.',
+  'Step through 12 interactive concept worlds across hospitality, retail, editorial, and tech — ready to adapt to your brand.',
+  'No agency handoffs: we lock a fixed-price scope, review a live build early in the browser, and ship in weeks.',
+  'Ready to launch? Start your project brief at vincealvarez.site.',
 ];

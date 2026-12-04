@@ -69,6 +69,25 @@
     .suite-choice:hover {
       transform: translateY(-2px) !important;
     }
+    @media (max-width: 768px) {
+      .house-hero {
+        padding-top: 12px !important;
+        padding-bottom: 18px !important;
+      }
+      .hero-heading h1 {
+        font-size: clamp(32px, 8.6vw, 44px) !important;
+        line-height: 1.06 !important;
+      }
+      .hero-portico {
+        margin: 12px auto !important;
+      }
+      .hero-portico figure {
+        height: clamp(200px, 30vh, 265px) !important;
+      }
+      .hero-lower {
+        margin-top: 8px !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -112,6 +131,21 @@
           <h2 id="cu-aurel-title" class="cu-title">Three quiet rooms, seen in detail.</h2>
         </div>
         <p class="cu-lead">From limestone garden terraces to the secluded reflecting-pool pavilion, every corner of Aurel House moves at the pace of the daylight outside.</p>
+      </div>
+      <div class="cu-cinema">
+        <div class="cu-cinema-media">
+          <video data-cu-loop autoplay muted loop playsinline preload="metadata" poster="/images/concept-upgrades/aurel-house-orangery.webp" aria-label="Golden hour sunlight drifting through the neoclassical limestone orangery conservatory toward formal gardens">
+            <source src="/video/concepts/aurel-house-orangery-loop.mp4" type="video/mp4">
+            <source src="/video/concepts/aurel-house-orangery-loop.webm" type="video/webm">
+          </video>
+          <span class="cu-cinema-badge"><span class="cu-cinema-dot"></span>GOLDEN HOUR FILM</span>
+        </div>
+        <div class="cu-cinema-body">
+          <p class="cu-kicker">The South Orangery</p>
+          <h3>Tea Beneath Arched Limestone</h3>
+          <p>Tall casement doors open straight onto the walled parterre as late afternoon sun crosses the travertine floor. Click to inspect full-size.</p>
+          <a href="#your-stay" class="cu-action">Plan your seasonal stay ↑</a>
+        </div>
       </div>
       <div class="cu-grid cu-grid-3">
         <article class="cu-card"><figure class="cu-figure"><div class="cu-media"><img src="/images/concept-upgrades/aurel-house-garden-suite.webp" alt="Garden Suite opening onto a cypress-bordered limestone terrace" width="1440" height="960" loading="eager" decoding="async"></div><figcaption class="cu-caption"><div class="cu-caption-meta"><span>01 / East Wing</span><span>Terrace</span></div><h3>Garden Suite</h3><p>Arched French doors, herringbone oak floors, and private morning light.</p></figcaption></figure></article>

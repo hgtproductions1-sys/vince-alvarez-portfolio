@@ -42,7 +42,7 @@ export function Hero({ immersive = false }: { immersive?: boolean }) {
     <button className="hero-reel-link" type="button" onClick={openShowreel}>
       <Play size={14} aria-hidden="true" />
       Watch the showreel
-      <span className="hero-reel-duration">0:56</span>
+      <span className="hero-reel-duration">0:42</span>
     </button>
   );
 

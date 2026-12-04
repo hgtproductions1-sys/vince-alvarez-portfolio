@@ -9,13 +9,62 @@
   <style id="cherry-polish">
     .desktop-hero {
       padding-top: clamp(20px, 3vh, 40px) !important;
-      padding-bottom: clamp(16px, 2.5vh, 32px) !important;
+      padding-bottom: 84px !important;
+    }
+    .hero-text h1 > span {
+      -webkit-text-stroke: 1.5px #373242 !important;
+      background: linear-gradient(180deg, #ffffff 8%, #f8d4ea 32%, #68637a 50%, #ffffff 56%, #b2a8c9 80%, #4b445e 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      filter: drop-shadow(0 3px 0 rgba(55, 50, 66, 0.85)) !important;
+    }
+    .desktop-canvas {
+      padding-bottom: 64px !important;
+    }
+    .desktop-taskbar {
+      z-index: 4 !important;
+    }
+    .desktop-message {
+      bottom: 60px !important;
+      right: 4px !important;
+      z-index: 5 !important;
+      border: 2px solid #373242 !important;
+      box-shadow: 4px 4px 0 #373242 !important;
+    }
+    .reset-window {
+      position: absolute !important;
+      bottom: 14px !important;
+      left: 8px !important;
+      z-index: 6 !important;
+      background: #ffffff !important;
+      color: #373242 !important;
+      border: 1.5px solid #373242 !important;
+      border-radius: 99px !important;
+      padding: 5px 12px !important;
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      text-decoration: none !important;
+      box-shadow: 2px 2px 0 #373242 !important;
+      cursor: pointer !important;
+      transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+    }
+    .reset-window:hover {
+      background: #d9fa7d !important;
+      transform: translate(-1px, -1px) !important;
+      box-shadow: 3px 3px 0 #373242 !important;
     }
     .window-bar[data-drag-handle] {
       cursor: grab !important;
     }
     .window-bar[data-drag-handle]:active {
       cursor: grabbing !important;
+    }
+    .window-content .hero-charm-photo {
+      display: block !important;
+      width: 100% !important;
+      aspect-ratio: 4 / 3 !important;
+      object-fit: cover !important;
+      border-bottom: 1.5px solid #373242 !important;
     }
     .window-caption {
       gap: 12px !important;
@@ -66,6 +115,41 @@
       transform: translateY(-4px) !important;
       box-shadow: 4px 4px 0 #373242 !important;
     }
+    @media (max-width: 768px) {
+      .desktop-hero {
+        padding-bottom: 72px !important;
+      }
+      .desktop-canvas {
+        height: auto !important;
+        min-height: 0 !important;
+        padding-bottom: 16px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 14px !important;
+      }
+      .product-window {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .desktop-message {
+        position: relative !important;
+        bottom: auto !important;
+        right: auto !important;
+        align-self: flex-end !important;
+        rotate: -2.5deg !important;
+        margin-top: 2px !important;
+      }
+      .reset-window {
+        position: relative !important;
+        bottom: auto !important;
+        left: auto !important;
+        align-self: flex-start !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -83,7 +167,7 @@
 <header class="top-bar"><a class="brand" href="#" aria-label="Cherry Byte home"><span aria-hidden="true">✱</span> cherry byte<span class="brand-reg">®</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" type="button">Menu +</button><nav id="main-nav" aria-label="Shop navigation"><a href="#shop">Shop the little things</a><a href="#about">The mood</a><a href="#bag">My bag <span data-bag-count>0</span></a></nav></header>
 <main id="main">
 <section class="desktop-hero" aria-labelledby="hero-title"><div class="hero-text"><p>For the things you’re a little obsessed with.</p><h1 id="hero-title">Very cute.<br><span>Very you.</span></h1><a class="pill" href="#shop">Open the shop <span aria-hidden="true">↗</span></a><div class="system-note"><span class="status-light"></span><p>Your daily dose of shiny.<br>No special occasion required.</p></div></div>
-<div class="desktop-canvas"><div class="desktop-icons" aria-hidden="true"><div><span>♥</span><small>favourites</small></div><div><span>✉</span><small>love_letters</small></div></div><div class="product-window" data-window tabindex="0" aria-label="Movable cherry charm preview. Use the title bar to drag, or arrow keys to move the window."><div class="window-bar" data-drag-handle><span>my_new_obsession.jpg</span><span aria-hidden="true">− □ ×</span></div><div class="window-content"><span class="window-sticker">currently<br>crushing ♡</span><svg aria-hidden="true" viewBox="0 0 400 340"><use href="#art-charm"/></svg><div class="window-caption"><span>The double cherry charm</span><button type="button" data-inspect="charm">Take a closer look ↗</button></div></div></div><div class="desktop-message"><span aria-hidden="true">✧</span> Objects of affection.<br>Saved to your everyday.</div><button class="reset-window" data-reset-window type="button">Reset window</button></div>
+<div class="desktop-canvas"><div class="desktop-icons" aria-hidden="true"><div><span>♥</span><small>favourites</small></div><div><span>✉</span><small>love_letters</small></div></div><div class="product-window" data-window tabindex="0" aria-label="Movable cherry charm preview. Use the title bar to drag, or arrow keys to move the window."><div class="window-bar" data-drag-handle><span>my_new_obsession.jpg</span><span aria-hidden="true">− □ ×</span></div><div class="window-content"><span class="window-sticker">currently<br>crushing ♡</span><img class="hero-charm-photo" src="/images/concept-upgrades/cherry-byte-charm-anim.gif" data-cu-anim="/images/concept-upgrades/cherry-byte-charm-anim.gif" data-cu-static="/images/concept-upgrades/cherry-byte-charm-hero.webp" alt="Glossy translucent ruby-pink glass double cherry keychain charm with liquid chrome clasp and lime acrylic leaf" width="640" height="480" fetchpriority="high" decoding="async"><div class="window-caption"><span>The double cherry charm</span><button type="button" data-inspect="charm">Take a closer look ↗</button></div></div></div><div class="desktop-message"><span aria-hidden="true">✧</span> Objects of affection.<br>Saved to your everyday.</div><button class="reset-window" data-reset-window type="button">Reset window</button></div>
 <div class="desktop-taskbar"><span><i aria-hidden="true">✱</i> cherry byte online</span><span>One tab. Many tiny obsessions.</span><span>100% you ♡</span></div></section>
 <div class="ticker" aria-hidden="true"><span>Good taste. Tiny things. Big feelings. ✱ Good taste. Tiny things. Big feelings. ✱</span></div>
 <section id="shop" class="shop-section" aria-labelledby="shop-title"><div class="shop-heading"><h2 id="shop-title">A little retail<br>daydream.</h2><p>Pick your favourites.<br>Make the everyday a bit more you.</p><span class="chrome-flower" aria-hidden="true">✱</span></div>
@@ -102,6 +186,18 @@
       <h2 id="cu-cherry-title" class="cu-title">Glossy, nostalgic &amp; pocket-sized.</h2>
     </div>
     <p class="cu-lead">Peek inside the Y2K accessory flat-lay and flip-phone desk setup, or switch the window-bar palette mood below.</p>
+  </div>
+  <div class="cu-cinema">
+    <div class="cu-cinema-media is-portrait">
+      <img src="/images/concept-upgrades/cherry-byte-charm-anim.gif" data-cu-anim="/images/concept-upgrades/cherry-byte-charm-anim.gif" data-cu-static="/images/concept-upgrades/cherry-byte-charm-hero.webp" alt="Sparkling Y2K ruby-pink glass double cherry charm with liquid chrome clasp" width="640" height="480" loading="lazy" decoding="async">
+      <span class="cu-cinema-badge"><span class="cu-cinema-dot"></span>GIF // CHROME GLEAM</span>
+    </div>
+    <div class="cu-cinema-body">
+      <p class="cu-kicker">Featured Obsession // 01</p>
+      <h3>Double Cherry Chrome Charm</h3>
+      <p>Translucent candy-pink glass paired with a chunky silver clasp and acid-lime leaf. Click any preview frame to inspect full-size.</p>
+      <button type="button" class="cu-action" data-inspect="charm">Inspect in product window ↗</button>
+    </div>
   </div>
   <div class="cu-grid">
     <article class="cu-card"><div class="cu-chrome-bar"><span>cam_roll_2000.jpg</span><span aria-hidden="true">− □ ×</span></div><figure class="cu-figure"><div class="cu-media"><img src="/images/concept-upgrades/cherry-byte-flatlay.webp" alt="Y2K flat-lay of translucent pink camera, silver headphones, red glass cherry charm, and chrome star clip" width="1440" height="960" loading="lazy" decoding="async"></div><figcaption class="cu-caption"><div class="cu-caption-meta"><span>FOLDER // 01</span><span>FLAT-LAY</span></div><h3>Flashback Essentials</h3><p>Translucent candy-pink optics, metallic audio hardware, and glossy cherry charms.</p></figcaption></figure></article>

@@ -9,6 +9,7 @@ export function makeOrbitalStationAssets(textures: KTX2Loader, invalidate: () =>
   const models = new GLTFLoader().setDRACOLoader(draco);
   const assets = new Map<Station, { group: THREE.Group; state: 'loading' | 'ready' | 'failed' }>();
   const resources: { dispose(): void }[] = [];
+  const pulseUniform = { value: 0 };
   let hullNormalPromise: Promise<THREE.Texture | null> | null = null;
   let stopped = false;
 
@@ -92,29 +93,44 @@ export function makeOrbitalStationAssets(textures: KTX2Loader, invalidate: () =>
       const normalTexture = detailNormal.status === 'fulfilled' ? detailNormal.value : null;
 
       const material = new THREE.MeshPhysicalMaterial({
-        color: '#cddcf0',
+        color: '#d8e6f6',
         map: baked.value,
-        metalness: .86,
-        roughness: .36,
-        envMapIntensity: .62,
-        clearcoat: .22,
-        clearcoatRoughness: .28,
+        metalness: .88,
+        roughness: .32,
+        envMapIntensity: .96,
+        clearcoat: .34,
+        clearcoatRoughness: .22,
         emissive: '#ffffff',
         emissiveMap: baked.value,
-        emissiveIntensity: .56,
+        emissiveIntensity: .72,
         roughnessMap: roughnessTexture,
         aoMap: aoTexture,
         aoMapIntensity: .92,
         normalMap: normalTexture,
-        normalScale: new THREE.Vector2(.18, .18),
+        normalScale: new THREE.Vector2(.24, .24),
       });
-      material.customProgramCacheKey = () => 'orbital-station-aerial-v2';
+      material.customProgramCacheKey = () => 'orbital-station-scifi-v3';
       material.onBeforeCompile = shader => {
+        shader.uniforms.uStationPulse = pulseUniform;
+        shader.fragmentShader = 'uniform float uStationPulse;\n' + shader.fragmentShader;
+        shader.fragmentShader = shader.fragmentShader.replace(
+          '#include <emissivemap_fragment>',
+          [
+            '#include <emissivemap_fragment>',
+            'float lum = dot(totalEmissiveRadiance, vec3(0.2126, 0.7152, 0.0722));',
+            'if (lum > 0.55) {',
+            '  float conduitWave = 0.88 + 0.16 * sin(uStationPulse * 2.1 - vViewPosition.z * 0.42 + vViewPosition.x * 0.35);',
+            '  totalEmissiveRadiance *= conduitWave;',
+            '}',
+          ].join('\n'),
+        );
         shader.fragmentShader = shader.fragmentShader.replace(
           '#include <tonemapping_fragment>',
           [
-            'float stationAerial = smoothstep(16.0, 45.0, vViewPosition.z) * 0.42;',
-            'gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.004, 0.010, 0.024), stationAerial);',
+            'float stationFresnel = pow(1.0 - saturate(dot(geometryNormal, geometryViewDir)), 3.4);',
+            'gl_FragColor.rgb += vec3(0.14, 0.46, 0.78) * stationFresnel * 0.28;',
+            'float stationAerial = smoothstep(20.0, 52.0, vViewPosition.z) * 0.36;',
+            'gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.005, 0.012, 0.028), stationAerial);',
             '#include <tonemapping_fragment>',
           ].join('\n'),
         );
@@ -133,6 +149,9 @@ export function makeOrbitalStationAssets(textures: KTX2Loader, invalidate: () =>
 
   return {
     get,
+    tick(elapsedTime: number) {
+      pulseUniform.value = elapsedTime;
+    },
     dispose() {
       stopped = true;
       hullNormalPromise = null;

@@ -31,7 +31,7 @@ function CertificatePlaque({ certificate, detail }: { certificate: Certificate; 
   </li>;
 }
 
-export function AboutCertificates() {
+export function AboutCertificates({ compact = false }: { compact?: boolean }) {
   const { setGalleryOpen } = useExperience();
   const drawer = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -63,15 +63,33 @@ export function AboutCertificates() {
     trigger.current?.focus({ preventScroll: true });
   }
 
-  return <section className="about-certificates credential-deck" aria-labelledby="certificates-heading">
-    <header className="certificates-heading">
-      <h3 id="certificates-heading">Certificates &amp; learning</h3>
-      <button ref={trigger} type="button" className="credential-trigger" aria-haspopup="dialog" aria-controls="credential-vault"
-        onClick={openDrawer}>View {certificates.length - featured.length} more certificates <ArrowRight size={16} aria-hidden="true" /></button>
-    </header>
-    <ul className="credential-featured">
-      {featured.map((certificate, index) => <CertificatePlaque key={certificate.credentialUrl} certificate={certificate} detail={featuredTopics[index]} />)}
-    </ul>
+  return <section className={`about-certificates credential-deck${compact ? ' credential-deck-compact' : ''}`} aria-labelledby="certificates-heading">
+    {compact ? (
+      <SpatialChassisCard variant="module" className="credential-compact-card" accentColor="245, 158, 11" maxTilt={3.2}>
+        <div className="credential-compact-row">
+          <div className="credential-compact-meta">
+            <BadgeCheck size={16} aria-hidden="true" />
+            <div>
+              <h3 id="certificates-heading">{certificates.length} verified AI &amp; engineering credentials</h3>
+              <p>Anthropic, DeepLearning.AI, EF SET · Interactive searchable vault</p>
+            </div>
+          </div>
+          <button ref={trigger} type="button" className="credential-trigger" aria-haspopup="dialog" aria-controls="credential-vault"
+            onClick={openDrawer}>Open vault <ArrowRight size={15} aria-hidden="true" /></button>
+        </div>
+      </SpatialChassisCard>
+    ) : (
+      <>
+        <header className="certificates-heading">
+          <h3 id="certificates-heading">Certificates &amp; learning</h3>
+          <button ref={trigger} type="button" className="credential-trigger" aria-haspopup="dialog" aria-controls="credential-vault"
+            onClick={openDrawer}>View {certificates.length - featured.length} more certificates <ArrowRight size={16} aria-hidden="true" /></button>
+        </header>
+        <ul className="credential-featured">
+          {featured.map((certificate, index) => <CertificatePlaque key={certificate.credentialUrl} certificate={certificate} detail={featuredTopics[index]} />)}
+        </ul>
+      </>
+    )}
     <dialog ref={drawer} id="credential-vault" className="credential-vault" aria-labelledby="credential-vault-heading" onClose={onClose}
       onClick={event => { if (event.target === event.currentTarget) drawer.current?.close(); }}>
       <div className="credential-vault-content" data-lenis-prevent>

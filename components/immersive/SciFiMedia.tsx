@@ -1,10 +1,9 @@
 'use client';
 
-import Image from 'next/image';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useExperience } from '../ExperienceProvider';
 
-export function SciFiMedia({ src, poster = src.replace(/\.webm$/i, '.png'), gifFallback, alt, width, height, className }: {
+export function SciFiMedia({ src, poster = src.replace(/\.webm$/i, '.webp'), gifFallback: _gifFallback, alt, width, height, className }: {
   src: string; poster?: string; gifFallback?: string; alt: string; width: number; height: number; className?: string;
 }) {
   const media = useRef<HTMLSpanElement>(null);
@@ -24,7 +23,7 @@ export function SciFiMedia({ src, poster = src.replace(/\.webm$/i, '.png'), gifF
     document.addEventListener('visibilitychange', visibility);
     const observer = new IntersectionObserver(([entry]) => setInView(entry.intersectionRatio >= .25), { threshold: .25 });
     observer.observe(node);
-    const panel = node.closest<HTMLElement>('[data-corridor-card]');
+    const panel = node.closest<HTMLElement>('[data-corridor-card], [data-dossier-slide]');
     const panelObserver = panel && new MutationObserver(() => setPanelActive(!panel.inert));
     if (panel && panelObserver) {
       setPanelActive(!panel.inert);
@@ -39,20 +38,21 @@ export function SciFiMedia({ src, poster = src.replace(/\.webm$/i, '.png'), gifF
 
   const animated = inView && panelActive && tabVisible && openingComplete && !paused && !reduced && !galleryOpen;
   useEffect(() => {
-    if (!animated) { setPlayingSource(null); setPlaying(false); return; }
+    setPlaying(false);
+    if (!animated) { setPlayingSource(null); return; }
     const timer = window.setTimeout(() => setPlayingSource(src), 220);
     return () => window.clearTimeout(timer);
   }, [animated, src]);
 
-  const showGif = animated && playingSource === src && failedSource === src && gifFallback;
+  const showVideo = animated && playingSource === src && failedSource !== src;
 
-  return <span ref={media} className={`scifi-media ${className ?? ''}`} data-media-motion={animated && (playing || showGif) ? 'animated' : 'still'} data-media-source={src}
+  return <span ref={media} className={`scifi-media ${className ?? ''}`} data-media-motion={animated && playing ? 'animated' : 'still'} data-media-source={src}
     style={{ '--media-aspect': `${width} / ${height}` } as CSSProperties}>
-    <Image src={showGif || poster} alt={alt} width={width} height={height} unoptimized loading="lazy" decoding="async" />
-    {animated && playingSource === src && !showGif && <video key={src} aria-hidden="true" autoPlay muted playsInline loop preload="none"
+    <img key={poster} src={poster} alt={alt} width={width} height={height} loading="eager" fetchPriority="low" decoding="async" />
+    {showVideo && <video key={src} aria-hidden="true" autoPlay muted playsInline loop preload="none"
       onPlaying={() => setPlaying(true)} onError={event => { if (event.target === event.currentTarget) { setPlaying(false); setFailedSource(src); } }}>
       <source src={src} type="video/webm" />
-      <source src={src.replace(/\.webm$/i, '.mp4')} type="video/mp4" onError={gifFallback ? () => setFailedSource(src) : undefined} />
+      <source src={src.replace(/\.webm$/i, '.mp4')} type="video/mp4" onError={() => { setPlaying(false); setFailedSource(src); }} />
     </video>}
   </span>;
 }

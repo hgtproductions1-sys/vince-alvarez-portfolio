@@ -75,10 +75,38 @@
     .frequency-bars i {
       animation: eq-bounce 1.2s ease-in-out infinite alternate !important;
     }
+    .frequency-bars i:nth-child(2n) { animation-delay: -0.25s !important; animation-duration: 0.95s !important; }
+    .frequency-bars i:nth-child(3n) { animation-delay: -0.55s !important; animation-duration: 1.4s !important; }
+    .frequency-bars i:nth-child(5n) { animation-delay: -0.8s !important; animation-duration: 1.05s !important; }
+    html[data-motion="paused"] .frequency-bars i {
+      animation: none !important;
+    }
     @keyframes eq-bounce {
       0% { height: 15%; }
       50% { height: 95%; }
       100% { height: 40%; }
+    }
+    @media (max-width: 768px) {
+      .night-hero {
+        padding-top: 8px !important;
+        padding-bottom: 12px !important;
+        gap: 6px !important;
+      }
+      .hero-meta {
+        margin-bottom: 2px !important;
+      }
+      #hero-title {
+        font-size: clamp(40px, 11vw, 54px) !important;
+        line-height: 0.92 !important;
+        margin-bottom: 2px !important;
+      }
+      .hero-drive {
+        height: clamp(160px, 23vh, 210px) !important;
+        margin-top: 4px !important;
+      }
+      .hero-bottom {
+        margin-top: 4px !important;
+      }
     }
   </style>
 </head>
@@ -97,6 +125,21 @@
       <h2 id="cu-afterhours-title" class="cu-title">Built for open desert air and warm analog pulse.</h2>
     </div>
     <p class="cu-lead">Step inside the main neon horizon arch and the modular synth booth, and preview each stage’s tempo curve across the night.</p>
+  </div>
+  <div class="cu-cinema">
+    <div class="cu-cinema-media">
+      <video data-cu-loop autoplay muted loop playsinline preload="metadata" poster="/images/concept-upgrades/afterhours-horizon-hero.webp" aria-label="Retro-futuristic desert twilight highway leading toward a glowing magenta synthwave sun over indigo mountains">
+        <source src="/video/concepts/afterhours-horizon-loop.mp4" type="video/mp4">
+        <source src="/video/concepts/afterhours-horizon-loop.webm" type="video/webm">
+      </video>
+      <span class="cu-cinema-badge"><span class="cu-cinema-dot"></span>HORIZON DRIVE LOOP</span>
+    </div>
+    <div class="cu-cinema-body">
+      <p class="cu-kicker">Arrival Sequence // 18:00</p>
+      <h3>The Desert Approach</h3>
+      <p>Twilight asphalt, neon magenta twilight horizon, and the first sub-bass pulses carrying across the open grounds. Click to inspect full-size.</p>
+      <a href="#passes" class="cu-action">Build your night pass ↑</a>
+    </div>
   </div>
   <div class="cu-grid">
     <article class="cu-card"><figure class="cu-figure"><div class="cu-media"><img src="/images/concept-upgrades/afterhours-stage.webp" alt="Open-air electronic music festival stage with neon magenta horizon arch against desert twilight mountains" width="1440" height="960" loading="lazy" decoding="async"></div><figcaption class="cu-caption"><div class="cu-caption-meta"><span>STAGE 01</span><span>18:00 – LATE</span></div><h3>The Main Horizon Arch</h3><p>A glowing magenta silhouette framing open desert sky and spatial quadraphonic sound.</p></figcaption></figure></article>

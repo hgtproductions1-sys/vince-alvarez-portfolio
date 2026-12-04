@@ -316,7 +316,7 @@ html[data-immersive-scene="ready"][data-hero-live-ready="true"][data-immersive-p
 .hero-orbital .hero-reel-flank {
   position: relative;
   z-index: 3;
-  padding: 0 max(var(--hero-edge), 62px) var(--hero-bottom) 0;
+  padding: 0 max(var(--hero-edge), 84px) var(--hero-bottom) 0;
 }
 
 .immersive-portfolio .editorial-hero.hero-orbital .hero-reel-link {
@@ -356,6 +356,7 @@ html[data-immersive-scene="ready"][data-hero-live-ready="true"][data-immersive-p
   }
 
   .immersive-portfolio .immersive-dom .hero-orbital .hero-composition {
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: var(--hero-stage-height) auto auto;
     align-items: start;

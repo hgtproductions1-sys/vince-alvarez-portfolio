@@ -56,8 +56,39 @@
     .theatre:hover {
       transform: translateY(-4px) scale(1.01) !important;
     }
-    .theatre-arch svg.stage-scene {
-      filter: drop-shadow(0 16px 40px rgba(0, 0, 0, 0.6)) !important;
+    .theatre-arch {
+      position: relative !important;
+      overflow: hidden !important;
+    }
+    .theatre-arch video.stage-video {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      aspect-ratio: 4 / 3 !important;
+      object-fit: cover !important;
+      filter: contrast(1.04) saturate(1.06) !important;
+    }
+    .theatre-arch::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 35%, transparent 45%, rgba(28, 10, 18, 0.56) 100%);
+    }
+    @media (max-width: 768px) {
+      .sol-hero {
+        padding-top: 14px !important;
+        padding-bottom: 18px !important;
+        gap: 18px !important;
+      }
+      .sol-hero h1 {
+        font-size: clamp(38px, 10.5vw, 54px) !important;
+        line-height: 0.98 !important;
+      }
+      .hero-description {
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+      }
     }
     .evening-index button {
       transition: all 0.25s ease !important;
@@ -90,7 +121,7 @@
   <main id="main">
     <section class="sol-hero" aria-labelledby="hero-title">
       <div class="hero-copy"><p class="hero-kicker">A supper club. A celebration house.</p><h1 id="hero-title">An evening <br>worth <br>dressing for.</h1><p class="hero-description">Come for a little theatre. Stay for the long dinner, the unexpected company, the story you’ll tell tomorrow.</p><a class="gilded-button" href="#the-evenings"><span>See what’s playing</span><span class="button-sun" aria-hidden="true">✷</span></a><p class="hero-location">An imagined address.<br>An entirely different atmosphere.</p></div>
-      <figure class="theatre" aria-labelledby="theatre-caption"><div class="theatre-top"><span>Opera</span><svg aria-hidden="true" viewBox="0 0 380 90"><use href="#sol-ornament"/></svg><span>Sol</span></div><div class="theatre-arch"><div class="velvet left-velvet" aria-hidden="true"></div><div class="velvet right-velvet" aria-hidden="true"></div><svg class="stage-scene" viewBox="0 0 680 700" role="img" aria-label="Original illustration of a gilded supper-club stage with a chandelier, velvet drapes, grand piano and candlelit tables"><defs><radialGradient id="stage-light"><stop stop-color="#94664a"/><stop offset="1" stop-color="#3e2030"/></radialGradient><linearGradient id="gold-metal" x2="1" y2="1"><stop stop-color="#e9d6a4"/><stop offset=".5" stop-color="#8b693e"/><stop offset="1" stop-color="#e7d2a1"/></linearGradient><linearGradient id="red-velvet"><stop stop-color="#502131"/><stop offset=".5" stop-color="#953b46"/><stop offset="1" stop-color="#3c1425"/></linearGradient><pattern id="stage-pattern" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 4 36 20 20 36 4 20Z" fill="none" stroke="#d6b77e" stroke-width=".5" opacity=".2"/></pattern></defs><path fill="url(#stage-light)" d="M0 0h680v700H0z"/><path fill="url(#stage-pattern)" d="M0 0h680v540H0z"/><path d="M0 0h680v90c-70 60-130 20-170-40-62 80-130 78-170 7-40 71-108 73-170-7C130 110 70 150 0 90Z" fill="url(#red-velvet)"/><g fill="none" stroke="#bd975f"><path d="M0 70c70 60 130 20 170-40 62 80 130 78 170 7 40 71 108 73 170-7 40 60 100 100 170 40"/><path d="M0 80c70 60 130 20 170-40 62 80 130 78 170 7 40 71 108 73 170-7 40 60 100 100 170 40" opacity=".5"/></g><g stroke="url(#gold-metal)" fill="none" stroke-width="3"><path d="M340 0v175m-80 15c0 75 160 75 160 0M280 205c-40-10-60 33-20 46m140-46c40-10 60 33 20 46M290 220v-44m100 44v-44m-50 65v-83"/><ellipse cx="340" cy="175" rx="34" ry="10"/><path d="m340 247-10 16 10 16 10-16Zm-50-42-7 17 7 17 7-17Zm100 0-7 17 7 17 7-17Z"/></g><g fill="#f8dfa4"><ellipse cx="290" cy="170" rx="4" ry="9"/><ellipse cx="340" cy="151" rx="4" ry="10"/><ellipse cx="390" cy="170" rx="4" ry="9"/></g><ellipse class="stage-halo" cx="340" cy="210" rx="160" ry="125" fill="#e9cb96" opacity=".035"/><g fill="none" stroke="#aa8555" stroke-width="2"><path d="M87 530V290q0-110 88-110t88 110v240M417 530V290q0-110 88-110t88 110v240"/><path d="M101 530V290q0-96 74-96t74 96v240M431 530V290q0-96 74-96t74 96v240" stroke-width=".8"/></g><path d="M0 540h680v160H0z" fill="#231422"/><g stroke="#c2a16c" opacity=".25"><path d="M340 540 0 700m340-160L100 700m240-160L220 700m120-160v160m0-160 120 160m-120-160 240 160m-240-160 340 160M0 573h680M0 628h680"/></g><g fill="#180f1b" stroke="#af8957" stroke-width="1.3"><path d="M265 440h205v24H265zm40 24v99m137-99v99M310 438l38-102 122 102Z"/><path d="M265 440h205v-5c-24-3-55-22-73-30-33-14-81 0-132 0z"/><path d="M284 470h55v9h-55zm8 9v65m39-65v65"/><path d="M151 489h34v78h-34zm-12 78h58v5h-58"/></g><g fill="#dfc08c"><ellipse cx="133" cy="604" rx="83" ry="19"/><ellipse cx="545" cy="604" rx="83" ry="19"/><ellipse cx="340" cy="662" rx="93" ry="22"/></g><g fill="#482331"><path d="M50 604v59q83 35 166 0v-59q-83 35-166 0m412 0v59q83 35 166 0v-59q-83 35-166 0M247 662v38h186v-38q-93 38-186 0"/></g><g stroke="#e6c588" stroke-width="2"><path d="M133 601v-39m-17 27v-24m34 24v-24m395 36v-39m-17 27v-24m34 24v-24m-222 89v-42m-20 29v-23m40 23v-23"/></g><g fill="#ffe3a4"><ellipse cx="133" cy="558" rx="3" ry="6"/><ellipse cx="116" cy="561" rx="2.5" ry="5"/><ellipse cx="150" cy="561" rx="2.5" ry="5"/><ellipse cx="545" cy="558" rx="3" ry="6"/><ellipse cx="528" cy="561" rx="2.5" ry="5"/><ellipse cx="562" cy="561" rx="2.5" ry="5"/><ellipse cx="340" cy="609" rx="3" ry="6"/><ellipse cx="320" cy="619" rx="2.5" ry="5"/><ellipse cx="360" cy="619" rx="2.5" ry="5"/></g></svg></div><figcaption id="theatre-caption">The lights are low. The night is yours.</figcaption><div class="theatre-base" aria-hidden="true"><svg viewBox="0 0 380 90"><use href="#sol-ornament"/></svg></div></figure>
+      <figure class="theatre" aria-labelledby="theatre-caption"><div class="theatre-top"><span>Opera</span><svg aria-hidden="true" viewBox="0 0 380 90"><use href="#sol-ornament"/></svg><span>Sol</span></div><div class="theatre-arch"><div class="velvet left-velvet" aria-hidden="true"></div><div class="velvet right-velvet" aria-hidden="true"></div><video class="stage-video" data-cu-loop autoplay muted loop playsinline preload="metadata" poster="/images/concept-upgrades/opera-sol-stage-hero.webp" aria-label="Candlelit baroque supper club stage framed by crimson velvet drapes, brass crystal chandelier, and concert grand piano"><source src="/video/concepts/opera-sol-stage-loop.mp4" type="video/mp4"><source src="/video/concepts/opera-sol-stage-loop.webm" type="video/webm"></video></div><figcaption id="theatre-caption">The lights are low. The night is yours.</figcaption><div class="theatre-base" aria-hidden="true"><svg viewBox="0 0 380 90"><use href="#sol-ornament"/></svg></div></figure>
     </section>
     <section class="invitation" id="the-house"><svg aria-hidden="true" viewBox="0 0 380 90"><use href="#sol-ornament"/></svg><p>A certain kind of evening</p><h2>Some nights deserve<br>a little more.</h2><div class="invitation-copy"><p>A room that asks you to look up. A table that invites you to stay. Music close enough to feel like it’s being played just for you.</p><p>Opera Sol is an imagined house for those glorious in-between hours: after the everyday ends, before the night is over.</p></div><span class="invitation-seal" aria-hidden="true">S<br>✷</span></section>
     <section class="playbill-section" id="the-evenings" aria-labelledby="playbill-title"><div class="playbill-heading"><p>The house playbill</p><h2 id="playbill-title">Make a night of it.</h2><p>Three ways to spend an evening.<br>Choose the one that calls to you.</p></div><div class="playbill-layout"><div class="evening-index" role="group" aria-label="Choose an evening"><button type="button" data-evening="supper" aria-pressed="true"><span>Friday &amp; Saturday</span><strong>The long supper</strong><span>A table, a story, a second glass.</span><b aria-hidden="true">✷</b></button><button type="button" data-evening="salon" aria-pressed="false"><span>Wednesday evenings</span><strong>The velvet salon</strong><span>Small ensembles. Closer company.</span><b aria-hidden="true">✷</b></button><button type="button" data-evening="celebration" aria-pressed="false"><span>By arrangement</span><strong>A private affair</strong><span>Your people. Our entire house.</span><b aria-hidden="true">✷</b></button></div><article class="programme" aria-live="polite" aria-atomic="true"><div class="programme-border"><p class="programme-category" data-programme-category>An evening at the table</p><span class="programme-graphic" data-programme-symbol aria-hidden="true">♧</span><h3 data-programme-title>The long supper</h3><p data-programme-description>A generous four-course dinner that takes its time. A little live piano between courses, something seasonal on every plate, and no reason to watch the clock.</p><dl><div><dt>The rhythm</dt><dd data-programme-time>Doors at 18:30 · Dinner at 19:00</dd></div><div><dt>The company</dt><dd data-programme-guests>Tables for two to eight</dd></div></dl><a class="programme-link" href="#your-occasion">Imagine your evening <span aria-hidden="true">↗</span></a></div></article></div></section>

@@ -11,7 +11,13 @@ const effects: Record<SpatialCue, { path: string; gain: number }> = {
   hover: { path: '/audio/orbital-hover-v4.mp3', gain: .15 },
   click: { path: '/audio/orbital-confirm-v4.mp3', gain: .23 },
   transition: { path: '/audio/orbital-transition-v4.mp3', gain: .18 },
+  airlock: { path: '/audio/orbital-airlock-v5.mp3', gain: .16 },
+  lock: { path: '/audio/corridor-lock-v5.mp3', gain: .15 },
+  glide: { path: '/audio/gallery-glide-v5.mp3', gain: .14 },
+  reticle: { path: '/audio/dossier-reticle-v5.mp3', gain: .14 },
+  uplink: { path: '/audio/uplink-ready-v5.mp3', gain: .18 },
 };
+const SCROLL_CUES = new Set<SpatialCue>(['airlock', 'lock', 'glide', 'reticle', 'uplink']);
 export class PortfolioAudio {
   private context: AudioContext | null = null;
   private master: GainNode | null = null;
@@ -21,6 +27,7 @@ export class PortfolioAudio {
   private musicBuffer: AudioBuffer | null = null;
   private loading: Promise<void> | null = null;
   private cueBuffers = new Map<SpatialCue, AudioBuffer>();
+  private cueTimes = new Map<SpatialCue, number>();
   private cuesRequested = false;
   private resuming: Promise<void> | null = null;
   private gestureResuming: Promise<void> | null = null;
@@ -39,6 +46,7 @@ export class PortfolioAudio {
   constructor(private onStatus: (status: AudioStatus) => void, private onFailure: (kind: 'music' | 'all') => void) {
     document.addEventListener('visibilitychange', this.reconcile);
     window.addEventListener('vince:preview-playback', this.onPreview);
+    window.addEventListener('vince:audio-cue', this.onExternalCue);
     for (const event of ['play', 'pause', 'ended', 'emptied']) document.addEventListener(event, this.reconcile, true);
     document.addEventListener('pointerover', this.hover);
     document.addEventListener('focusin', this.focus);
@@ -217,11 +225,22 @@ export class PortfolioAudio {
     if (!control) return;
     this.cue(control.matches('[data-sound="transition"], .immersive-act-nav a, .corridor-navigation a') ? 'transition' : 'click');
   };
+  private onExternalCue = (event: Event) => {
+    const kind = (event as CustomEvent<SpatialCue>).detail;
+    if (kind && kind in effects) this.cue(kind);
+  };
   private cue(kind: SpatialCue) {
     const context = this.context;
     if (!context || context.state !== 'running' || !this.preferences.effects || !this.audible() || !this.effectsGain) return;
     const now = context.currentTime;
-    if (now - this.lastCue < (kind === 'hover' ? .095 : .045)) return;
+    const isScrollCue = SCROLL_CUES.has(kind);
+    const minSpacing = kind === 'hover' ? .095 : isScrollCue ? .18 : .045;
+    if (now - this.lastCue < minSpacing) return;
+    if (isScrollCue) {
+      const prev = this.cueTimes.get(kind) ?? -1;
+      if (now - prev < .42) return;
+      this.cueTimes.set(kind, now);
+    }
     this.lastCue = now;
     const buffer = this.cueBuffers.get(kind);
     if (!buffer) {
@@ -241,6 +260,7 @@ export class PortfolioAudio {
     this.disposed = true; this.abort.abort(); clearTimeout(this.suspendTimer);
     document.removeEventListener('visibilitychange', this.reconcile);
     window.removeEventListener('vince:preview-playback', this.onPreview);
+    window.removeEventListener('vince:audio-cue', this.onExternalCue);
     for (const event of ['play', 'pause', 'ended', 'emptied']) document.removeEventListener(event, this.reconcile, true);
     document.removeEventListener('pointerover', this.hover); document.removeEventListener('focusin', this.focus); document.removeEventListener('click', this.click);
     document.removeEventListener('pointerdown', this.unlock, true); document.removeEventListener('pointerup', this.unlock, true); document.removeEventListener('keydown', this.unlock, true); document.removeEventListener('touchend', this.unlock, true);
@@ -248,6 +268,7 @@ export class PortfolioAudio {
     try { this.music?.stop(); } catch {}
     this.music?.disconnect();
     this.cueBuffers.clear();
+    this.cueTimes.clear();
     this.master?.disconnect(); this.musicGain?.disconnect(); this.effectsGain?.disconnect();
     this.context?.removeEventListener('statechange', this.reconcile);
     void this.context?.close().catch(() => {});

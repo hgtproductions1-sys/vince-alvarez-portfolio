@@ -16,136 +16,15 @@
   .immersive-portfolio .immersive-dom .portrait-hero .hero-name:not(.hero-orbital-title) { font-size: clamp(110px, 22svh, 230px); }
   .immersive-portfolio .immersive-dom .hero-actions { margin-top: 20px; }
 
-  .immersive-portfolio .immersive-dom .immersive-capabilities { padding-block: 72px 24px; }
-  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced=true] .capability-pin {
-    height: calc(100svh - 96px);
-    min-height: 0;
-  }
-  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced=true] .capability-pin > .wrap {
-    height: 100%;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    padding: 0;
-  }
-  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced=true] .capability-blueprint { display: none; }
-  .immersive-portfolio .immersive-dom .arsenal-bento-media::before { content: none; }
-  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced=true] .immersive-act-heading {
-    flex: none;
-    margin-bottom: 12px;
-  }
-  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced=true] .immersive-index { margin-bottom: 12px; }
-  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced=true] .capability-corridor {
-    flex: 1;
-    min-height: 0;
-    height: auto;
-    container-type: size;
-  }
-  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced=true] .capability-card-media {
-    width: min(100%, 1000px, calc(200cqh - 32px));
-  }
-  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced=true] .corridor-navigation {
-    flex: none;
-    margin-top: 12px;
-  }
-  .immersive-portfolio .immersive-dom .work-overview { margin-top: 72px; margin-bottom: 24px; }
-
-  .immersive-portfolio .immersive-dom .concept-stage-section {
-    min-height: 100svh;
-    margin-top: 0;
-    padding-block: 72px 36px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .immersive-portfolio .immersive-dom .concept-stage-heading {
-    width: 100%;
-    max-width: none;
-    margin-bottom: 20px;
-    gap: 8px 36px;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
-    align-items: end;
-  }
-  .immersive-portfolio .immersive-dom .concept-stage-heading h2 {
-    font-size: clamp(34px, 4svh, 56px);
-  }
-  .immersive-portfolio .immersive-dom .concept-stage-heading > p:last-child {
-    font-size: 13px;
-    line-height: 1.65;
-    max-width: 46ch;
-    margin: 0;
-    justify-self: end;
-  }
-  .immersive-portfolio .immersive-dom .concept-carousel { width: 100%; }
-  .immersive-portfolio .immersive-dom .concept-carousel-viewport { height: min(42svh, calc(100svh - 550px)); }
-  .immersive-portfolio .immersive-dom .concept-carousel-controls { margin-top: 16px; }
-  .immersive-portfolio .immersive-dom .concept-carousel-title { font-size: clamp(26px, 3.5svh, 38px); }
-  .immersive-portfolio .immersive-dom .concept-carousel-caption { margin-top: 12px; }
-  .immersive-portfolio .immersive-dom .concept-carousel-rail { margin-top: 12px; }
-  .immersive-portfolio .immersive-dom .work-outro { min-height: 100svh; }
-  .immersive-portfolio .immersive-dom .work-outro .portfolio-showreel {
-    min-height: calc(100svh - 106px);
-    padding-block: 40px 28px;
+  .immersive-portfolio .immersive-dom .immersive-workshop-section {
+    padding-block: 36px;
     box-sizing: border-box;
   }
-  .immersive-portfolio .immersive-dom .showreel-stage {
-    width: min(100%, calc((100svh - 220px) * 16 / 9));
-    justify-self: end;
-  }
-  .immersive-portfolio .immersive-dom .immersive-work-directory { margin-block: 0 24px; }
 
-  .immersive-portfolio .immersive-dom .immersive-workshop-section,
-  .immersive-portfolio .immersive-dom .immersive-services.services-compact,
-  .immersive-portfolio .immersive-dom #services,
-  .immersive-portfolio .immersive-dom .immersive-about.about-refined {
-    min-height: 100svh;
-    padding-block: 72px 36px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .immersive-portfolio .immersive-dom .about-refined > .wrap { row-gap: 22px; }
-  .immersive-portfolio .immersive-dom .about-refined { overflow-anchor: none; }
-  .immersive-portfolio .immersive-dom .about-refined .about-copy > .immersive-index { margin-bottom: 12px; }
-  .immersive-portfolio .immersive-dom .about-refined .about-copy h2 { font-size: clamp(40px, 5.5svh, 64px); margin-bottom: 12px; }
-  .immersive-portfolio .immersive-dom .about-refined .about-copy h3 { font-size: clamp(22px, 2.8svh, 28px); margin-bottom: 12px; max-width: none; }
-  .immersive-portfolio .immersive-dom .about-refined .about-bio { font-size: 14px; line-height: 1.7; margin-top: 10px; max-width: none; }
-  .immersive-portfolio .immersive-dom .about-refined .about-experience { padding-top: 14px; margin-top: 18px; }
-  .immersive-portfolio .immersive-dom .about-refined .about-experience dt { font-size: 34px; }
-  .immersive-portfolio .immersive-dom .about-refined .about-copy > .immersive-text-link { margin-top: 8px; }
-  .immersive-portfolio .immersive-dom .about-refined .about-certificates {
-    padding-top: 18px;
-    max-height: clamp(180px, calc(100svh - 620px), 330px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-gutter: stable;
-    overflow-anchor: none;
-  }
-  .immersive-portfolio .immersive-dom .about-refined .certificates-heading { margin-bottom: 8px; }
-  .immersive-portfolio .immersive-dom .about-refined .certificate-link { min-height: 78px; padding-block: 10px; }
-  .immersive-portfolio .immersive-dom .about-refined .certificates-more[open] > .certificate-list {
-    max-height: none;
-    overflow: visible;
-    padding-right: 12px;
-  }
-  .immersive-portfolio .immersive-dom .immersive-faq > .wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px; align-items: start; }
-  .immersive-portfolio .immersive-dom .immersive-faq { overflow-anchor: none; }
-  .immersive-portfolio .immersive-dom .immersive-faq .workshop-heading { display: block; margin: 0; }
-  .immersive-portfolio .immersive-dom .immersive-faq .workshop-heading h2 { font-size: clamp(38px, 5.5svh, 66px); }
-  .immersive-portfolio .immersive-dom .immersive-faq .workshop-heading > .immersive-index { margin-bottom: 24px; }
-  .immersive-portfolio .immersive-dom .immersive-faq > .wrap > div:last-child { max-height: calc(100svh - 120px); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
-  .immersive-portfolio .immersive-dom .immersive-faq summary { padding-block: 16px; min-height: 54px; font-size: 15px; }
-
-  .immersive-portfolio .immersive-dom .portal-stage { min-height: 100svh; padding-block: 72px 36px; box-sizing: border-box; }
-  .immersive-portfolio .immersive-dom .portal-stage > .immersive-index { margin-bottom: 36px; }
-  .immersive-portfolio .immersive-dom .portal-stage h2 { font-size: clamp(64px, 9svh, 112px); }
-  .immersive-portfolio .immersive-dom .immersive-contact { min-height: calc(100svh - 100px); padding-block: 72px 28px; box-sizing: border-box; display: flex; align-items: center; }
+  .immersive-portfolio .immersive-dom .immersive-contact { padding-block: 44px 20px; box-sizing: border-box; display: flex; align-items: center; }
   .immersive-portfolio .immersive-dom .immersive-contact > .wrap { padding-block: 0; }
   .immersive-portfolio .immersive-dom .immersive-contact h2 { font-size: clamp(40px, 5.5svh, 70px); }
-  .immersive-portfolio .immersive-dom .immersive-contact .inquiry-form { margin-top: 0; }
-  .immersive-portfolio .immersive-dom .immersive-contact .inquiry-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+  .immersive-portfolio .immersive-dom .immersive-contact .inquiry-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; margin-top: 0; }
   .immersive-portfolio .immersive-dom .immersive-contact .field { margin-bottom: 0; }
   .immersive-portfolio .immersive-dom .immersive-contact .field input,
   .immersive-portfolio .immersive-dom .immersive-contact .field select,
@@ -165,18 +44,10 @@
   .immersive-portfolio .immersive-dom .immersive-contact .brief-summary > p:last-child { margin-top: 8px; }
   .immersive-portfolio .immersive-dom .immersive-contact .form-note { margin: 0; }
   .immersive-portfolio .immersive-dom .immersive-contact .form-status:empty { display: none; }
-  .immersive-portfolio .immersive-dom .portfolio-footer { min-height: 100px; box-sizing: border-box; padding-block: 24px 36px; }
+  .immersive-portfolio .immersive-dom .portfolio-footer { min-height: 82px; box-sizing: border-box; padding-block: 16px 24px; }
 }
 
 @media (min-width: 1024px) and (min-height: 700px) and (max-height: 820px) {
   .immersive-portfolio .immersive-dom .portrait-hero .hero-name:not(.hero-orbital-title) { font-size: clamp(110px, 19.5svh, 160px); }
   .immersive-portfolio .immersive-dom .hero-role { min-height: 2.5em; font-size: 11px; margin-bottom: 16px; }
-  .immersive-portfolio .immersive-dom .about-refined > .wrap { row-gap: 16px; }
-  .immersive-portfolio .immersive-dom .about-refined .about-copy > .immersive-index { margin-bottom: 8px; }
-  .immersive-portfolio .immersive-dom .about-refined .about-copy h2 { font-size: 38px; margin-bottom: 8px; }
-  .immersive-portfolio .immersive-dom .about-refined .about-copy h3 { font-size: 21px; margin-bottom: 8px; }
-  .immersive-portfolio .immersive-dom .about-refined .about-bio { font-size: 13px; line-height: 1.6; margin-top: 8px; }
-  .immersive-portfolio .immersive-dom .about-refined .about-experience { padding-top: 10px; margin-top: 12px; }
-  .immersive-portfolio .immersive-dom .about-refined .about-attribution { margin-top: 8px; }
-  .immersive-portfolio .immersive-dom .about-refined .about-portrait { max-width: 300px; }
 }

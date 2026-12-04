@@ -8,16 +8,11 @@ import { stationFiles, stationFor } from '@/lib/orbital-stations';
 // Bind to the existing groups, including the elements GSAP actually pins.
 // Artwork lives below the shared canvas; it never becomes another section.
 const backgrounds = [
-  { id: 'hero', selector: '.hero', file: 'hero-orbital-atmosphere' },
-  { id: 'architecture', selector: '[data-corridor-pin]', file: '09-design-and-engineering' },
-  { id: 'work', selector: '.work-overview', file: '02-work-that-ships' },
-  { id: 'concepts', selector: '#homepage-concepts', file: '03-twelve-worlds' },
-  { id: 'showreel', selector: '#showreel', file: '04-showreel' },
-  { id: 'arsenal', selector: '.arsenal-overview', file: 'arsenal' },
-  { id: 'services', selector: '#services', file: 'services' },
-  { id: 'about', selector: '#about', file: 'observatory-chapters' },
-  { id: 'faq', selector: '.immersive-faq', file: 'observatory-chapters' },
-  { id: 'contact', selector: '#convergence', file: 'contact-signal-uplink' },
+  { id: 'hero', selector: '[data-immersive-act="1"]', file: 'hero-orbital-atmosphere', art: '' },
+  { id: 'architecture', selector: '[data-immersive-act="2"]', file: '09-design-and-engineering', art: '/images/section-art/corridor-blueprint.webp' },
+  { id: 'work', selector: '[data-immersive-act="3"]', file: '02-work-that-ships', art: '' },
+  { id: 'arsenal', selector: '[data-immersive-act="4"]', file: 'arsenal', art: '/images/section-art/dossier-observatory.webp' },
+  { id: 'contact', selector: '[data-immersive-act="5"]', file: 'contact-signal-uplink', art: '/images/section-art/convergence-horizon.webp' },
 ] as const;
 type Background = (typeof backgrounds)[number];
 
@@ -32,15 +27,18 @@ function BackdropImage({ background, near, onHeroReady }: {
   }, [hero, onHeroReady]);
 
   if (!near) return null;
-  if (!hero) return (
-    <img className="section-backdrop-image" src={stationFiles + stationFor[background.id] + '.webp'}
-      alt="" width={1920} height={1080} fetchPriority="low" decoding="async" data-background-motion="still"
-      onError={event => {
-        if (background.file === 'arsenal' || background.file === 'services') return;
-        const fallback = '/images/backgrounds/' + background.file + '.webp';
-        if (!event.currentTarget.src.endsWith(fallback)) event.currentTarget.src = fallback;
-      }} />
-  );
+  if (!hero) {
+    const primary = background.art || (stationFiles + stationFor[background.id] + '.webp');
+    const fallback = stationFiles + stationFor[background.id] + '.webp';
+    return (
+      <img className="section-backdrop-image" src={primary}
+        alt="" width={1920} height={1080} fetchPriority="low" decoding="async" data-background-motion="still"
+        onError={event => {
+          if (!event.currentTarget.src.endsWith(fallback)) event.currentTarget.src = fallback;
+          else event.currentTarget.style.visibility = 'hidden';
+        }} />
+    );
+  }
   return <picture className="orbital-hero-poster">
     <source media="(max-width: 767px)" type="image/avif" srcSet="/generated/optimized/hero-orbital-poster-mobile.avif" />
     <source media="(max-width: 767px)" type="image/webp" srcSet="/generated/optimized/hero-orbital-poster-mobile.webp" />
@@ -85,12 +83,12 @@ export function SectionBackdrops({ root }: { root: RefObject<HTMLDivElement | nu
         if (!layer || rect.height <= 0 || rect.bottom <= 0 || rect.top >= viewportHeight) continue;
         shown.add(target.id);
         if (!shownLayers.has(target.id)) { layer.style.visibility = 'visible'; shownLayers.add(target.id); }
-        const middle = viewportHeight / 2;
-        const distance = Math.max(rect.top - middle, middle - rect.bottom, 0);
+        const focal = viewportHeight * .32;
+        const distance = Math.max(rect.top - focal, focal - rect.bottom, 0);
         if (distance <= nearestDistance) {
           nearestDistance = distance;
           centered = target;
-          progress = clampProgress((middle - rect.top) / Math.max(1, rect.height));
+          progress = clampProgress((focal - rect.top) / Math.max(1, rect.height));
         }
         const transform = `translate3d(0px, ${rect.top}px, 0px)`;
         if (layer.style.transform !== transform) layer.style.transform = transform;

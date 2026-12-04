@@ -75,7 +75,7 @@ export function SpatialChassisCard({
     }
 
     function move(event: PointerEvent) {
-      if (!pointer.matches || event.pointerType !== 'mouse' || focused) return;
+      if (!pointer.matches || event.pointerType !== 'mouse' || focused || document.querySelector('[data-3d-quality="software"]')) return;
       const rect = element.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
       target.x = Math.min(100, Math.max(0, (event.clientX - rect.left) * 100 / rect.width));

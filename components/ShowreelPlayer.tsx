@@ -23,7 +23,7 @@ const clock = (seconds: number) => {
   return `${m}:${String(s).padStart(2, '0')}`;
 };
 
-export function ShowreelPlayer() {
+export function ShowreelPlayer({ dialogOnly = false }: { dialogOnly?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const playerContainer = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -51,6 +51,7 @@ export function ShowreelPlayer() {
     const modal = dialog.current;
     if (!modal || modal.open) return;
     const player = video.current;
+    setFailed(false);
     trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     modal.showModal();
     setGalleryOpen(true);
@@ -125,32 +126,8 @@ export function ShowreelPlayer() {
   const progress = Math.min(100, (time / duration) * 100);
   const activeChapter = showreelChapters.reduce((current, chapter, index) => (time >= chapter.at ? index : current), 0);
 
-  return <section id="showreel" className="portfolio-showreel" aria-labelledby="showreel-heading">
-    <header className="showreel-heading">
-      <p className="upgrade-kicker"><Film size={16} aria-hidden="true" />Portfolio showreel</p>
-      <h2 id="showreel-heading"><ContinuousText mode="heading" effect="line-by-line-slide" text={'One minute,\nend to end'} accessibleText="One minute, end to end" /></h2>
-      <p>See how I design, build, and support websites, from shipped projects and interactive concepts to editable WordPress sites.</p>
-      <div className="showreel-actions">
-        <AnimatedButton href="#contact" data-sound="transition" icon={<ArrowUpRight size={18} aria-hidden="true" />}>Start a project</AnimatedButton>
-      </div>
-    </header>
-    <div className="showreel-stage">
-      <button type="button" onClick={open} className="showreel-poster">
-        <Image src={poster} alt="" width={1920} height={1080} quality={82} sizes="(max-width: 900px) 94vw, (max-width: 1500px) 62vw, 1000px" loading="lazy" />
-        <span className="showreel-poster-action">
-          <span><Play size={23} fill="currentColor" aria-hidden="true" /></span>
-          <b>Watch showreel</b>
-        </span>
-        <span className="showreel-poster-duration">{clock(SHOWREEL_DURATION)}</span>
-      </button>
-      <div className="showreel-stage-meta">
-        <span>English captions</span>
-        <a href={videoSource} download><Download size={16} aria-hidden="true" />Download film</a>
-      </div>
-      <noscript><p><a href={videoSource}>Watch the portfolio showreel</a></p></noscript>
-    </div>
-
-    <dialog ref={dialog} className="showreel-dialog" aria-labelledby="showreel-dialog-title" onClose={restore} onClick={event => { if (event.target === event.currentTarget) close(); }}>
+  const modal = (
+    <dialog ref={dialog} id="showreel-dialog" className="showreel-dialog" aria-labelledby="showreel-dialog-title" onClose={restore} onClick={event => { if (event.target === event.currentTarget) close(); }}>
       <header>
         <h3 id="showreel-dialog-title">Vince Alvarez Showreel</h3>
         <button type="button" className="showreel-close" onClick={close} aria-label="Close showreel"><X size={22} aria-hidden="true" /></button>
@@ -165,7 +142,6 @@ export function ShowreelPlayer() {
             poster={poster}
             aria-label="Vince Alvarez portfolio showreel"
             aria-describedby="showreel-transcript"
-            onError={() => setFailed(true)}
             onTimeUpdate={event => setTime(event.currentTarget.currentTime)}
             onLoadedMetadata={event => {
               const length = event.currentTarget.duration;
@@ -176,6 +152,7 @@ export function ShowreelPlayer() {
             onPause={() => setPlaying(false)}
             onEnded={() => setPlaying(false)}
           >
+            <source src="/video/vince-showreel.webm" type="video/webm" />
             <source src={videoSource} type="video/mp4" onError={() => setFailed(true)} />
             <track kind="captions" src={captionsSource} srcLang="en" label="English" default />
             <a href={videoSource} download>Download the showreel.</a>
@@ -238,5 +215,35 @@ export function ShowreelPlayer() {
         </details>
       </footer>
     </dialog>
+  );
+
+  if (dialogOnly) return modal;
+
+  return <section id="showreel" className="portfolio-showreel" aria-labelledby="showreel-heading">
+    <header className="showreel-heading">
+      <p className="upgrade-kicker"><Film size={16} aria-hidden="true" />Portfolio showreel</p>
+      <h2 id="showreel-heading"><ContinuousText mode="heading" effect="line-by-line-slide" text={'One minute,\nend to end'} accessibleText="One minute, end to end" /></h2>
+      <p>See how I design, build, and support websites, from shipped projects and interactive concepts to editable WordPress sites.</p>
+      <div className="showreel-actions">
+        <AnimatedButton href="#contact" data-sound="transition" icon={<ArrowUpRight size={18} aria-hidden="true" />}>Start a project</AnimatedButton>
+      </div>
+    </header>
+    <div className="showreel-stage">
+      <button type="button" onClick={open} className="showreel-poster">
+        <Image src={poster} alt="" width={1920} height={1080} quality={82} sizes="(max-width: 900px) 94vw, (max-width: 1500px) 62vw, 1000px" loading="lazy" />
+        <span className="showreel-poster-action">
+          <span><Play size={23} fill="currentColor" aria-hidden="true" /></span>
+          <b>Watch showreel</b>
+        </span>
+        <span className="showreel-poster-duration">{clock(SHOWREEL_DURATION)}</span>
+      </button>
+      <div className="showreel-stage-meta">
+        <span>English captions</span>
+        <a href={videoSource} download><Download size={16} aria-hidden="true" />Download film</a>
+      </div>
+      <noscript><p><a href={videoSource}>Watch the portfolio showreel</a></p></noscript>
+    </div>
+
+    {modal}
   </section>;
 }

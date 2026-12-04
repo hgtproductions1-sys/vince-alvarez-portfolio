@@ -164,8 +164,8 @@ export function ConceptCarousel({ projects, onInspect }: {
                         width={2880}
                         height={1800}
                         unoptimized
-                        loading={distance <= 1 ? 'eager' : 'lazy'}
-                        decoding={isActive ? 'sync' : 'async'}
+                        loading="eager"
+                        decoding="async"
                       />
                     </button>
                   </SpatialChassisCard>
@@ -220,6 +220,10 @@ export function ConceptCarousel({ projects, onInspect }: {
 
         <div className="concept-carousel-caption">
           <AnimatedButton motion="interaction" label={`Inspect ${currentName}`} onClick={event => onInspect(current, event.currentTarget as HTMLButtonElement)} icon={<ArrowUpRight size={16} aria-hidden="true" />} />
+          <a href={current.href} className="catalog-case-link" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', minHeight: '42px', padding: '8px 14px', border: '1px solid rgba(125,211,252,.35)', borderRadius: '6px', fontSize: '12px', color: '#e2f2ff' }}>
+            <span>Open live concept</span>
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
           <span className="concept-carousel-hint">Use ← → keys or drag the stage</span>
         </div>
 

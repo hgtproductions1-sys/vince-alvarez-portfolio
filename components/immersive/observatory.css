@@ -273,36 +273,61 @@ html[data-motion=paused] .schematic-art .schematic-array i:nth-child(2) { animat
   padding-inline: var(--observatory-inset);
   scrollbar-gutter: auto;
 }
-.immersive-portfolio .immersive-dom .faq-archive details { border-color: #a4c8df32; }
-.immersive-portfolio .immersive-dom .faq-archive details:first-child { border-top: 0; }
-.immersive-portfolio .immersive-dom .faq-archive details:last-child { border-bottom: 0; }
-.immersive-portfolio .immersive-dom .faq-archive summary {
+.immersive-portfolio .immersive-dom .faq-archive :is(details, .faq-item) {
+  border-bottom: 1px solid #a4c8df32;
+}
+.immersive-portfolio .immersive-dom .faq-archive :is(details, .faq-item):first-child { border-top: 0; }
+.immersive-portfolio .immersive-dom .faq-archive :is(details, .faq-item):last-child { border-bottom: 0; }
+.immersive-portfolio .immersive-dom .faq-archive .faq-item-heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 500;
+}
+.immersive-portfolio .immersive-dom .faq-archive :is(summary, .faq-trigger) {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
   cursor: pointer;
   padding: 12px 4px;
-  align-items: center;
   min-height: clamp(50px, 6svh, 64px);
   font-size: clamp(14.5px, 1.15vw, 17.5px);
+  line-height: 1.45;
   color: #e5f0fa;
+  transition: color .2s ease;
 }
-.immersive-portfolio .immersive-dom .faq-archive summary:focus-visible { outline-offset: -2px; }
-.immersive-portfolio .immersive-dom .faq-archive summary > i {
+.immersive-portfolio .immersive-dom .faq-archive :is(summary, .faq-trigger):focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: -2px;
+}
+.immersive-portfolio .immersive-dom .faq-archive :is(summary, .faq-trigger) > i {
   display: grid;
   place-items: center;
   flex-shrink: 0;
   width: 27px;
   aspect-ratio: 1;
   color: var(--observatory-cyan);
+  font-style: normal;
   font-size: 20px;
+  line-height: 1;
   border: 1px solid #8ac4df57;
   border-radius: 50%;
+  transition: transform .22s ease, color .2s ease, border-color .2s ease;
 }
-.immersive-portfolio .immersive-dom .faq-archive summary:is(:hover, :focus-visible),
-.immersive-portfolio .immersive-dom .faq-archive details[open] summary { color: var(--observatory-amber); }
-.immersive-portfolio .immersive-dom .faq-archive details[open] summary > i {
+.immersive-portfolio .immersive-dom .faq-archive :is(summary, .faq-trigger):is(:hover, :focus-visible),
+.immersive-portfolio .immersive-dom .faq-archive :is(details[open] summary, .faq-item[data-open="true"] .faq-trigger) {
+  color: var(--observatory-amber);
+}
+.immersive-portfolio .immersive-dom .faq-archive :is(details[open] summary, .faq-item[data-open="true"] .faq-trigger) > i {
   color: var(--observatory-amber);
   border-color: var(--observatory-amber);
+  transform: rotate(45deg);
 }
-.immersive-portfolio .immersive-dom .faq-archive details > p {
+.immersive-portfolio .immersive-dom .faq-archive :is(details > p, .faq-panel > p) {
   max-width: 65ch;
   margin: 0;
   padding: 0 36px 16px 4px;
@@ -323,20 +348,49 @@ html[data-motion=paused] .schematic-art .schematic-array i:nth-child(2) { animat
     width: min(100%, 435px);
   }
   .immersive-portfolio .immersive-dom .about-capture { max-height: 340px; }
-  .immersive-portfolio .immersive-dom .faq-archive details > p { padding-right: 4px; }
+  .immersive-portfolio .immersive-dom .faq-archive :is(details > p, .faq-panel > p) { padding-right: 4px; }
 }
 
 .immersive-portfolio .immersive-dom .project-convergence {
-  --convergence-top: 24px;
+  --convergence-top: 18px;
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 20px;
+  gap: 14px;
   min-height: 100svh;
-  padding-block: var(--convergence-top) 20px;
+  padding-block: var(--convergence-top) 18px;
   scroll-margin-top: 0;
   overflow-anchor: none;
+}
+
+.convergence-horizon-wrap {
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  pointer-events: none;
+  flex: none;
+}
+
+.convergence-horizon-arc {
+  display: block;
+  width: 100%;
+  height: 46px;
+  overflow: visible;
+}
+
+.convergence-horizon-arc .horizon-rail {
+  fill: none;
+  stroke: #38bdf828;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.convergence-horizon-arc .horizon-fill {
+  fill: none;
+  stroke: #7dd3fc;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px #38bdf888);
 }
 
 .convergence-content {
@@ -345,10 +399,10 @@ html[data-motion=paused] .schematic-art .schematic-array i:nth-child(2) { animat
   width: 100%;
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
   align-items: center;
-  gap: clamp(28px, 6vw, 110px);
+  gap: clamp(24px, 5vw, 90px);
   max-width: 1440px;
   margin-inline: auto;
-  padding-block: clamp(20px, 4vh, 62px);
+  padding-block: clamp(12px, 2.6vh, 42px);
 }
 
 .immersive-portfolio .convergence-copy { position: relative; isolation: isolate; }
@@ -360,15 +414,15 @@ html[data-motion=paused] .schematic-art .schematic-array i:nth-child(2) { animat
   pointer-events: none;
   background: radial-gradient(ellipse at 35% 50%, #04070cf2 0%, #04070cc4 56%, transparent 92%);
 }
-.immersive-portfolio .convergence-copy > .immersive-index { margin-bottom: 18px; }
+.immersive-portfolio .convergence-copy > .immersive-index { margin-bottom: 14px; }
 .immersive-portfolio .convergence-copy > .immersive-index > i { display: none; }
-.immersive-portfolio .convergence-copy h2 { font-size: clamp(48px, min(5.2vw, 7.6svh), 88px); line-height: .98; }
-.immersive-portfolio .convergence-copy > p:not(.immersive-index) { color: #cadae9; margin: 18px 0; max-width: 47ch; font-size: 14.5px; line-height: 1.68; text-wrap: pretty; }
-.convergence-email { display: inline-flex; align-items: center; min-height: 44px; gap: 10px; color: #9fddff; overflow-wrap: anywhere; }
+.immersive-portfolio .convergence-copy h2 { font-size: clamp(44px, min(4.8vw, 6.8svh), 78px); line-height: .98; }
+.immersive-portfolio .convergence-copy > p:not(.immersive-index) { color: #cadae9; margin: 14px 0; max-width: 47ch; font-size: 14px; line-height: 1.65; text-wrap: pretty; }
+.convergence-email { display: inline-flex; align-items: center; min-height: 40px; gap: 10px; color: #9fddff; overflow-wrap: anywhere; }
 .immersive-portfolio .convergence-copy .copy-email-control .button-secondary { padding-inline: 0; color: #b7cada; border: 0; background: none; }
 .immersive-portfolio .convergence-copy .copy-email-control .form-status:empty { display: none; }
 .immersive-portfolio .immersive-dom .project-convergence .portfolio-footer {
-  min-height: 58px;
+  min-height: 54px;
   padding-block: 8px;
   border-color: #77c9f259;
   background: linear-gradient(90deg, #061724cc, #06132099 65%, #061724cc);
@@ -376,20 +430,20 @@ html[data-motion=paused] .schematic-art .schematic-array i:nth-child(2) { animat
 }
 
 @media (max-width: 1023px), (max-height: 699px) {
-  .immersive-portfolio .immersive-dom .project-convergence { padding-block: 60px 28px; }
+  .immersive-portfolio .immersive-dom .project-convergence { padding-block: 48px 24px; }
 }
 
 @media (min-width: 1024px) and (min-height: 700px) {
   .immersive-portfolio .immersive-dom .project-convergence {
-    --convergence-top: 40px;
+    --convergence-top: 24px;
     min-height: 100svh;
-    padding-block: var(--convergence-top) 20px;
+    padding-block: var(--convergence-top) 18px;
     box-sizing: border-box;
     scroll-margin-top: -72px;
   }
 
   .convergence-content {
-    padding-block: clamp(12px, 2.2svh, 32px);
+    padding-block: clamp(8px, 1.8svh, 24px);
     scroll-margin-top: calc(var(--convergence-top) - 72px);
   }
 }
@@ -398,7 +452,8 @@ html[data-motion=paused] .schematic-art .schematic-array i:nth-child(2) { animat
   .schematic-grid { background-size: 36px 36px; }
   .schematic-array { width: 115vw; right: -40%; }
   .immersive-portfolio .immersive-dom .arsenal-overview-heading { padding: 18px; }
-  .convergence-content { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 0; }
-  .immersive-portfolio .convergence-copy h2 { font-size: clamp(42px, 12vw, 65px); }
-  .immersive-portfolio .convergence-copy > p:not(.immersive-index) { margin-block: 14px; }
+  .convergence-horizon-arc { height: 28px; }
+  .convergence-content { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 0; }
+  .immersive-portfolio .convergence-copy h2 { font-size: clamp(38px, 11vw, 60px); }
+  .immersive-portfolio .convergence-copy > p:not(.immersive-index) { margin-block: 12px; }
 }

@@ -12,6 +12,18 @@ const config: NextConfig = {
     '127.0.0.1',
   ],
   images: { qualities: [75, 82, 85, 95], formats: ['image/avif', 'image/webp'], deviceSizes: [320, 640, 750, 828, 1080, 1200, 1440, 1920, 2400, 2880] },
+  async headers() {
+    return [
+      {
+        source: '/:folder(3d|portrait|fonts|images|generated/optimized)/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
+        source: '/:folder(audio|video)/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      },
+    ];
+  },
   async rewrites() {
     return [{ source: '/concepts/:slug/', destination: '/concepts/:slug/index.html' }];
   },

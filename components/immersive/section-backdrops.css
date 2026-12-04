@@ -26,12 +26,11 @@ html[data-motion=paused] .section-backdrop-hero::before {
 .section-backdrop-work { --art-position: 50% 48%; --art-shade: linear-gradient(180deg, #03081085, #03081026 38%, #03081055); }
 .section-backdrop-concepts { --art-position: 50% 54%; }
 .section-backdrop-showreel { --art-position: 50% 52%; }
-.section-backdrop-about,
-.section-backdrop-faq {
+:is(.section-backdrop-arsenal, .section-backdrop-about, .section-backdrop-faq) {
   --art-opacity: 1;
   background: #050b13;
 }
-.section-backdrop-about {
+:is(.section-backdrop-arsenal, .section-backdrop-about) {
   --art-position: 70% 50%;
   --art-shade: linear-gradient(90deg, #050b13aa, #050b1340 50%, transparent 77%), linear-gradient(0deg, #050b13b0, transparent 37%);
 }
@@ -44,9 +43,10 @@ html[data-motion=paused] .section-backdrop-hero::before {
 
 .immersive-portfolio[data-section-backdrops] .immersive-scene-canvas { background: transparent; opacity: 0; transition: opacity .3s ease; }
 html[data-immersive-scene=ready] .immersive-portfolio[data-section-backdrops] .immersive-scene-canvas { opacity: 1; }
+html[data-immersive-scene=ready] .immersive-portfolio[data-section-backdrops] .section-backdrop:not(.section-backdrop-hero) .section-backdrop-image { opacity: .24; transition: opacity .45s ease; }
 .immersive-portfolio[data-section-backdrops] .immersive-scene-canvas::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, #04070cc9, #04070c57 39%, transparent 74%), linear-gradient(0deg, #04070c70, transparent 50%);
+  background: linear-gradient(90deg, rgba(4, 7, 12, .76) 0%, rgba(4, 7, 12, .34) 38%, rgba(4, 7, 12, .08) 72%, rgba(4, 7, 12, .22) 100%), linear-gradient(0deg, rgba(4, 7, 12, .52), transparent 36%);
 }
 html[data-live-backdrop=hero] .immersive-portfolio[data-section-backdrops] .immersive-scene-canvas::after {
   background: linear-gradient(90deg, #04070cb5, transparent 41%), linear-gradient(0deg, #04070c75, transparent 42%);

@@ -253,12 +253,21 @@
 }
 
 .immersive-portfolio .production-actions {
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
   flex-wrap: wrap;
   margin: 0;
+}
+
+.immersive-portfolio .production-actions > * {
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
 }
 
 .immersive-portfolio .production-actions > .production-live-cta {
@@ -303,11 +312,124 @@
   background: #142235e6;
   color: #ffffff;
 }
+.work-telemetry-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 6px 12px;
+  border: 1px solid #ffffff1a;
+  border-radius: 4px;
+  background: #08121ed1;
+  width: fit-content;
+}
+
+.work-telemetry-strip li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.work-telemetry-strip strong {
+  color: #7dd3fc;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+.work-telemetry-strip span {
+  color: #9cb3cb;
+}
+
+.work-showreel-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #38bdf86b;
+  border-radius: 5px;
+  background: #0c2235e0;
+  color: #dff5ff;
+  font: 500 11px/1.2 var(--sans);
+  cursor: pointer;
+  transition: border-color .18s ease, background-color .18s ease, transform .18s ease;
+}
+
+.work-showreel-pill:is(:hover, :focus-visible) {
+  border-color: #7dd3fc;
+  background: #13314de8;
+  transform: translateY(-1px);
+}
+
+.concept-worlds-viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #070d18;
+}
+
+.concept-reel-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.concept-worlds-badge {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 2;
+  padding: 5px 10px;
+  border: 1px solid #a78bfa66;
+  border-radius: 4px;
+  background: #09111fe0;
+  color: #ddd6fe;
+  font: 500 10px/1.3 var(--mono);
+  letter-spacing: .06em;
+}
+
+.concept-quick-pills {
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.concept-quick-pill {
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 1px solid #a78bfa4d;
+  border-radius: 4px;
+  background: #141930cc;
+  color: #e4ddff;
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color .18s ease, background-color .18s ease;
+}
+
+.concept-quick-pill:is(:hover, :focus-visible) {
+  border-color: #c4b5fd;
+  background: #232a4fe6;
+}
+
 @media (min-width: 1024px) {
   .immersive-portfolio .immersive-dom .immersive-work {
     padding-inline: clamp(80px, 6.8vw, 120px);
   }
-  .immersive-portfolio .immersive-dom .immersive-work > :is(.work-overview, #homepage-concepts, .work-outro) {
+  .immersive-portfolio .immersive-dom .immersive-work > .work-overview {
     width: 100%;
     max-width: 1440px;
     margin-inline: auto;
@@ -318,19 +440,26 @@
   .immersive-portfolio .work-overview {
     display: flex;
     flex-direction: column;
-    min-height: calc(100svh - 150px);
+    height: calc(100svh - 84px);
+    min-height: 0;
     width: 100%;
     margin-inline: auto;
     padding: 0;
+    justify-content: space-between;
+  }
+  .immersive-portfolio .upgraded-work[data-work-mode='catalog'] .work-overview,
+  .immersive-portfolio .upgraded-work[data-work-enhanced='false'] .work-overview {
+    height: auto;
+    min-height: 0;
   }
   .immersive-portfolio .work-overview .upgrade-work-intro {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: end;
-    gap: 4px 36px;
+    gap: 2px 36px;
     max-width: none;
     width: 100%;
-    margin: 0 0 10px;
+    margin: 0 0 8px;
     flex: none;
   }
   .immersive-portfolio .work-overview .upgrade-kicker {
@@ -340,17 +469,24 @@
   }
   .immersive-portfolio .work-overview .upgrade-work-intro h2 {
     grid-column: 1;
-    font-size: clamp(32px, 3.5vw, 52px);
+    font-size: clamp(30px, 3.3vw, 48px);
     line-height: 1.04;
   }
   .immersive-portfolio .work-overview .upgrade-work-intro > p:last-child {
     grid-column: 2;
     grid-row: 1 / 3;
     font-size: 11px;
-    line-height: 1.65;
+    line-height: 1.55;
     padding: 0;
     max-width: 48ch;
     justify-self: end;
+  }
+  .immersive-portfolio .work-overview .catalog-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    flex: none;
   }
   .immersive-portfolio .work-overview .work-filter-bar {
     margin: 0;
@@ -358,15 +494,15 @@
     flex: none;
   }
   .immersive-portfolio .work-overview .work-filter-bar > button {
-    min-height: 40px;
-    padding: 8px 14px;
+    min-height: 38px;
+    padding: 7px 13px;
     font-size: 11px;
   }
   .immersive-portfolio .work-overview .work-filter-status {
-    margin: 4px 0 8px;
+    margin: 4px 0 6px;
     min-height: 16px;
     font-size: 10px;
-    line-height: 1.5;
+    line-height: 1.45;
     flex: none;
   }
   .immersive-portfolio .work-overview .production-work-group,
@@ -375,6 +511,7 @@
     flex: 1;
     min-height: 0;
     flex-direction: column;
+    justify-content: center;
   }
   .immersive-portfolio .work-overview .production-section-heading {
     position: absolute;
@@ -388,66 +525,79 @@
   }
   .immersive-portfolio .upgraded-work .work-overview .immersive-work-viewport {
     margin: 0 !important;
-    padding: 0 0 4px !important;
-    flex: none;
+    padding: 10px 0 22px !important;
+    flex: 1;
+    min-height: 0;
+    overflow: clip;
+    overflow-clip-margin: 24px;
+    display: flex;
+    align-items: center;
   }
   .immersive-portfolio .upgraded-work .work-overview .immersive-work-track {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    width: max-content;
+    gap: clamp(20px, 2.5vw, 34px);
+    align-items: stretch;
+    will-change: transform;
+  }
+  .immersive-portfolio .upgraded-work[data-work-enhanced='false'] .work-overview .immersive-work-track {
     display: grid;
     width: 100%;
-    grid-auto-flow: row;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
-    align-items: stretch;
   }
   .immersive-portfolio .upgraded-work .work-overview .production-project {
-    width: 100%;
+    flex: 0 0 min(60vw, 820px);
+    width: min(60vw, 820px);
     overflow: visible;
+  }
+  .immersive-portfolio .upgraded-work[data-work-enhanced='false'] .work-overview .production-project {
+    flex: none;
+    width: 100%;
   }
   .production-monolith,
   .production-monolith > .spatial-chassis { height: 100%; }
+  .immersive-portfolio .upgraded-work[data-work-enhanced='true'] .production-monolith {
+    transform: skewX(var(--work-vel-skew, 0deg));
+    transition: transform .18s ease-out;
+    transform-origin: center center;
+  }
+  .immersive-portfolio .upgraded-work[data-work-enhanced='true'] :is(.retina-project-image, .concept-worlds-viewport) {
+    width: 100%;
+    height: min(35svh, 315px) !important;
+    max-height: 35svh !important;
+    aspect-ratio: auto !important;
+  }
   .immersive-portfolio .upgraded-work .work-overview .immersive-project-copy {
     display: block;
-    padding: 8px 0 0 !important;
+    padding: 6px 0 0 !important;
     min-width: 0;
   }
   .immersive-portfolio .upgraded-work .work-overview .immersive-project-copy h3 {
-    font-size: clamp(23px, 2vw, 32px) !important;
+    font-size: clamp(22px, 2vw, 30px) !important;
     line-height: 1.1;
     margin: 0;
   }
   .immersive-portfolio .upgraded-work .work-overview .immersive-project-copy h3 a {
-    min-height: 32px;
+    min-height: 30px;
   }
   .immersive-portfolio .upgraded-work .work-overview .immersive-project-copy p {
     font-size: 11px;
-    line-height: 1.6;
-    max-width: 66ch;
-  }
-  .immersive-portfolio .upgraded-work .work-overview .immersive-project-copy .immersive-meta {
-    font-size: 8px;
     line-height: 1.5;
-  }
-  .immersive-portfolio .work-overview .immersive-project-copy > span {
-    display: none;
+    max-width: 66ch;
+    margin: 4px 0 0;
   }
   .immersive-portfolio .work-overview .production-actions {
     justify-content: flex-end;
     margin: 8px 0 0;
     gap: 6px 10px;
   }
-  .immersive-portfolio .work-overview .production-actions > .animated-button {
-    min-height: 40px;
-    font-size: 10px;
-    padding: 9px 14px;
-  }
-  .immersive-portfolio .work-overview .production-actions > a:not(.animated-button) {
-    min-height: 34px;
-    font-size: 10px;
-    padding: 4px 0;
-  }
-  .immersive-portfolio .work-overview .delivery-gif-facts {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    flex: none;
+  .immersive-portfolio .work-overview .production-actions > :is(.production-live-cta, .catalog-case-link) {
+    min-height: 38px;
+    font-size: 11px;
+    padding: 7px 12px;
   }
   .immersive-portfolio .upgraded-work[data-work-filter=concepts] .work-overview {
     height: auto;
@@ -480,5 +630,9 @@
   }
   .production-display-strip .editorial-preview-control { min-height: 44px; }
   .production-monolith-caption { grid-template-columns: minmax(0, 1fr); }
-  .production-monolith .production-actions a { min-height: 44px; }
+  .production-monolith .production-actions a,
+  .production-monolith .production-actions button,
+  .production-domain-pill,
+  .concept-quick-pill,
+  .work-showreel-pill { min-height: 44px; }
 }

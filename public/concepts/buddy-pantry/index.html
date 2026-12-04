@@ -16,7 +16,9 @@
   <style id="buddy-polish">
     .hero {
       padding-top: clamp(20px, 3vh, 44px) !important;
-      padding-bottom: clamp(24px, 4vh, 48px) !important;
+      padding-bottom: clamp(32px, 5vh, 64px) !important;
+      min-height: calc(100svh - 42px) !important;
+      overflow: clip !important;
     }
     #hero-heading {
       word-spacing: 0.12em !important;
@@ -45,6 +47,10 @@
       transform-origin: 252px 352px !important;
       animation: tongue-pant 2.4s ease-in-out infinite !important;
     }
+    .dog-eyes {
+      transform-origin: 252px 217px !important;
+      animation: buddy-blink 4.6s ease-in-out infinite !important;
+    }
     @keyframes tail-wag {
       0%, 100% { transform: rotate(0deg); }
       50% { transform: rotate(12deg); }
@@ -52,6 +58,29 @@
     @keyframes tongue-pant {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.08) translateY(2px); }
+    }
+    @keyframes buddy-blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.12); }
+    }
+    html[data-motion="paused"] .dog-tail,
+    html[data-motion="paused"] .dog-tongue,
+    html[data-motion="paused"] .dog-eyes {
+      animation: none !important;
+    }
+    @media (max-width: 768px) {
+      .hero {
+        min-height: 0 !important;
+        padding-top: 12px !important;
+        padding-bottom: 20px !important;
+      }
+      .hero-art {
+        max-height: 330px !important;
+        margin-top: 8px !important;
+      }
+      .buddy-dog {
+        max-height: 290px !important;
+      }
     }
     .bubble-button {
       transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
@@ -109,6 +138,18 @@
           <h2 id="cu-buddy-title" class="cu-title">Real bowls. Happy faces.</h2>
         </div>
         <p class="cu-lead">See what lands in the ceramic dish and pick a daily scoop guide tailored to your dog’s weight—then send it straight into the box builder.</p>
+      </div>
+      <div class="cu-cinema">
+        <div class="cu-cinema-media is-portrait">
+          <img src="/images/concept-upgrades/buddy-pantry-kitchen-anim.gif" data-cu-anim="/images/concept-upgrades/buddy-pantry-kitchen-anim.gif" data-cu-static="/images/concept-upgrades/buddy-pantry-kitchen-hero.webp" alt="Joyful golden-orange terrier peeking over a cobalt ceramic bowl filled with slow-baked kibble and sweet potato bites" width="640" height="480" loading="lazy" decoding="async">
+          <span class="cu-cinema-badge"><span class="cu-cinema-dot"></span>GIF // TASTE TESTER</span>
+        </div>
+        <div class="cu-cinema-body">
+          <p class="cu-kicker">Official Kitchen Inspector</p>
+          <h3>Dinner Time, Every Time</h3>
+          <p>Roasted pumpkin cubes, sweet potato, and oven-baked crunch approved by the chief taste-tester himself. Click to inspect full-size.</p>
+          <a href="#build-box" class="cu-action">Jump to box builder ↑</a>
+        </div>
       </div>
       <div class="cu-grid">
         <article class="cu-card"><figure class="cu-figure"><div class="cu-media"><img src="/images/concept-upgrades/buddy-pantry-bowls.webp" alt="Overhead colorful ceramic dog bowls filled with roasted pumpkin, salmon, sweet potato, peas, and kibble" width="1440" height="960" loading="lazy" decoding="async"></div><figcaption class="cu-caption"><div class="cu-caption-meta"><span>01 / Pantry Spread</span><span>Whole Ingredients</span></div><h3>Colourful, Crunchy &amp; Slow-Baked</h3><p>Roasted pumpkin, flaky salmon, oats, and carrots—never mystery fillers.</p></figcaption></figure></article>

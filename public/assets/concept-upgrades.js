@@ -438,4 +438,157 @@
       });
     });
   }
+
+  /* ================================================================
+     Universal V2 Enhancements: Reveals, Specular Sheen & Lightbox
+     ================================================================ */
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var motionPaused = document.documentElement.dataset.motion === 'paused' || reduced;
+
+  /* 1. Sync ambient videos & animated GIFs on boot */
+  function applyMediaState(paused) {
+    document.querySelectorAll('video[data-cu-loop]').forEach(function (vid) {
+      if (paused) {
+        try { vid.pause(); } catch (_) {}
+      } else {
+        var p = vid.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      }
+    });
+    document.querySelectorAll('img[data-cu-anim][data-cu-static]').forEach(function (img) {
+      var target = paused ? img.getAttribute('data-cu-static') : img.getAttribute('data-cu-anim');
+      if (target && img.getAttribute('src') !== target) img.setAttribute('src', target);
+    });
+  }
+  applyMediaState(motionPaused);
+  window.addEventListener('concept:motion-change', function (e) {
+    if (e && e.detail) applyMediaState(Boolean(e.detail.paused));
+  });
+
+  /* 2. Progressive IntersectionObserver scroll reveals (never traps opacity:0) */
+  var revealTargets = [].slice.call(document.querySelectorAll(
+    '.cu-head, .cu-cinema, .cu-card, .cu-workbench'
+  ));
+  if (revealTargets.length) {
+    revealTargets.forEach(function (el, idx) {
+      if (!el.hasAttribute('data-cu-reveal')) {
+        el.setAttribute('data-cu-reveal', motionPaused ? 'in' : '');
+        el.style.setProperty('--cu-delay', ((idx % 3) * 70) + 'ms');
+      }
+    });
+    if (!motionPaused && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.setAttribute('data-cu-reveal', 'in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -4% 0px', threshold: 0.04 });
+      revealTargets.forEach(function (el) { io.observe(el); });
+      /* Safety fallback so scrolled elements never get stuck invisible */
+      setTimeout(function () {
+        revealTargets.forEach(function (el) {
+          var rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 1.1) el.setAttribute('data-cu-reveal', 'in');
+        });
+      }, 900);
+    } else {
+      revealTargets.forEach(function (el) { el.setAttribute('data-cu-reveal', 'in'); });
+    }
+  }
+
+  /* 3. Pointer-reactive subtle specular sheen on .cu-card (fine pointers only) */
+  if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.cu-card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        if (document.documentElement.dataset.motion === 'paused') return;
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty('--cu-mx', ((e.clientX - rect.left) / Math.max(1, rect.width) * 100).toFixed(1) + '%');
+        card.style.setProperty('--cu-my', ((e.clientY - rect.top) / Math.max(1, rect.height) * 100).toFixed(1) + '%');
+      }, { passive: true });
+    });
+  }
+
+  /* 4. Accessible Full-Frame Media Lightbox for .cu-media & .cu-cinema-media */
+  var mediaFrames = [].slice.call(document.querySelectorAll('.cu-media, .cu-cinema-media'));
+  if (mediaFrames.length && typeof HTMLDialogElement !== 'undefined') {
+    var lb = document.createElement('dialog');
+    lb.className = 'cu-lightbox';
+    lb.setAttribute('aria-label', 'Full-frame visual preview');
+    lb.innerHTML =
+      '<div class="cu-lightbox-bar"><span data-lb-title>Visual study</span><button type="button" class="cu-lightbox-close" aria-label="Close visual preview">Close ×</button></div>' +
+      '<div class="cu-lightbox-stage" data-lb-stage></div>' +
+      '<p class="cu-lightbox-caption" data-lb-caption></p>';
+    document.body.appendChild(lb);
+
+    var lbTitle = lb.querySelector('[data-lb-title]');
+    var lbStage = lb.querySelector('[data-lb-stage]');
+    var lbCaption = lb.querySelector('[data-lb-caption]');
+    var lbClose = lb.querySelector('.cu-lightbox-close');
+
+    function closeLb() {
+      if (lb.open) lb.close();
+      lbStage.innerHTML = '';
+    }
+    lbClose.addEventListener('click', closeLb);
+    lb.addEventListener('click', function (e) {
+      if (e.target === lb) closeLb();
+    });
+
+    mediaFrames.forEach(function (frame) {
+      if (!frame.querySelector('.cu-media-zoom')) {
+        var tag = document.createElement('span');
+        tag.className = 'cu-media-zoom';
+        tag.setAttribute('aria-hidden', 'true');
+        tag.textContent = 'Inspect ↗';
+        frame.appendChild(tag);
+      }
+      frame.setAttribute('tabindex', '0');
+      frame.setAttribute('role', 'button');
+
+      function openFrame() {
+        var img = frame.querySelector('img');
+        var vid = frame.querySelector('video');
+        var card = frame.closest('article, .cu-cinema');
+        var heading = card && card.querySelector('h3');
+        var caption = (card && card.querySelector('.cu-caption p, .cu-cinema-body p')) || null;
+        lbTitle.textContent = heading ? heading.textContent : 'Visual study';
+        lbCaption.textContent = caption ? caption.textContent : ((img && img.alt) || '');
+        lbStage.innerHTML = '';
+
+        if (vid) {
+          var vClone = document.createElement('video');
+          vClone.controls = true;
+          vClone.loop = true;
+          vClone.muted = true;
+          vClone.playsInline = true;
+          vClone.autoplay = document.documentElement.dataset.motion !== 'paused';
+          if (vid.poster) vClone.poster = vid.poster;
+          vid.querySelectorAll('source').forEach(function (s) {
+            var ns = document.createElement('source');
+            ns.src = s.src;
+            ns.type = s.type;
+            vClone.appendChild(ns);
+          });
+          lbStage.appendChild(vClone);
+        } else if (img) {
+          var iClone = document.createElement('img');
+          iClone.src = img.currentSrc || img.src;
+          iClone.alt = img.alt || '';
+          lbStage.appendChild(iClone);
+        }
+        if (!lb.open) lb.showModal();
+      }
+
+      frame.addEventListener('click', openFrame);
+      frame.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openFrame();
+        }
+      });
+    });
+  }
 })();
+

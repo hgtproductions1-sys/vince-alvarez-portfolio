@@ -224,7 +224,7 @@ function buildFlatWordGeometry(word: string, startCharIndex: number) {
   return { geometry, extent };
 }
 
-export function HeroWordmark({ starWorld }: { starWorld: RefObject<THREE.Vector3> }) {
+export function HeroWordmark({ starWorld, software = false }: { starWorld: RefObject<THREE.Vector3>; software?: boolean }) {
   const { camera, size, gl, invalidate } = useThree();
   const meshes = useRef<[THREE.Mesh | null, THREE.Mesh | null]>([null, null]);
   const glowMeshes = useRef<[THREE.Mesh | null, THREE.Mesh | null]>([null, null]);
@@ -354,7 +354,7 @@ export function HeroWordmark({ starWorld }: { starWorld: RefObject<THREE.Vector3
     if (!frame || !(camera instanceof THREE.PerspectiveCamera)) return;
 
     const moving = !scrollStore.paused && !scrollStore.reduced;
-    const delta = Math.min(rawDelta, 0.05);
+    const delta = Math.min(rawDelta, software ? 0.14 : 0.05);
     if (moving) clock.current += delta;
 
     const portraitReady = document.documentElement.dataset.immersivePortrait === 'ready';
@@ -459,7 +459,7 @@ export function HeroWordmark({ starWorld }: { starWorld: RefObject<THREE.Vector3
       }
     }
 
-    if (moving && opacity > 0.002 && scrollStore.visible) invalidate();
+    if (!software && moving && opacity > 0.002 && scrollStore.visible) invalidate();
   });
 
   return <>

@@ -213,10 +213,11 @@
 @keyframes work-arrive { from { opacity: 0; transform: translateX(16px); } }
 @media (min-width: 1024px) and (min-height: 700px) {
   .immersive-portfolio .upgraded-work[data-work-mode="catalog"] .work-overview {
-    height: calc(100svh - 96px);
-    padding-bottom: 0;
+    height: auto;
+    min-height: 0;
+    padding-bottom: 32px;
   }
-  .work-catalog-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+  .work-catalog-scroll { flex: 1; min-height: 0; max-height: 74svh; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
 }
 @media (max-width: 1000px) { .work-catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 630px) {

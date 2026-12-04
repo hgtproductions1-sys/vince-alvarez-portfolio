@@ -37,9 +37,16 @@ const catalog: Record<string, {
 
 export function workDetails(project: Project) {
   const info = catalog[project.slug];
+  const thumbnail =
+    project.slug === 'fitness-vault'
+      ? '/images/fitness.webp'
+      : project.slug === 'the-faceless-prompts'
+        ? '/images/faceless-site-preview.webp'
+        : `/images/concept-previews/${project.slug}-1280.webp`;
   return {
     title: info?.title ?? project.title,
     poster: info?.poster ?? project.image,
+    thumbnail,
     detail: info?.detail ?? project.category,
     scope: info?.scope ?? project.description,
   };

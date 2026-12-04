@@ -218,7 +218,7 @@ function createShootingStars(compact: boolean) {
   return {
     group: holder,
     update(now: number, chapter: number, caseStudy: boolean) {
-      const enabled = !caseStudy && chapter <= 2 && now > .05;
+      const enabled = !caseStudy && chapter <= 5 && now > .05;
       for (let i = 0; i < items.length; i++) {
         const { slot, material, mesh } = items[i];
         if (!enabled) {
@@ -236,7 +236,7 @@ function createShootingStars(compact: boolean) {
         const shiftX = Math.cos(cycle * 1.732 + i) * 1.6;
         const shiftY = Math.sin(cycle * 2.399 + i) * 1.15;
         mesh.position.set(slot.start[0] + shiftX + slot.dir[0] * p, slot.start[1] + shiftY + slot.dir[1] * p, slot.start[2]);
-        material.uniforms.uAlpha.value = Math.sin(p * Math.PI) * (chapter === 1 ? .88 : .42);
+        material.uniforms.uAlpha.value = Math.sin(p * Math.PI) * (chapter === 1 ? .88 : .36);
         mesh.visible = true;
       }
     },

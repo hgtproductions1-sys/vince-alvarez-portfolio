@@ -2,6 +2,11 @@ const configurations = {
   hover: { frequencies: [1450], duration: .018, strength: .021, cutoff: 980 },
   click: { frequencies: [880, 1320], duration: .024, strength: .024, cutoff: 480 },
   transition: { frequencies: [590, 884], duration: .046, strength: .022, cutoff: 320 },
+  airlock: { frequencies: [310, 465], duration: .085, strength: .020, cutoff: 180 },
+  lock: { frequencies: [740, 1110], duration: .034, strength: .022, cutoff: 420 },
+  glide: { frequencies: [520, 780], duration: .052, strength: .018, cutoff: 280 },
+  reticle: { frequencies: [980, 1470], duration: .028, strength: .019, cutoff: 540 },
+  uplink: { frequencies: [440, 660, 880], duration: .11, strength: .024, cutoff: 240 },
 } as const;
 
 export type SpatialCue = keyof typeof configurations;

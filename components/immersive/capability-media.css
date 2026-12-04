@@ -1,5 +1,47 @@
+.immersive-portfolio .capability-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.immersive-portfolio .capability-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.capability-circuit-svg {
+  display: block;
+  width: min(100%, 340px);
+  height: 44px;
+  margin-top: 14px;
+  overflow: visible;
+}
+
+.capability-circuit-svg .circuit-rail {
+  fill: none;
+  stroke: #38bdf833;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.capability-circuit-svg .circuit-fill {
+  fill: none;
+  stroke: #7dd3fc;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px #38bdf899);
+}
+
+.capability-circuit-svg circle {
+  fill: #38bdf8;
+}
+
 .immersive-portfolio .capability-card.capability-card-media {
-  width: min(100%, 860px);
+  width: min(100%, 820px);
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -11,36 +53,67 @@
 .immersive-portfolio .capability-card-media::before,
 .immersive-portfolio .capability-card-media::after { content: none; }
 
-.capability-card-media .spatial-chassis__viewport { aspect-ratio: 2 / 1; }
+.capability-card-media .spatial-chassis__viewport { aspect-ratio: 16 / 9; }
 
 .immersive-portfolio .capability-media-copy {
+  display: grid;
+  gap: 6px;
+  padding: 10px 4px 2px;
+}
+
+.capability-media-header {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px 8px;
-  min-height: 34px;
-  padding: 8px 3px 0;
+  gap: 8px;
 }
 
 .immersive-portfolio .capability-media-copy .capability-media-category {
   margin: 0;
   color: #a6bed4;
-  font: 400 10px/1.4 var(--mono);
+  font: 400 10.5px/1.4 var(--mono);
+  letter-spacing: .04em;
 }
 
 .capability-media-category span { color: #75d0f0; }
 
-.immersive-portfolio .capability-media-copy .capability-tools {
-  gap: 4px;
+.capability-spec-coord {
+  display: inline-flex;
+  align-items: center;
+  font: 400 10px/1.4 var(--mono);
+  letter-spacing: .12em;
+  color: #82a2be;
+}
+
+.immersive-portfolio .capability-media-copy h3 {
   margin: 0;
+  font-size: clamp(19px, 1.8vw, 24px);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  color: #f8fafc;
+}
+
+.immersive-portfolio .capability-card-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #bfd0e2;
+  max-width: 58ch;
+}
+
+.immersive-portfolio .capability-media-copy .capability-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 2px 0;
   font-size: 10px;
 }
 
 .immersive-portfolio .capability-media-copy .capability-tools li {
-  padding: 4px 6px;
-  border: 1px solid #94a3b839;
+  padding: 3px 7px;
+  border: 1px solid #94a3b83d;
   border-radius: 4px;
+  background: #0d1826b0;
   box-shadow: inset 0 1px #ffffff14;
 }
 
@@ -48,45 +121,22 @@
 .capability-media-copy .capability-tools li::before { content: none; }
 .capability-tools a {
   display: block;
-  padding: 4px 6px;
+  padding: 3px 7px;
   border-radius: inherit;
 }
 .capability-tools a:hover { background: #78c8ed26; color: #ecfbff; }
 .capability-media-copy a:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }
 
 .immersive-portfolio .capability-media-copy .capability-note {
-  margin: 0;
-  padding: 0;
-  border: 0;
+  margin: 2px 0 0;
+  padding: 6px 0 0;
+  border-top: 1px solid #ffffff12;
   color: #c1cddd;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.45;
 }
 .capability-note a { display: inline-flex; align-items: center; gap: 4px; color: #b1e9ff; }
 .capability-note a:hover { text-decoration: underline; }
-.capability-spec-coord { display: none; }
-
-@media (min-width: 768px) {
-  .immersive-portfolio .capability-media-copy .capability-tools,
-  .immersive-portfolio .capability-media-copy .capability-note:not(:has(a)) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
-  }
-  .capability-spec-coord {
-    display: inline-flex;
-    align-items: center;
-    font: 400 10px/1.4 var(--mono);
-    letter-spacing: .12em;
-    color: #82a2be;
-  }
-}
 
 .capability-gif-section .corridor-navigation { position: relative; }
 .capability-journey-progress { display: none; }
@@ -108,8 +158,97 @@
 }
 
 @media (min-width: 1024px) and (min-height: 700px) {
-  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced=true] .capability-card-media {
-    width: min(100%, 860px, calc((100cqh - 83px) * 2));
+  .immersive-portfolio .immersive-dom .immersive-capabilities {
+    padding-block: 68px 20px;
+    padding-inline: clamp(72px, 6.2vw, 112px) clamp(84px, 6.8vw, 124px);
+  }
+  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced="true"] .capability-pin {
+    height: calc(100svh - 84px);
+    min-height: 0;
+  }
+  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced="true"] .capability-pin > .wrap {
+    max-width: 1380px;
+    margin-inline: auto;
+  }
+  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced="true"] .capability-split {
+    display: grid;
+    grid-template-columns: minmax(300px, .43fr) minmax(0, .57fr);
+    gap: clamp(24px, 3.2vw, 52px);
+    align-items: center;
+    height: 100%;
+    width: 100%;
+  }
+  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced="true"] .capability-hud {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+  }
+  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced="true"] .immersive-act-heading {
+    display: block;
+    margin: 0;
+  }
+  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced="true"] .immersive-act-heading > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced="true"] .immersive-act-heading h2 {
+    font-size: clamp(30px, min(2.95vw, 4.6svh), 44px);
+    line-height: 1.04;
+    margin-bottom: 10px;
+  }
+  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced="true"] .immersive-act-heading p {
+    font-size: 13px;
+    line-height: 1.65;
+    max-width: 42ch;
+    margin: 0;
+  }
+  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced="true"] .corridor-navigation {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    margin-top: 4px;
+    border-top: 0;
+  }
+  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced="true"] .corridor-navigation a {
+    flex: none;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #ffffff16;
+    border-radius: 5px;
+    background: #091320b0;
+  }
+  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced="true"] .corridor-navigation a[aria-current="step"] {
+    border-color: #38bdf8a0;
+    background: linear-gradient(90deg, #0c263be6, #091524c8);
+    color: #f8fafc;
+  }
+  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced="true"] .capability-corridor {
+    position: relative;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    flex: none;
+    perspective: 1350px;
+    transform-style: preserve-3d;
+  }
+  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced="true"] .capability-card.capability-card-media {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: min(100%, 680px);
+    max-height: 100%;
+    height: max-content;
+  }
+  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced="true"] .capability-card-media .spatial-chassis__viewport {
+    aspect-ratio: 16 / 9;
+    max-height: min(33svh, 285px);
+    width: 100%;
+  }
+  .immersive-portfolio .immersive-dom .immersive-capabilities[data-corridor-enhanced="true"] [data-capability-slide]:not([data-architecture-active="true"]) {
+    pointer-events: none !important;
   }
 }
 

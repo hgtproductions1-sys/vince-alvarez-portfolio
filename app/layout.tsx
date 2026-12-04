@@ -25,10 +25,10 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: { default: 'Vince Alvarez â€” Studio-grade websites', template: '%s â€” Vince Alvarez' },
+  title: { default: 'Vince Alvarez — Studio-grade websites', template: '%s — Vince Alvarez' },
   description: 'Custom websites for small businesses, creators, and agents. Explore the work of Vince Elijah Alvarez, an independent website designer based in the Philippines.',
   alternates: { canonical: '/' },
-  openGraph: { type: 'website', locale: 'en_US', siteName: 'Vince Alvarez', title: 'Vince Alvarez â€” Studio-grade websites', description: 'Studio-grade design, motion, and interactive 3D with independent pricing.', images: [{ url: '/generated/optimized/og-vince-alvarez-scifi.png', width: 1200, height: 630, alt: 'Vince Alvarez. Studio-grade sci-fi websites. Independent pricing.' }] },
+  openGraph: { type: 'website', locale: 'en_US', siteName: 'Vince Alvarez', title: 'Vince Alvarez — Studio-grade websites', description: 'Studio-grade design, motion, and interactive 3D with independent pricing.', images: [{ url: '/generated/optimized/og-vince-alvarez-scifi.png', width: 1200, height: 630, alt: 'Vince Alvarez. Studio-grade sci-fi websites. Independent pricing.' }] },
   twitter: { card: 'summary_large_image' },
   manifest: '/manifest.webmanifest',
   icons: { icon: [{ url: '/icon.svg', type: 'image/svg+xml', sizes: 'any' }, { url: '/favicon.ico', sizes: '16x16 32x32 48x48' }], apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }] },

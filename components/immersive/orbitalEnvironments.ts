@@ -43,13 +43,38 @@ const shaftFragmentShader = [
   'varying vec3 vViewDir;',
   'void main() {',
   '  float across = 1.0 - smoothstep(0.0, 0.5, abs(vUv.x - 0.5));',
-  '  across = pow(across, 1.85);',
+  '  across = pow(across, 1.75);',
   '  float along = smoothstep(0.0, 0.22, vUv.y) * (1.0 - smoothstep(0.32, 1.0, vUv.y));',
   '  float facing = smoothstep(0.08, 0.55, abs(dot(normalize(vNormalView), normalize(vViewDir))));',
-  '  float shimmer = 0.92 + 0.08 * sin(uTime * 0.9 + vUv.y * 5.0);',
-  '  float alpha = across * along * facing * uIntensity * shimmer;',
+  '  float caustic = 0.82 + 0.18 * sin(uTime * 1.15 + vUv.y * 9.0 + vUv.x * 6.0);',
+  '  float dustBands = 0.86 + 0.14 * cos(uTime * 0.65 - vUv.y * 14.0);',
+  '  float alpha = across * along * facing * uIntensity * caustic * dustBands;',
   '  if (alpha < 0.002) discard;',
   '  gl_FragColor = vec4(uColor * alpha, alpha);',
+  '}',
+].join('\n');
+
+const beaconVertexShader = [
+  'varying vec2 vUv;',
+  'void main() {',
+  '  vUv = uv;',
+  '  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);',
+  '}',
+].join('\n');
+
+const beaconFragmentShader = [
+  'uniform vec3 uColor;',
+  'uniform float uTime;',
+  'uniform float uPhase;',
+  'varying vec2 vUv;',
+  'void main() {',
+  '  vec2 d = (vUv - 0.5) * 2.0;',
+  '  float core = exp(-dot(d * vec2(1.4, 2.2), d * vec2(1.4, 2.2)) * 11.0);',
+  '  float streak = exp(-abs(d.y) * 9.5) * (1.0 - smoothstep(0.1, 1.0, abs(d.x)));',
+  '  float pulse = 0.62 + 0.38 * sin(uTime * 2.2 + uPhase);',
+  '  float alpha = clamp((core * 0.9 + streak * 0.42) * pulse, 0.0, 1.0);',
+  '  if (alpha < 0.003) discard;',
+  '  gl_FragColor = vec4((uColor * streak * 0.9 + vec3(0.92, 0.98, 1.0) * core) * alpha, alpha);',
   '}',
 ].join('\n');
 
@@ -76,12 +101,19 @@ function disposeGeometry(root: THREE.Object3D) {
   textures.forEach(item => item.dispose());
 }
 
+function stationAccentColor(station: Station) {
+  if (station === '03_orbital_gallery_chamber') return '#818cf8';
+  if (station === '04_telemetry_bridge_bay') return '#f59e0b';
+  if (station === '05_uplink_observation_deck') return '#34d399';
+  return '#38bdf8';
+}
+
 function createStationLightShafts(station: Station, compact: boolean) {
   const holder = new THREE.Group();
   holder.name = 'Volumetric light shafts';
   const warm = station === '04_telemetry_bridge_bay';
-  const color = new THREE.Color(warm ? '#f59e0b' : '#38bdf8');
-  const baseIntensity = compact ? .052 : warm ? .086 : .094;
+  const color = new THREE.Color(stationAccentColor(station));
+  const baseIntensity = compact ? .068 : warm ? .122 : .134;
   const uniforms = {
     uColor: { value: color },
     uIntensity: { value: baseIntensity },
@@ -103,7 +135,7 @@ function createStationLightShafts(station: Station, compact: boolean) {
     : [
         { pos: [-2.1, 2.8, -6.4], rot: [.18, .38, -.28], scale: 1 },
         { pos: [-2.1, 2.8, -6.4], rot: [.18, -.42, -.28], scale: .92 },
-        { pos: [2.35, 2.5, -11.8], rot: [.14, -.32, .24], scale: .86 },
+        { pos: [2.35, 2.5, -11.8], rot: [.14, -.32, .24], scale: .88 },
       ];
   for (const spec of placements) {
     const beam = new THREE.Mesh(planeGeo, shader);
@@ -125,6 +157,56 @@ function createStationLightShafts(station: Station, compact: boolean) {
       holder.removeFromParent();
       planeGeo.dispose();
       shader.dispose();
+    },
+  };
+}
+
+function createAnamorphicBeacons(station: Station, compact: boolean) {
+  const holder = new THREE.Group();
+  holder.name = 'Anamorphic docking beacons';
+  const color = new THREE.Color(stationAccentColor(station));
+  const geo = new THREE.PlaneGeometry(1.55, .28);
+  const specs: { pos: XYZ; phase: number; scale: number }[] = compact
+    ? [{ pos: [2.1, 1.25, -8.5], phase: 0, scale: .75 }]
+    : [
+        { pos: [-2.85, 1.48, -7.6], phase: .2, scale: .86 },
+        { pos: [2.95, 1.32, -9.8], phase: 2.1, scale: 1.02 },
+        { pos: [0.65, -1.18, -11.4], phase: 4.0, scale: .82 },
+      ];
+  const entries = specs.map(spec => {
+    const uniforms = {
+      uColor: { value: color },
+      uTime: { value: 0 },
+      uPhase: { value: spec.phase },
+    };
+    const mat = new THREE.ShaderMaterial({
+      vertexShader: beaconVertexShader,
+      fragmentShader: beaconFragmentShader,
+      uniforms,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      toneMapped: false,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(...spec.pos);
+    mesh.scale.setScalar(spec.scale);
+    mesh.renderOrder = -1;
+    holder.add(mesh);
+    return { uniforms, mat };
+  });
+  let clock = 0;
+  return {
+    group: holder,
+    update(delta: number) {
+      clock += delta;
+      for (const entry of entries) entry.uniforms.uTime.value = clock;
+    },
+    dispose() {
+      holder.removeFromParent();
+      geo.dispose();
+      for (const entry of entries) entry.mat.dispose();
     },
   };
 }
@@ -218,10 +300,10 @@ function orbital(group: THREE.Group, compact: boolean, highMaps: boolean, loader
     transport.scale.setScalar(.46);
     installModel(group, transport, 'orbit-transport', invalidate);
   }
-  const relayDrone = compact ? null : body(group, 'Orbital relay drone', [-8.6, 2.35, -14.5]);
+  const relayDrone = compact ? null : body(group, 'Orbital relay drone', [-9.8, 3.8, -16]);
   let droneClock = 0;
   if (relayDrone) {
-    relayDrone.scale.setScalar(.58);
+    relayDrone.scale.setScalar(.54);
     relayDrone.rotation.set(.18, .54, -.12);
     new GLTFLoader().load('/3d/scifi/orbital-relay-drone.gltf', ({ scene }) => {
       if (!activeWorlds.has(group)) {
@@ -232,8 +314,8 @@ function orbital(group: THREE.Group, compact: boolean, highMaps: boolean, loader
         if (!(object instanceof THREE.Mesh)) return;
         for (const mat of Array.isArray(object.material) ? object.material : [object.material]) {
           if (mat instanceof THREE.MeshStandardMaterial) {
-            mat.emissiveIntensity = 1.35;
-            mat.envMapIntensity = .85;
+            mat.emissiveIntensity = 1.45;
+            mat.envMapIntensity = .95;
           }
         }
       });
@@ -245,14 +327,14 @@ function orbital(group: THREE.Group, compact: boolean, highMaps: boolean, loader
     earth.update(progress, delta, controls.camera);
     rocks.forEach((rock, index) => { rock.rotation.z = index * -1.8 + progress * .36; });
     if (transport) {
-      transport.visible = progress > .12;
+      transport.visible = progress > .08;
       transport.position.x = 10.5 - progress * 5.7;
       transport.position.y = 2.75 + progress * .75;
     }
     if (relayDrone) {
       droneClock += delta;
-      relayDrone.position.x = -8.6 + progress * 2.4;
-      relayDrone.position.y = 2.35 - progress * .35 + Math.sin(droneClock * .75) * .14;
+      relayDrone.position.x = -9.8 + progress * 2.6;
+      relayDrone.position.y = 3.8 - progress * .45 + Math.sin(droneClock * .75) * .14;
       relayDrone.rotation.y = .54 + droneClock * .22 + progress * .45;
       relayDrone.rotation.z = -.12 + Math.cos(droneClock * .52) * .06;
     }
@@ -261,18 +343,34 @@ function orbital(group: THREE.Group, compact: boolean, highMaps: boolean, loader
 }
 
 function createStationHoloRings(station: Station, compact: boolean) {
-  if (compact || (station !== '04_telemetry_bridge_bay' && station !== '05_uplink_observation_deck')) {
-    return null;
-  }
+  if (compact) return null;
   const holder = new THREE.Group();
   holder.name = 'Station holographic gyro';
-  holder.position.set(station === '05_uplink_observation_deck' ? -.8 : 1.15, .55, -8.5);
-  const outerGeo = new THREE.TorusGeometry(2.35, .016, 6, 72);
-  const innerGeo = new THREE.TorusGeometry(1.55, .012, 6, 56);
+  const offsetX = station === '02_systems_bulkhead_corridor'
+    ? 1.15
+    : station === '03_orbital_gallery_chamber'
+      ? -.95
+      : station === '04_telemetry_bridge_bay'
+        ? 1.15
+        : -.8;
+  holder.position.set(offsetX, .52, -8.8);
+  const accent = stationAccentColor(station);
+  const outerGeo = new THREE.TorusGeometry(2.4, .016, 6, 72);
+  const midGeo = new THREE.TorusGeometry(1.95, .011, 6, 64);
+  const innerGeo = new THREE.TorusGeometry(1.5, .012, 6, 56);
+  const tickGeo = new THREE.BoxGeometry(.025, .12, .02);
   const outerMat = new THREE.MeshBasicMaterial({
-    color: station === '05_uplink_observation_deck' ? '#38bdf8' : '#f59e0b',
+    color: accent,
     transparent: true,
-    opacity: .22,
+    opacity: .24,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    toneMapped: false,
+  });
+  const midMat = new THREE.MeshBasicMaterial({
+    color: '#bae6fd',
+    transparent: true,
+    opacity: .18,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
     toneMapped: false,
@@ -280,31 +378,86 @@ function createStationHoloRings(station: Station, compact: boolean) {
   const innerMat = new THREE.MeshBasicMaterial({
     color: '#7dd3fc',
     transparent: true,
-    opacity: .26,
+    opacity: .28,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
     toneMapped: false,
   });
   const outer = new THREE.Mesh(outerGeo, outerMat);
   outer.rotation.set(.92, -.35, 0);
+  const mid = new THREE.Mesh(midGeo, midMat);
+  mid.rotation.set(.38, .62, .22);
   const inner = new THREE.Mesh(innerGeo, innerMat);
   inner.rotation.set(-.64, .48, 0);
-  holder.add(outer, inner);
+  const tickMarks = new THREE.InstancedMesh(tickGeo, midMat, 24);
+  const pose = new THREE.Object3D();
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2;
+    pose.position.set(Math.cos(a) * 2.48, Math.sin(a) * 2.48, 0);
+    pose.rotation.z = a - Math.PI / 2;
+    pose.scale.y = i % 6 === 0 ? 1.5 : .65;
+    pose.updateMatrix();
+    tickMarks.setMatrixAt(i, pose.matrix);
+  }
+  outer.add(tickMarks);
+  holder.add(outer, mid, inner);
   let clock = 0;
   return {
     group: holder,
     update(progress: number, delta: number) {
       clock += delta;
       outer.rotation.z = clock * .16 + progress * Math.PI * .75;
+      mid.rotation.y = .62 + clock * .21 - progress * Math.PI * .5;
       inner.rotation.z = -clock * .24 - progress * Math.PI;
       inner.rotation.x = -.64 + Math.sin(clock * .45) * .12;
     },
     dispose() {
       holder.removeFromParent();
       outerGeo.dispose();
+      midGeo.dispose();
       innerGeo.dispose();
+      tickGeo.dispose();
       outerMat.dispose();
+      midMat.dispose();
       innerMat.dispose();
+    },
+  };
+}
+
+function createStationTraffic(world: THREE.Group, station: Station, compact: boolean, invalidate: () => void) {
+  if (compact || station === '04_telemetry_bridge_bay') return null;
+  const craft = body(world, 'Exterior bay orbital silhouette', [3.6, .65, -18.5]);
+  craft.scale.setScalar(.36);
+  craft.rotation.set(.12, -.48, .08);
+  const modelUrl = station === '03_orbital_gallery_chamber' ? '/world/blender/orbit-station.glb' : '/3d/scifi/orbital-relay-drone.gltf';
+  new GLTFLoader().load(modelUrl, ({ scene }) => {
+    if (!activeWorlds.has(world)) {
+      disposeGeometry(scene);
+      return;
+    }
+    scene.traverse(object => {
+      if (!(object instanceof THREE.Mesh)) return;
+      for (const mat of Array.isArray(object.material) ? object.material : [object.material]) {
+        if (mat instanceof THREE.MeshStandardMaterial) {
+          mat.emissiveIntensity = 1.4;
+          mat.envMapIntensity = .95;
+        }
+      }
+    });
+    craft.add(scene);
+    invalidate();
+  }, undefined, () => {});
+  let clock = 0;
+  return {
+    update(progress: number, delta: number) {
+      clock += delta;
+      craft.position.x = 3.8 - progress * 4.4 + Math.sin(clock * .32) * .25;
+      craft.position.y = .62 + Math.cos(clock * .48) * .16;
+      craft.rotation.y = -.48 + clock * .18 + progress * .35;
+    },
+    dispose() {
+      craft.removeFromParent();
+      disposeGeometry(craft);
     },
   };
 }
@@ -314,17 +467,16 @@ export function makeOrbitalEnvironment(station: Station, hero: boolean, compact:
   group.name = 'Orbital studio / ' + station;
   if (hero) {
     activeWorlds.add(group);
-    const earth = createOrbitalEarth(group, loader, compact, highMaps, invalidate);
+    const orbit = orbital(group, compact, highMaps, loader, invalidate);
     return {
       group,
-      update: (progress, _selection, delta, controls) => {
-        earth.update(progress, delta, controls.camera);
-      },
-      resources: () => ({ station: 'ready', earth: earth.status() }),
-      status: () => earth.status(),
+      update: orbit.update,
+      resources: () => ({ station: 'ready', earth: orbit.status() }),
+      status: () => orbit.status(),
       dispose() {
         activeWorlds.delete(group);
-        earth.dispose();
+        orbit.disposeAssets();
+        disposeGeometry(group);
         group.removeFromParent();
       },
     };
@@ -334,13 +486,18 @@ export function makeOrbitalEnvironment(station: Station, hero: boolean, compact:
   group.add(module.group);
   const lightShafts = createStationLightShafts(station, compact);
   group.add(lightShafts.group);
+  const beacons = createAnamorphicBeacons(station, compact);
+  group.add(beacons.group);
   const holoRings = createStationHoloRings(station, compact);
   if (holoRings) group.add(holoRings.group);
+  const traffic = createStationTraffic(group, station, compact, invalidate);
   return {
     group,
     update: (progress, _selection, delta) => {
       lightShafts.update(progress, delta);
+      beacons.update(delta);
       holoRings?.update(progress, delta);
+      traffic?.update(progress, delta);
     },
     resources: () => ({ station: module.state }),
     status: () => module.state,
@@ -348,7 +505,9 @@ export function makeOrbitalEnvironment(station: Station, hero: boolean, compact:
       activeWorlds.delete(group);
       module.group.removeFromParent();
       lightShafts.dispose();
+      beacons.dispose();
       holoRings?.dispose();
+      traffic?.dispose();
       group.removeFromParent();
     },
   };

@@ -14,8 +14,28 @@
   <link rel="stylesheet" href="/assets/concept-upgrades.css">
   <style id="cipher-polish">
     .hero {
-      padding-top: clamp(20px, 3vh, 44px) !important;
-      padding-bottom: clamp(16px, 2.5vh, 32px) !important;
+      padding-top: clamp(14px, 2.2vh, 30px) !important;
+      padding-bottom: clamp(14px, 2vh, 24px) !important;
+      align-items: center !important;
+    }
+    .network-console .network-drawing {
+      max-height: clamp(270px, 41vh, 372px) !important;
+      width: 100% !important;
+    }
+    .network-console .telemetry {
+      padding: 12px 18px !important;
+    }
+    .packet-link {
+      stroke-dasharray: 12 14 !important;
+      animation: packet-flow 2.8s linear infinite !important;
+    }
+    @keyframes packet-flow {
+      from { stroke-dashoffset: 52; }
+      to { stroke-dashoffset: 0; }
+    }
+    html[data-motion="paused"] .packet-link,
+    html[data-motion="paused"] .core-ring {
+      animation: none !important;
     }
     .availability {
       color: #94a3b8 !important;
@@ -127,6 +147,21 @@
           <h2 id="cu-cipher-title" class="cu-title">Physical custody meets live topology.</h2>
         </div>
         <p class="cu-lead">From isolated operations rooms to HSM key vaults, inspect how boundary controls align across every layer of a resilient stack.</p>
+      </div>
+      <div class="cu-cinema">
+        <div class="cu-cinema-media">
+          <video data-cu-loop autoplay muted loop playsinline preload="metadata" poster="/images/concept-upgrades/cipher-grid-topo-hero.webp" aria-label="Dark obsidian isometric cybersecurity network topology with cyan fiber-optic radar sweep">
+            <source src="/video/concepts/cipher-grid-topo-loop.mp4" type="video/mp4">
+            <source src="/video/concepts/cipher-grid-topo-loop.webm" type="video/webm">
+          </video>
+          <span class="cu-cinema-badge"><span class="cu-cinema-dot"></span>LIVE TOPOLOGY SWEEP</span>
+        </div>
+        <div class="cu-cinema-body">
+          <p class="cu-kicker">Boundary Scan // Active</p>
+          <h3>Isometric Zero-Trust Mesh</h3>
+          <p>Continuous telemetry sweep across isolated edge gateways, role-scoped core nodes, and hardware HSM custody zones. Click to inspect full-size.</p>
+          <a href="#response" class="cu-action">Run incident response drill ↑</a>
+        </div>
       </div>
       <div class="cu-grid">
         <article class="cu-card"><figure class="cu-figure"><div class="cu-media"><img src="/images/concept-upgrades/cipher-grid-soc.webp" alt="Dark obsidian cybersecurity operations briefing room with smoked glass tactical table displaying cyan vectors" width="1440" height="960" loading="lazy" decoding="async"></div><figcaption class="cu-caption"><div class="cu-caption-meta"><span>LAYER A.01–A.02</span><span>OPERATIONS</span></div><h3>Tactical Response Room</h3><p>Clean network visualization tables designed for calm cross-team triage under pressure.</p></figcaption></figure></article>

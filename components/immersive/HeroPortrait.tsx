@@ -12,7 +12,7 @@ import { scrollStore, subscribeScrollStore } from '@/lib/scrollStore';
 import { createBustMaterials, readBustGeometry } from '@/lib/shoulder-bust';
 import { failHeroPreparation, markHeroStage } from '@/lib/useHeroReadinessStore';
 
-type Props = { anchorSelector: string; active: boolean; onReady: () => void; starWorld: RefObject<THREE.Vector3> };
+type Props = { anchorSelector: string; active: boolean; software?: boolean; onReady: () => void; starWorld: RefObject<THREE.Vector3> };
 type StageInput = PortraitStarPointer & { movedAt: number; bursts: ReturnType<typeof createPortraitBursts>; burstIndex: number };
 
 const haloVertex = /* glsl */ `
@@ -39,7 +39,7 @@ function portraitZoom(width: number, height: number, bounds: THREE.Box3) {
   return Math.min(height / (bounds.max.y - bounds.min.y), width / (bounds.max.x - bounds.min.x));
 }
 
-function PortraitAsset({ geometry, anchorSelector, active, onReady, starWorld }: Props & { geometry: THREE.BufferGeometry }) {
+function PortraitAsset({ geometry, anchorSelector, active, software = false, onReady, starWorld }: Props & { geometry: THREE.BufferGeometry }) {
   const { camera, size, gl, invalidate } = useThree();
   const group = useRef<THREE.Group>(null);
   const starVisual = useRef<PortraitStarHandle>(null);
@@ -142,7 +142,7 @@ function PortraitAsset({ geometry, anchorSelector, active, onReady, starWorld }:
 
   useFrame((_, rawDelta) => {
     if (!group.current || !anchor.current || !(camera instanceof THREE.PerspectiveCamera)) return;
-    const delta = Math.min(rawDelta, .05), moving = active && !scrollStore.paused && !scrollStore.reduced;
+    const delta = Math.min(rawDelta, software ? .14 : .05), moving = active && !scrollStore.paused && !scrollStore.reduced;
     const box = rect.current;
     const liveTop = box.pageTop - window.scrollY;
     const inView = liveTop + box.height > 0 && liveTop < size.height;
@@ -232,7 +232,7 @@ function PortraitAsset({ geometry, anchorSelector, active, onReady, starWorld }:
     haloUniforms.uOpacity.value = opacity;
     uniforms.uFrameBottom.value = Math.max(0, size.height - stageBottom) * gl.getPixelRatio();
     starVisual.current?.update(guide, opacity, gl.getPixelRatio());
-    if (moving && scrollStore.visible) invalidate();
+    if (!software && moving && scrollStore.visible) invalidate();
   });
 
   return <group ref={group}>

@@ -1,6 +1,6 @@
 'use client';
 
-import { AppWindow, ArrowLeft, ArrowRight, ArrowUpRight, Blocks, Check, ChevronDown, CircleEllipsis, Copy, Layers, Plus, Radar, Settings2, Sparkles, X } from 'lucide-react';
+import { AppWindow, ArrowLeft, ArrowRight, ArrowUpRight, Blocks, Check, ChevronDown, CircleEllipsis, Copy, Layers, Loader2, Plus, Radar, Send, Settings2, Sparkles, X } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type MouseEvent } from 'react';
 import { conceptLabel, conceptLabels, portfolio, serviceChoices } from '@/lib/content';
 import { WORK_REFERENCE_EVENT, workDetails } from '@/lib/work-catalog';
@@ -73,6 +73,9 @@ export function ProjectSurvey() {
   const [answers, setAnswers] = useState(initialAnswers);
   const [ready, setReady] = useState(false);
   const [review, setReview] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [companyFax, setCompanyFax] = useState('');
   const [status, setStatus] = useState('');
   const [showCopyField, setShowCopyField] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -101,6 +104,8 @@ export function ProjectSurvey() {
       setAnswers(previous => ({ ...previous, service }));
       setStep(1);
       setReview(false);
+      setSending(false);
+      setSent(false);
       setShowCopyField(false);
       setStatus(`${service} selected.`);
     }
@@ -111,6 +116,8 @@ export function ProjectSurvey() {
       appliedSearch = location.search;
       setAnswers(previous => ({ ...previous, reference }));
       setReview(false);
+      setSending(false);
+      setSent(false);
       setShowCopyField(false);
     }
 
@@ -167,6 +174,8 @@ export function ProjectSurvey() {
     focusHeading.current = true;
     setStep(next);
     setReview(showReview);
+    setSending(false);
+    setSent(false);
     setShowCopyField(false);
     setStatus('');
   }
@@ -241,6 +250,33 @@ export function ProjectSurvey() {
   const encodedDraft = new URLSearchParams({ subject, body: body.replace(/\r?\n/g, '\r\n') }).toString().replace(/\+/g, '%20');
   const brief = `To: ${recipient}\nSubject: ${subject}\n\n${body}`;
 
+  async function sendBriefDirectly() {
+    if (sending || sent) return;
+    setSending(true);
+    setStatus('Sending project brief…');
+    try {
+      const response = await fetch('/api/contact/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...answers, editable, companyFax }),
+      });
+      const data = (await response.json().catch(() => null)) as { ok?: boolean; message?: string } | null;
+      if (response.ok && data?.ok) {
+        setSent(true);
+        setStatus(`Project brief sent directly to ${recipient}. Vince will reply within 24 hours.`);
+      } else {
+        setStatus(
+          data?.message ||
+            'Direct email routing is finishing setup — click "Open email draft" or copy your brief below to send immediately.',
+        );
+      }
+    } catch {
+      setStatus('Connection error while sending — click "Open email draft" or copy your brief below.');
+    } finally {
+      setSending(false);
+    }
+  }
+
   async function copyBrief() {
     try {
       await navigator.clipboard.writeText(brief);
@@ -273,11 +309,11 @@ export function ProjectSurvey() {
       <div className="interview-filament" data-progress={step} aria-hidden="true"><span /></div>
 
       <div className="interview-body" data-interview-step={step} key={`${step}-${review}`}>
-        <h3 ref={heading} id="project-survey-heading" tabIndex={-1}>{review ? 'Brief ready.' : stages[step - 1].question}</h3>
+        <h3 ref={heading} id="project-survey-heading" tabIndex={-1}>{review ? (sent ? 'Brief transmitted.' : 'Brief ready.') : stages[step - 1].question}</h3>
         {step === 1 && <fieldset className="interview-services" aria-labelledby="project-survey-heading">
           {serviceChoices.map((service, index) => {
             const { Icon, hint } = serviceDetails[service];
-            return <label key={service} className="interview-service" onMouseMove={moveRim}>
+            return <label key={service} className="interview-service" onMouseMove={moveRim} onClick={() => chooseService(service)}>
               <input name="service" type="radio" value={service} required checked={answers.service === service}
                 aria-keyshortcuts={String(index + 1)} onChange={() => chooseService(service)} />
               <Icon className="interview-service-icon" size={20} aria-hidden="true" />
@@ -326,6 +362,8 @@ export function ProjectSurvey() {
               <textarea id="contact-message" ref={messageField} name="message" rows={3} data-lenis-prevent required maxLength={900}
                 value={answers.message} onChange={event => { event.currentTarget.setCustomValidity(''); update('message', event.currentTarget.value); }} />
             </label>
+            <input className="interview-honeypot" type="text" name="company_fax" tabIndex={-1} autoComplete="off" aria-hidden="true"
+              value={companyFax} onChange={event => setCompanyFax(event.currentTarget.value)} />
           </div>
           <div className="interview-chips interview-prompts" aria-label="Project brief starters">
             {starterPrompts.map(({ label, text }) => <button className="interview-chip" type="button" key={label} onClick={() => addPrompt(text)}><Plus size={14} aria-hidden="true" />{label}</button>)}
@@ -342,7 +380,7 @@ export function ProjectSurvey() {
         </>}
 
         {review && <div className="project-survey-review interview-receipt">
-          <p>Review your brief, then send it from your email app.</p>
+          <p>{sent ? `Your brief has been delivered to ${recipient}.` : 'Review your brief, then send it directly or open it in your email app.'}</p>
           <dl>{rows.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
           <label className="project-survey-field" htmlFor={showCopyField ? 'survey-copy-brief' : 'contact-review-goals'}>
             {showCopyField ? 'Brief to copy' : 'Project goals'}
@@ -362,12 +400,15 @@ export function ProjectSurvey() {
         {!review ? <button type="submit" className="project-survey-primary" disabled={!ready || (step === 1 && !answers.service) || (step === 2 && !answers.timing)}>
           {step === 1 ? 'Continue to scope' : step === 2 ? 'Continue to brief' : 'Review project brief'} <ArrowRight size={17} aria-hidden="true" />
         </button> : <div className="project-survey-draft-actions">
-          <a className="project-survey-primary" href={`mailto:${recipient}?${encodedDraft}`} onClick={() => setStatus('If your email app doesn’t open, copy the brief and paste it into a new message.')}>Open email draft <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <button type="button" className="project-survey-primary" data-sent={sent ? 'true' : undefined} disabled={sending || sent} onClick={sendBriefDirectly}>
+            {sending ? <><Loader2 size={16} className="interview-spin" aria-hidden="true" /> Sending brief…</> : sent ? <><Check size={16} aria-hidden="true" /> Brief sent</> : <>Send project brief <Send size={16} aria-hidden="true" /></>}
+          </button>
+          <a href={`mailto:${recipient}?${encodedDraft}`} onClick={() => setStatus('If your email app doesn’t open, copy the brief and paste it into a new message.')}>Open email draft <ArrowUpRight size={16} aria-hidden="true" /></a>
           <button type="button" className="project-survey-copy" onClick={copyBrief}><Copy size={16} aria-hidden="true" /> Copy project brief</button>
-          <button type="button" className="interview-reset" onClick={() => { setAnswers(initialAnswers); goTo(1); }}>Start another brief</button>
+          <button type="button" className="interview-reset" onClick={() => { setAnswers(initialAnswers); setCompanyFax(''); goTo(1); }}>Start another brief</button>
         </div>}
       </div>
-      <p className="project-survey-status" role="status">{status || (!review && reference ? `Reference direction · ${reference}` : '')}</p>
+      <p className="project-survey-status" role="status" data-sent={sent ? 'true' : undefined}>{status || (!review && reference ? `Reference direction · ${reference}` : '')}</p>
     </form>
   );
 }

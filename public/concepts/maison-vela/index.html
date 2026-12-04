@@ -21,6 +21,9 @@
       padding-top: clamp(24px, 4vh, 48px) !important;
       padding-bottom: clamp(20px, 3vh, 36px) !important;
     }
+    .vela-hero h1 {
+      text-shadow: 0 12px 44px rgba(10, 10, 14, 0.78), 0 2px 12px rgba(10, 10, 14, 0.55) !important;
+    }
     .hero-edition {
       color: #d2d1cd !important;
       font-weight: 400 !important;
@@ -47,8 +50,28 @@
       transform: translateX(3px) !important;
     }
     .hero-object {
+      overflow: visible !important;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7) !important;
       transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .hero-object::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(16, 16, 18, 0.24) 0%, rgba(16, 16, 18, 0.04) 45%, rgba(16, 16, 18, 0.46) 100%);
+    }
+    .hero-object img {
+      object-position: center 44% !important;
+    }
+    .hero-object figcaption {
+      right: -24px !important;
+      top: 10% !important;
+      transform: none !important;
+      z-index: 5 !important;
+      color: #d2d1cd !important;
+      letter-spacing: 0.14em !important;
+      white-space: nowrap !important;
     }
     .hero-object:hover {
       transform: translateY(-4px) scale(1.01) !important;
@@ -61,16 +84,27 @@
       transform: translateX(4px) !important;
     }
     .appointment-submit, .piece-appointment {
-      background: linear-gradient(135deg, rgba(210, 209, 205, 0.15), rgba(36, 36, 37, 0.9)) !important;
-      border: 1px solid rgba(210, 209, 205, 0.4) !important;
-      color: #ffffff !important;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
+      background: linear-gradient(135deg, #2b2b30, #121215) !important;
+      border: 1px solid rgba(239, 238, 235, 0.52) !important;
+      color: #f6f5f0 !important;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.48) !important;
       transition: all 0.25s ease !important;
     }
     .appointment-submit:hover, .piece-appointment:hover {
+      background: linear-gradient(135deg, #36363c, #18181c) !important;
       transform: translateY(-2px) !important;
       border-color: #ffffff !important;
+      color: #ffffff !important;
       box-shadow: 0 10px 30px rgba(210, 209, 205, 0.2) !important;
+    }
+    @media (max-width: 768px) {
+      .hero-object {
+        left: 10% !important;
+        width: 80% !important;
+      }
+      .hero-object img {
+        object-position: center 42% !important;
+      }
     }
   </style>
 </head>
@@ -97,7 +131,7 @@
   <main id="main">
     <section class="vela-hero" aria-labelledby="hero-title">
       <h1 id="hero-title"><span>Maison</span><span>Vela</span></h1>
-      <figure class="hero-object" data-tilt-object><img src="/images/new-concepts/maison-vela-hero.webp" alt="Sculptural platinum jewellery against a deep charcoal background" width="1400" height="1600" fetchpriority="high" loading="lazy" decoding="async"><figcaption>Form, held in silver.</figcaption></figure>
+      <figure class="hero-object" data-tilt-object><img src="/images/new-concepts/maison-vela-hero.webp" alt="Sculptural platinum jewellery against a deep charcoal background" width="1400" height="1600" fetchpriority="high" loading="eager" decoding="async"><figcaption>Form, held in silver.</figcaption></figure>
       <div class="hero-note"><p>Jewellery for the<br>way you move.</p><a class="line-link" href="#collection">Enter the collection <span aria-hidden="true">↘</span></a></div>
       <p class="hero-edition">Objects of lasting<br>affection.</p>
       <div class="hero-baseline"><span>A study in sculptural jewellery</span><span>Made to feel like you</span><span aria-hidden="true">Scroll to discover ↓</span></div>
@@ -119,6 +153,21 @@
           <h2 id="cu-vela-title" class="cu-title">Cast in silver, shaped at the bench.</h2>
         </div>
         <p class="cu-lead">Close studies of brushed sterling cuffs, sculptural rings, and raw baroque pearls photographed under quiet studio chiaroscuro.</p>
+      </div>
+      <div class="cu-cinema">
+        <div class="cu-cinema-media is-portrait">
+          <video data-cu-loop autoplay muted loop playsinline preload="metadata" poster="/images/concept-upgrades/maison-vela-pearl-study.webp" aria-label="Studio light sweep over 18k brushed gold baroque pearl pendant and satin sterling silver ring">
+            <source src="/video/concepts/maison-vela-pearl-loop.mp4" type="video/mp4">
+            <source src="/video/concepts/maison-vela-pearl-loop.webm" type="video/webm">
+          </video>
+          <span class="cu-cinema-badge"><span class="cu-cinema-dot"></span>ATELIER LIGHT STUDY</span>
+        </div>
+        <div class="cu-cinema-body">
+          <p class="cu-kicker">Material Light Loop</p>
+          <h3>Nacre &amp; Brushed Sterling</h3>
+          <p>Watch directional gallery light travel across unbleached freshwater pearl nacre and hand-brushed 925 silver grain. Click the frame to inspect full-screen.</p>
+          <a href="#appointments" class="cu-action">Book a studio viewing ↗</a>
+        </div>
       </div>
       <div class="cu-grid">
         <article class="cu-card"><figure class="cu-figure"><div class="cu-media"><img src="/images/concept-upgrades/maison-vela-craft.webp" alt="Brushed sterling silver cuff bracelet and domed silver ring on dark volcanic slate" width="1440" height="960" loading="lazy" decoding="async"></div><figcaption class="cu-caption"><div class="cu-caption-meta"><span>Study I</span><span>925 Silver</span></div><h3>Orbit &amp; Arc in Slate</h3><p>Radial hand-brushed surfaces balanced against softly domed proportions.</p></figcaption></figure></article>

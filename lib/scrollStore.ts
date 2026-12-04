@@ -10,6 +10,7 @@ export type ScrollSnapshot = {
   actProgress: number;
   architectureProgress: number | null;
   workProgress: number | null;
+  dossierProgress: number | null;
   backdrop: BackdropKey;
   backdropProgress: number;
   pointer: { x: number; y: number };
@@ -19,11 +20,11 @@ export type ScrollSnapshot = {
   openingComplete: boolean;
 };
 
-export const ACT_STOPS = [0, .16, .34, .62, .84, 1] as const;
+export const ACT_STOPS = [0, .16, .38, .64, .86, 1] as const;
 export const scrollStore: ScrollSnapshot = {
   scrollProgress: 0, sceneProgress: 0, scrollVelocity: 0,
   activeAct: 1, actProgress: 0, architectureProgress: null, pointer: { x: 0, y: 0 },
-  workProgress: null,
+  workProgress: null, dossierProgress: null,
   backdrop: 'hero', backdropProgress: 0,
   paused: false, reduced: true, visible: true, openingComplete: false,
 };

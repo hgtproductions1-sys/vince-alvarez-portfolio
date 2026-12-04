@@ -28,6 +28,7 @@ export function WorkCatalog({ projects, filter, gridRef, onInspect, onAdapt }: {
                 sizes="(max-width: 630px) 88vw, (max-width: 1000px) 43vw, 29vw"
                 onInspect={isLive ? undefined : button => onInspect(project, button)}
                 shared={isLive && active}
+                catalog
               />
               <div className="catalog-card-body">
                 <p className="catalog-card-type">{isLive ? 'Live production' : 'Concept website'}</p>

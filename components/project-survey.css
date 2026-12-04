@@ -179,9 +179,15 @@
 .project-survey-actions .project-survey-primary { color: #07111a; background: #f4f7fb; border-color: #e6f6ff; font-weight: 700; }
 .project-survey-actions .project-survey-primary:hover { background: #bedff3; }
 .project-survey-actions .project-survey-primary:disabled { color: #bdcfdf; background: #202e3e; border-color: #50657a; cursor: default; }
+.project-survey-actions .project-survey-primary[data-sent='true'] { color: #052014; background: #98e8ca; border-color: #c2f5e1; }
 .project-survey-actions .interview-reset { border-color: transparent; background-color: transparent; text-decoration: underline; }
 .project-survey-status { margin: 9px 0 0; color: var(--interview-muted); font-size: 12px; }
+.project-survey-status[data-sent='true'] { color: #98e8ca; }
 .project-survey-status:empty { display: none; }
+
+.interview-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.interview-spin { animation: interview-spin 0.9s linear infinite; }
+@keyframes interview-spin { to { transform: rotate(360deg); } }
 
 .interview-receipt > p { margin: 0 0 11px; color: var(--interview-muted); }
 .interview-receipt dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 13px; margin: 0 0 10px; }
@@ -209,8 +215,10 @@
   .interview-chips { gap: 6px; }
 }
 
-html[data-motion='paused'] .interview-filament span { transition: none; }
+html[data-motion='paused'] .interview-filament span,
+html[data-motion='paused'] .interview-spin { transition: none; animation: none; }
 html[data-motion='paused'] .interview-service { --interview-x: 50% !important; }
 @media (prefers-reduced-motion: reduce) {
   .interview-filament span, .interview-service { transition: none; }
+  .interview-spin { animation: none; }
 }
