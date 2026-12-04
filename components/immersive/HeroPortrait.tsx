@@ -31,9 +31,9 @@ const haloFragment = /* glsl */ `
     vec2 aura = (vUv - vec2(.49, .53)) * 2.;
     float radial = length(aura);
     float fade = 1. - smoothstep(.58, .99, radial);
-    float occlusion = exp(-3.4 * dot(core, core)) * fade * .40 * uOpacity;
-    float rimGlow = exp(-2.7 * dot(aura, aura)) * (1. - .38 * exp(-5.2 * dot(core, core))) * fade * .30 * uOpacity;
-    vec3 premul = vec3(.006, .016, .036) * occlusion + vec3(.24, .66, .98) * rimGlow;
+    float occlusion = exp(-3.4 * dot(core, core)) * fade * .32 * uOpacity;
+    float rimGlow = exp(-2.9 * dot(aura, aura)) * (1. - .44 * exp(-5.2 * dot(core, core))) * fade * .14 * uOpacity;
+    vec3 premul = vec3(.006, .016, .036) * occlusion + vec3(.18, .52, .84) * rimGlow;
     gl_FragColor = sRGBTransferEOTF(vec4(premul, occlusion));
     #include <colorspace_fragment>
   }
@@ -109,9 +109,10 @@ function PortraitAsset({ geometry, anchorSelector, active, software = false, onR
       input.current.movedAt = performance.now();
       measure(); aim(event.clientX, event.clientY);
       const box = rect.current, target = input.current;
-      const radius = THREE.MathUtils.clamp(Math.min(box.width, box.height) / target.zoom * .55, 1.5, 2.45);
+      const radius = THREE.MathUtils.clamp(Math.min(box.width, box.height) / target.zoom * .50, 1.35, 2.25);
       target.burstIndex = registerPortraitBurst(target.bursts, target.burstIndex, target.pointerX, target.pointerY, radius, performance.now() / 1000);
       document.documentElement.dataset.portraitBurstFired = 'true';
+      window.dispatchEvent(new CustomEvent('vince:audio-cue', { detail: 'burst' }));
       invalidate();
     };
     const up = (event: PointerEvent) => { input.current.pointerDown = false; if (event.pointerType !== 'mouse') input.current.pointerActive = false; invalidate(); };

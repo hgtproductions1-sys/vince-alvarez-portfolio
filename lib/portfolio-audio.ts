@@ -3,19 +3,21 @@ import { playSpatialCue, type SpatialCue } from './spatialSynth';
 /** Portfolio ambience and interface cues unlocked by the browser's audio policy. */
 export type AudioPreferences = { music: boolean; effects: boolean };
 export type AudioStatus = 'idle' | 'armed' | 'loading' | 'ready' | 'error';
-export const DEFAULT_AUDIO_PREFERENCES: AudioPreferences = { music: true, effects: false };
+export const DEFAULT_AUDIO_PREFERENCES: AudioPreferences = { music: true, effects: true };
 
-const ambientTrack = '/audio/orbital-ambient-v4.mp3';
-const fallbackTrack = '/audio/portfolio-warm.mp3';
+const ambientTrack = '/audio/orbital-ambient-soft-v6.mp3';
+const fallbackTrack = '/audio/orbital-ambient-v4.mp3';
 const effects: Record<SpatialCue, { path: string; gain: number }> = {
-  hover: { path: '/audio/orbital-hover-v4.mp3', gain: .15 },
-  click: { path: '/audio/orbital-confirm-v4.mp3', gain: .23 },
-  transition: { path: '/audio/orbital-transition-v4.mp3', gain: .18 },
-  airlock: { path: '/audio/orbital-airlock-v5.mp3', gain: .16 },
-  lock: { path: '/audio/corridor-lock-v5.mp3', gain: .15 },
-  glide: { path: '/audio/gallery-glide-v5.mp3', gain: .14 },
-  reticle: { path: '/audio/dossier-reticle-v5.mp3', gain: .14 },
-  uplink: { path: '/audio/uplink-ready-v5.mp3', gain: .18 },
+  hover: { path: '/audio/orbital-hover-v6.mp3', gain: .072 },
+  click: { path: '/audio/orbital-confirm-v6.mp3', gain: .122 },
+  transition: { path: '/audio/orbital-transition-v6.mp3', gain: .112 },
+  liquid: { path: '/audio/hero-liquid-v6.mp3', gain: .064 },
+  burst: { path: '/audio/portrait-burst-v6.mp3', gain: .112 },
+  airlock: { path: '/audio/orbital-airlock-v6.mp3', gain: .102 },
+  lock: { path: '/audio/corridor-lock-v6.mp3', gain: .092 },
+  glide: { path: '/audio/gallery-glide-v6.mp3', gain: .088 },
+  reticle: { path: '/audio/dossier-reticle-v6.mp3', gain: .088 },
+  uplink: { path: '/audio/uplink-ready-v6.mp3', gain: .118 },
 };
 const SCROLL_CUES = new Set<SpatialCue>(['airlock', 'lock', 'glide', 'reticle', 'uplink']);
 export class PortfolioAudio {
@@ -164,13 +166,13 @@ export class PortfolioAudio {
     if (context?.state === 'closed' && (this.preferences.music || this.preferences.effects) && this.failure !== 'all') { this.fail('all'); return; }
     this.refreshStatus();
     if (!context || !this.master || !this.musicGain) return;
-    this.fade(this.musicGain.gain, this.preferences.music ? (this.previewPlaying ? .045 : .19) : 0, .8);
+    this.fade(this.musicGain.gain, this.preferences.music ? (this.previewPlaying ? .024 : .082) : 0, 1.15);
     if (!audible) {
       this.fade(this.master.gain, 0);
       if (context.state === 'running') this.suspendTimer = setTimeout(() => { if (!this.audible() && !this.disposed) void context.suspend().catch(() => {}); }, 220);
       return;
     }
-    if (context.state === 'running') { this.fade(this.master.gain, 1, .45); return; }
+    if (context.state === 'running') { this.fade(this.master.gain, 1, .55); return; }
     // Try autoplay once. Once unlocked, ordinary visibility/video recovery may
     // resume it again. A blocked first attempt stays armed, without retry spam.
     if (!this.autoplayAttempted || this.hasRun) this.resume(false);
@@ -231,14 +233,23 @@ export class PortfolioAudio {
   };
   private cue(kind: SpatialCue) {
     const context = this.context;
-    if (!context || context.state !== 'running' || !this.preferences.effects || !this.audible() || !this.effectsGain) return;
+    if (!context || !this.preferences.effects || !this.audible() || !this.effectsGain) return;
+    if (context.state !== 'running') {
+      if (this.gestureResuming && (kind === 'burst' || kind === 'click' || kind === 'transition')) {
+        void this.gestureResuming.then(() => {
+          if (this.context?.state === 'running') this.cue(kind);
+        });
+      }
+      return;
+    }
     const now = context.currentTime;
     const isScrollCue = SCROLL_CUES.has(kind);
-    const minSpacing = kind === 'hover' ? .095 : isScrollCue ? .18 : .045;
+    const minSpacing = kind === 'hover' ? .095 : kind === 'liquid' ? .14 : isScrollCue ? .18 : .045;
     if (now - this.lastCue < minSpacing) return;
-    if (isScrollCue) {
+    if (isScrollCue || kind === 'liquid' || kind === 'burst') {
       const prev = this.cueTimes.get(kind) ?? -1;
-      if (now - prev < .42) return;
+      const cooldown = kind === 'liquid' ? .72 : kind === 'burst' ? .16 : .42;
+      if (now - prev < cooldown) return;
       this.cueTimes.set(kind, now);
     }
     this.lastCue = now;
@@ -250,6 +261,7 @@ export class PortfolioAudio {
     const source = context.createBufferSource();
     const gain = context.createGain();
     source.buffer = buffer;
+    source.playbackRate.value = 1 + (Math.random() - .5) * .045;
     gain.gain.value = effects[kind].gain;
     source.connect(gain).connect(this.effectsGain);
     source.onended = () => { source.disconnect(); gain.disconnect(); };

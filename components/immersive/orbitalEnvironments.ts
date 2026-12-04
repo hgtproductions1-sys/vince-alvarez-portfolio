@@ -114,7 +114,7 @@ function createStationLightShafts(station: Station, compact: boolean) {
   const warm = station === '04_telemetry_bridge_bay';
   const heroStation = station === '01_orbital_horizon_bay';
   const color = new THREE.Color(stationAccentColor(station));
-  const baseIntensity = heroStation ? (compact ? .042 : .066) : compact ? .068 : warm ? .122 : .134;
+  const baseIntensity = heroStation ? 0 : compact ? .068 : warm ? .122 : .134;
   const uniforms = {
     uColor: { value: color },
     uIntensity: { value: baseIntensity },

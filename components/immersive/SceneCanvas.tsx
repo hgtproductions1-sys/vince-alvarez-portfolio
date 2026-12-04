@@ -206,9 +206,18 @@ function Orbit({ active, compact, software, highMaps, loader, view, onReady, onS
         optics.current = 'ready';
         document.documentElement.dataset.heroLiveReady = 'true';
         try { sessionStorage.setItem('va_hero_warm', '1'); } catch { /* Storage is optional. */ }
-        markHeroStage('warmup');
         warmCallbackRef.current();
-        preloadLater();
+        invalidate();
+        requestAnimationFrame(() => {
+          invalidate();
+          requestAnimationFrame(() => {
+            invalidate();
+            requestAnimationFrame(() => {
+              markHeroStage('warmup');
+              preloadLater();
+            });
+          });
+        });
       } else queueMicrotask(invalidate);
     };
     const lost = (event: Event) => {

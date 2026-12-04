@@ -16,18 +16,15 @@ const skyFragment = /* glsl */ `
   void main() {
     vec3 d = normalize(direction);
     float heroLift = 1. - smoothstep(0., .24, uAct);
-    float ecliptic = .27 * d.x - .035 + .06 * sin(d.x * 5. + uTime * .024);
-    float band = exp(-pow(abs(d.y - ecliptic) * 3.55, 1.75));
-    float spill = smoothstep(-.15, .46, d.x) * (1. - smoothstep(-.41, .22, d.y));
-    float upper = smoothstep(-.1, .3, d.y) * (1. - smoothstep(-.61, .2, d.x));
+    float horizonGlow = exp(-pow(abs(d.y + .18) * 2.8, 1.8)) * smoothstep(-.35, .65, d.x);
+    float upper = smoothstep(-.12, .34, d.y) * (1. - smoothstep(-.62, .22, d.x));
     vec2 stageDelta = (d.xy - vec2(0., .11)) * vec2(1.18, 1.68);
     float stagePocket = exp(-dot(stageDelta, stageDelta));
-    vec3 color = mix(vec3(.012, .023, .043), vec3(.007, .015, .032), heroLift);
-    color += mix(vec3(.021, .062, .125), vec3(.015, .045, .098), heroLift) * band;
-    color += vec3(.010, .036, .076) * spill * (1. - uAct * .53);
-    color += mix(vec3(.021, .025, .068), vec3(.010, .020, .048), heroLift) * upper;
+    vec3 color = mix(vec3(.011, .021, .040), vec3(.006, .013, .028), heroLift);
+    color += mix(vec3(.020, .058, .118), vec3(.012, .038, .084), heroLift) * horizonGlow;
+    color += mix(vec3(.020, .024, .064), vec3(.008, .017, .042), heroLift) * upper;
     color += vec3(.008, .023, .028) * uAct * pow(max(0., dot(d, vec3(.35, -.35, -.68))), 6.);
-    color *= mix(1., .58 - .16 * stagePocket, heroLift);
+    color *= mix(1., .56 - .16 * stagePocket, heroLift);
     color += (hash(gl_FragCoord.xy) - hash(gl_FragCoord.yx + 19.5)) * .00196;
     gl_FragColor = vec4(color, 1.);
   }
@@ -45,15 +42,15 @@ const particleVertex = /* glsl */ `
   varying vec4 particle;
   varying vec2 shape;
   void main() {
-    float drift = uTime * (.045 + layer * .08) + phase * 6.2831853;
-    vec3 point = position + vec3(sin(drift) * (.06 + .85 * uDust),
-      cos(drift * .76) * (.04 + .32 * uDust) - uVelocity * (.045 + .68 * layer), 0.);
+    float drift = uTime * (.038 + layer * .065) + phase * 6.2831853;
+    vec3 point = position + vec3(sin(drift) * (.05 + .75 * uDust),
+      cos(drift * .76) * (.04 + .30 * uDust) - uVelocity * (.045 + .68 * layer), 0.);
     vec4 view = modelViewMatrix * vec4(point, 1.);
     gl_Position = projectionMatrix * view;
-    float streak = 1. + abs(uVelocity) * (.25 + .85 * uDust);
+    float streak = 1. + abs(uVelocity) * (.22 + .75 * uDust);
     gl_PointSize = sizePx * uDpr * streak;
-    float scintillation = .82 + .18 * sin(uTime * (1.1 + phase) + phase * 37.);
-    particle = vec4(tint, mix(.32 + .49 * layer, .26 + .18 * abs(uVelocity), uDust) * scintillation);
+    float scintillation = .80 + .20 * sin(uTime * (1.05 + phase * 1.4) + phase * 43.);
+    particle = vec4(tint, mix(.28 + .48 * layer, .22 + .16 * abs(uVelocity), uDust) * scintillation);
     shape = vec2(streak, layer);
   }
 `;
@@ -65,7 +62,7 @@ const particleFragment = /* glsl */ `
     vec2 p = gl_PointCoord - .5;
     p.x *= shape.x;
     float radial = length(p);
-    float falloff = exp(-radial * radial * mix(23., 11., shape.y)) * (1. - smoothstep(.26, .5, radial));
+    float falloff = exp(-radial * radial * mix(24., 12., shape.y)) * (1. - smoothstep(.25, .5, radial));
     gl_FragColor = vec4(particle.rgb, particle.a * falloff);
   }
 `;
@@ -81,6 +78,7 @@ const ribbonVertex = /* glsl */ `
 const ribbonFragment = /* glsl */ `
   uniform float uTime;
   uniform vec3 uColor;
+  uniform float uFade;
   varying vec2 vUv;
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   float noise(vec2 p) {
@@ -97,9 +95,19 @@ const ribbonFragment = /* glsl */ `
     float width = mix(.08, .20, fbm);
     float volume = exp(-pow(abs(vUv.y - curve) / width, 1.65));
     float ends = smoothstep(0., .19, vUv.x) * (1. - smoothstep(.80, 1., vUv.x));
-    gl_FragColor = vec4(uColor, volume * ends * (.038 + .13 * fbm));
+    gl_FragColor = vec4(uColor, volume * ends * (.038 + .13 * fbm) * uFade);
   }
 `;
+
+function createStarRng(seedInit: number) {
+  let state = seedInit >>> 0;
+  return () => {
+    state = (Math.imul(state, 747796405) + 2891336453) >>> 0;
+    let word = ((state >>> ((state >>> 28) + 4)) ^ state) >>> 0;
+    word = Math.imul(word, 277803737) >>> 0;
+    return ((word ^ (word >>> 22)) >>> 0) / 4294967296;
+  };
+}
 
 function scatter(count: number, dust: boolean, time: { value: number }, velocity: { value: number }, dpr: { value: number }) {
   const positions = new Float32Array(3 * count);
@@ -107,20 +115,24 @@ function scatter(count: number, dust: boolean, time: { value: number }, velocity
   const sizes = new Float32Array(count);
   const phases = new Float32Array(count);
   const layers = new Float32Array(count);
-  const tones = ['#bae6fd', '#f8fafc', '#fde6a8', '#8ec8f7'].map(value => new THREE.Color(value).convertLinearToSRGB());
+  const tones = ['#bae6fd', '#f8fafc', '#fde6a8', '#8ec8f7', '#dbeafe'].map(value => new THREE.Color(value).convertLinearToSRGB());
+  const rand = createStarRng(dust ? 0x9e3779b9 : 0x85ebca6b);
   for (let i = 0; i < count; i++) {
-    const seed = i + 1;
-    const tier = seed % 20;
-    const depth = dust ? .7 : tier < 13 ? .24 : tier < 18 ? .57 : .94;
-    const z = dust ? 2 - (seed * .527803 % 1) * 40 : -22 - (1 - depth) * 122 - (seed * .527803 % 1) * 16;
-    const width = (15 - z) * (dust ? 1.75 : 1.9);
-    positions[3 * i] = ((seed * .618033989) % 1 - .5) * width;
-    positions[3 * i + 1] = ((seed * .41421356) % 1 - .5) * width * .57;
+    const rTier = rand();
+    const depth = dust ? .7 : rTier < .66 ? .24 : rTier < .91 ? .56 : .92;
+    const z = dust ? 2 - rand() * 40 : -22 - (1 - depth) * 122 - rand() * 18;
+    const width = (15 - z) * (dust ? 1.75 : 1.92);
+    // Genuine uncorrelated 2D coordinates eliminate Kronecker diagonal lattice lines.
+    const rx = rand() - .5;
+    const ry = rand() - .5;
+    positions[3 * i] = rx * width;
+    positions[3 * i + 1] = ry * width * .58;
     positions[3 * i + 2] = z;
     layers[i] = depth;
-    phases[i] = (seed * .469209) % 1;
-    sizes[i] = (dust ? 1.2 : 1.05) + depth * (dust ? .9 : 2.45) * (.32 + .68 * phases[i]);
-    tones[i % tones.length].toArray(colors, 3 * i);
+    const ph = rand();
+    phases[i] = ph;
+    sizes[i] = (dust ? 1.05 : .92) + depth * (dust ? .78 : 2.15) * (.28 + .72 * rand());
+    tones[Math.floor(rand() * tones.length)].toArray(colors, 3 * i);
   }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
@@ -185,15 +197,14 @@ const cometFragment = [
 ].join('\n');
 
 const COMET_SLOTS = [
-  { period: 6.8, duration: 1.15, offset: 5.5, start: [11.5, 5.6, -30] as const, dir: [-13.5, -3.8] as const, scale: [6.8, .20] as const, tint: '#7dd3fc' },
-  { period: 10.4, duration: 1.30, offset: 6.2, start: [-13.2, 6.2, -35] as const, dir: [14.8, -4.4] as const, scale: [7.6, .23] as const, tint: '#bae6fd' },
-  { period: 14.6, duration: 1.05, offset: 6.8, start: [14.6, 3.8, -33] as const, dir: [-15.2, -4.9] as const, scale: [6.2, .18] as const, tint: '#93c5fd' },
+  { period: 9.8, duration: 1.10, offset: 5.5, start: [11.5, 5.6, -30] as const, dir: [-13.5, -3.8] as const, scale: [5.4, .16] as const, tint: '#7dd3fc' },
+  { period: 14.4, duration: 1.20, offset: 6.2, start: [-13.2, 6.2, -35] as const, dir: [14.8, -4.4] as const, scale: [5.8, .18] as const, tint: '#bae6fd' },
 ];
 
 function createShootingStars(compact: boolean) {
   const holder = new THREE.Group();
   const geometry = new THREE.PlaneGeometry(1, 1);
-  const count = compact ? 2 : COMET_SLOTS.length;
+  const count = compact ? 1 : COMET_SLOTS.length;
   const items = COMET_SLOTS.slice(0, count).map(slot => {
     const material = new THREE.ShaderMaterial({
       vertexShader: cometVertex,
@@ -220,7 +231,8 @@ function createShootingStars(compact: boolean) {
   return {
     group: holder,
     update(now: number, chapter: number, caseStudy: boolean) {
-      const enabled = !caseStudy && chapter <= 5 && now > .05;
+      // Keep Act 1 (Hero) free of straight slanted shooting-star streaks so only the curved orbiting portrait star leads.
+      const enabled = !caseStudy && chapter >= 2 && chapter <= 5 && now > .05;
       for (let i = 0; i < items.length; i++) {
         const { slot, material, mesh } = items[i];
         if (!enabled) {
@@ -238,7 +250,7 @@ function createShootingStars(compact: boolean) {
         const shiftX = Math.cos(cycle * 1.732 + i) * 1.6;
         const shiftY = Math.sin(cycle * 2.399 + i) * 1.15;
         mesh.position.set(slot.start[0] + shiftX + slot.dir[0] * p, slot.start[1] + shiftY + slot.dir[1] * p, slot.start[2]);
-        material.uniforms.uAlpha.value = Math.sin(p * Math.PI) * (chapter === 1 ? .88 : .36);
+        material.uniforms.uAlpha.value = Math.sin(p * Math.PI) * .32;
         mesh.visible = true;
       }
     },
@@ -250,6 +262,7 @@ export function createDeepSpaceField(compact: boolean) {
   const time = { value: 0 };
   const velocity = { value: 0 };
   const act = { value: 0 };
+  const ribbonFade = { value: 0 };
   const dpr = { value: 1 };
   const sky = new THREE.Mesh(new THREE.SphereGeometry(200, 24, 16), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, depthTest: false, toneMapped: false,
@@ -270,7 +283,7 @@ export function createDeepSpaceField(compact: boolean) {
     const ribbon = new THREE.Mesh(new THREE.PlaneGeometry(i ? 88 : 70, i ? 21 : 17), new THREE.ShaderMaterial({
       vertexShader: ribbonVertex, fragmentShader: ribbonFragment, transparent: true,
       depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
-      uniforms: { uTime: time, uColor: { value: color } },
+      uniforms: { uTime: time, uColor: { value: color }, uFade: ribbonFade },
     }));
     ribbon.rotation.z = i ? -.26 : .34;
     ribbon.position.set(i ? -10 : 12, i ? 6 : -4, i ? -53 : -35);
@@ -292,6 +305,7 @@ export function createDeepSpaceField(compact: boolean) {
       time.value += delta;
       velocity.value = THREE.MathUtils.damp(velocity.value, THREE.MathUtils.clamp(scrollVelocity / 3000, -1, 1), 5.2, delta);
       act.value = progress;
+      ribbonFade.value = THREE.MathUtils.smoothstep(progress, .12, .30);
       dpr.value = pixelRatio;
       dust.geometry.setDrawRange(0, Math.ceil((compact ? 180 : 480) * (reducedDetail ? .65 : 1)));
       group.position.set(camera.position.x * .12, camera.position.y * .13, camera.position.z - 11.5);

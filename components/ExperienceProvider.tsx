@@ -30,7 +30,7 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
   const preferences = useRef<AudioPreferences>({ ...DEFAULT_AUDIO_PREFERENCES });
   const updateAudio = useCallback((next: AudioPreferences, fromGesture = true, loadAssets = true) => {
     preferences.current = next; setMusic(next.music); setSound(next.effects);
-    if (fromGesture) try { localStorage.setItem('vince-audio-v2', JSON.stringify(next)); } catch {}
+    if (fromGesture) try { localStorage.setItem('vince-audio-v3', JSON.stringify(next)); } catch {}
     if (!audio.current && (next.music || next.effects)) {
       audio.current = new PortfolioAudio(setAudioStatus, kind => {
         const fallback = kind === 'all' ? { music: false, effects: false } : { ...preferences.current, music: false };
@@ -51,20 +51,18 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
     const supported = PortfolioAudio.supported();
     setAudioAvailable(supported);
     try {
-      const saved = JSON.parse(localStorage.getItem('vince-audio-v2') ?? 'null');
+      const saved = JSON.parse(localStorage.getItem('vince-audio-v3') ?? 'null');
       if (typeof saved?.music === 'boolean' && typeof saved?.effects === 'boolean') preferences.current = saved;
     } catch {}
     updateAudio(supported ? preferences.current : { music: false, effects: false }, false, false);
     return () => { audio.current?.dispose(); audio.current = null; };
   }, [updateAudio]);
 
-  // Arm controls on entry. Start the audio downloads after the opening so
-  // they do not compete with the opening artwork and point-cloud portrait.
+  // Arm controls on entry. Load audio right as opening finishes so Hero liquid & portrait cues are ready immediately.
   useEffect(() => {
     if (!openingComplete) return;
     const arm = () => { updateAudio(preferences.current, false); };
-    // Give the first paint a beat to settle before pulling audio bytes.
-    const timer = window.setTimeout(arm, 600);
+    const timer = window.setTimeout(arm, 120);
     return () => window.clearTimeout(timer);
   }, [openingComplete, updateAudio]);
   useEffect(() => {

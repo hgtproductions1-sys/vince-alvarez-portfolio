@@ -62,6 +62,8 @@ export function HeroLiquid({ words }: { words: readonly Word[] }) {
     const beads = drops.map(() => ({ x: 0, y: 0, vx: 0, vy: 0, life: 0, size: 0, ttl: 1 }));
     let lastDrop = 0, nextDrop = 0, stretchVelocity = 0;
     let lastPointer: PointerPosition | null = null;
+    let wasRevealed = false;
+    let lastLiquidCueAt = -Infinity;
     const setBox = (node: Element, x: number, y: number, width: number, height: number) => {
       node.setAttribute('x', String(x - layout.left));
       node.setAttribute('y', String(y - layout.top));
@@ -103,6 +105,11 @@ export function HeroLiquid({ words }: { words: readonly Word[] }) {
       const distance = Math.hypot(dx, dy);
       const headerVisible = y > 64;
       const reveal = active && headerVisible;
+      if (reveal && (!wasRevealed || (pointer && pointer !== lastPointer && distance > 42 && now - lastLiquidCueAt > 860))) {
+        lastLiquidCueAt = now;
+        window.dispatchEvent(new CustomEvent('vince:audio-cue', { detail: 'liquid' }));
+      }
+      wasRevealed = reveal;
       const wordmarkTarget = reveal && overTitle ? 1 : 0;
       const pointerMoved = pointer && pointer !== lastPointer;
       lastPointer = pointer;

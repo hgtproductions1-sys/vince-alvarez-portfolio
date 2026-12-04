@@ -59,34 +59,43 @@ const vertexShader = /* glsl */ `
     vec3 pivot = vec3(0., -1.18, .18);
     vec3 p = rotation * (position - pivot) + pivot;
     vec3 n = normalize(rotation * aNormal);
+    // Uncorrelated 3-channel spatial hash prevents neighboring points from clumping into bundles/sheets.
+    vec3 h = fract(sin(vec3(
+      dot(position, vec3(127.1, 311.7, 74.7)) + aSeed * 53.1,
+      dot(position, vec3(269.5, 183.3, 246.1)) + aSeed * 137.9,
+      dot(position, vec3(419.2, 371.9, 128.5)) + aSeed * 281.7
+    )) * 43758.5453);
     vec3 scatter = vec3(0.);
     float excitation = 0.;
     for (int i = 0; i < 4; i++) {
       vec4 burst = uBursts[i];
       float age = uTime - burst.w;
-      if (age < 0. || age > 2.65 || uMotion < .5) continue;
+      if (age < 0. || age > 2.55 || uMotion < .5) continue;
       vec2 away = p.xy - burst.xy;
       float distance = length(away) / burst.z;
       if (distance >= 1.) continue;
-      float time = age - distance * .16;
+      // Slight per-particle jitter on arrival time breaks concentric shockwave rings into fine mist.
+      float time = age - distance * (.11 + .09 * h.x);
       if (time <= 0.) continue;
-      float reach = 1. - smoothstep(.08, 1., distance);
-      float pulse = reach * time * exp(-time * 4.2) * 11.42 * (1. - smoothstep(1.8, 2.45, time));
-      vec2 outward = away * inversesqrt(dot(away, away) + .0144);
-      vec2 tangent = vec2(-outward.y, outward.x);
-      float speedSeed = fract(aSeed * 37.21);
-      float driftSeed = fract(aSeed * 139.73) - .5;
-      float depthSeed = fract(aSeed * 237.61) - .5;
-      float speed = mix(.16, 1.30, pow(speedSeed, .72));
-      float direction = dot(outward, vec2(.78, .62));
-      float spread = 1. + .12 * direction + .08 * (2. * direction * direction - 1.);
-      float curl = .32 * smoothstep(0., .52, time) * (1. - smoothstep(.65, 1.45, time));
-      vec2 lateral = outward * (speed * spread) + tangent * (curl * speed + .40 * driftSeed);
-      vec3 plume = vec3(lateral + n.xy * .16, .20 + .28 * n.z + .96 * depthSeed);
-      scatter += plume * burst.z * 1.13 * pulse;
+      float reach = 1. - smoothstep(.04, 1., distance);
+      float pulse = reach * time * exp(-time * 4.35) * 11.2 * (1. - smoothstep(1.75, 2.40, time));
+      vec2 radialDir = away * inversesqrt(dot(away, away) + .0036);
+      float theta = fract(h.x + float(i) * .381966) * 6.2831853;
+      float zLift = fract(h.y + float(i) * .618034) * 2. - 1.;
+      float xyRing = sqrt(max(.08, 1. - zLift * zLift * .72));
+      vec2 randomDir = vec2(cos(theta), sin(theta)) * xyRing;
+      vec2 sprayDir = normalize(mix(radialDir, randomDir, .66) + vec2(1e-4, -1e-4));
+      float speed = mix(.20, 1.46, pow(fract(h.z + float(i) * .27), .82));
+      vec3 microTurbulence = vec3(
+        sin(time * 7.5 + theta) * .12,
+        cos(time * 6.8 - theta * 1.3) * .12,
+        sin(time * 5.4 + h.z * 6.28) * .10
+      );
+      vec3 plume = vec3(sprayDir * speed, zLift * (.65 * speed) + .14 * n.z) + microTurbulence;
+      scatter += plume * burst.z * 1.08 * pulse;
       excitation += pulse;
     }
-    p += scatter * inversesqrt(1. + .15 * dot(scatter, scatter));
+    p += scatter * inversesqrt(1. + .16 * dot(scatter, scatter));
 
     float lift = 0.;
     if (uLens.w > .005 && uLens.z > .001) {
@@ -121,40 +130,42 @@ const vertexShader = /* glsl */ `
     float shine = exp(-dot(cursor, cursor) * 4.9) * uCursorActive;
     p += n * (.014 * shine);
 
-    // Sculpted 3-point orbital lighting: high-contrast platinum key, dual cyan + Earthlight rims, and warm comet starlight.
-    vec3 keyDirection = normalize(vec3(-.38, .62, .96));
-    float key = smoothstep(-.16, .92, dot(n, keyDirection));
-    float spec = pow(max(0., dot(n, normalize(vec3(-.22, .48, 1.)))), 5.5);
-    float fill = max(0., dot(n, normalize(vec3(.59, .08, .84))));
-    float edgeRim = pow(1. - clamp(n.z, 0., 1.), 1.75);
-    float coolRim = edgeRim * smoothstep(-.75, .52, -n.x + n.y * .45);
-    float azureRim = edgeRim * smoothstep(-.18, .82, n.x);
-    float sky = mix(.64, 1., aSky);
-    float star = exp(-.58 * dot(uLight - p, uLight - p)) * .38;
+    // Balanced studio 3-point lighting: sculpted key with soft highlight roll-off, subtle dual rims, and gentle starlight.
+    vec3 keyDirection = normalize(vec3(-.42, .63, .96));
+    float key = pow(smoothstep(-.15, .96, dot(n, keyDirection)), 1.12);
+    float fill = max(0., dot(n, normalize(vec3(.59, .06, .84))));
+    float edgeRim = pow(1. - clamp(n.z, 0., 1.), 2.05);
+    float coolRim = edgeRim * smoothstep(-.75, .48, -n.x + n.y * .42);
+    float azureRim = edgeRim * smoothstep(-.22, .80, n.x);
+    float sky = mix(.56, 1., aSky);
+    float star = exp(-.64 * dot(uLight - p, uLight - p)) * .21;
+    float scatterMix = clamp(excitation * 1.45, 0., 1.);
 
     vec4 mv = modelViewMatrix * vec4(p,1.);
     float shoulderRise = .11 * smoothstep(.76, 2.35, abs(position.x));
     float shoulderFade = smoothstep(-2.23, -1.66, position.y - shoulderRise);
     #ifdef INK_GROUND
-      // An invisible depth pass keeps rear points from bleeding through the face.
+      // Turn off broad depth-occluder discs on scattered particles so fine burst dots never clump or punch holes.
       vInk = vec3(0.);
-      float diameter = .045 * uPixelsPerUnit;
-      vCoverage = shoulderFade * smoothstep(-.14,.025,n.z);
+      float diameter = .042 * uPixelsPerUnit;
+      vCoverage = shoulderFade * smoothstep(-.14,.025,n.z) * (1. - clamp(excitation * 2.2, 0., 1.));
       mv.z -= .040 * length(modelViewMatrix[0].xyz);
+      gl_PointSize = max(1., diameter * uDpr);
     #else
-      // Compensate for point-cloud open-space optical averaging so lit planes match the wordmark's alabaster brilliance.
-      float temperature = fract(aSeed * 97.7);
-      vec3 tint = mix(vec3(.74,.89,1.), vec3(1.,.98,.93), smoothstep(.22,.82,temperature));
-      float twinkle = 1. + .09 * uMotion * sin(uTime * (1.4 + aSeed * 2.) + 517.3 * aSeed);
-      float brightness = (.42 + 1.24 * key * sky + .22 * spec * sky + .22 * fill + .28 * edgeRim) * mix(.74,1.28,aSeed) * twinkle;
-      vec3 rimLight = vec3(.52, .89, 1.) * (.44 * coolRim) + vec3(.32, .72, 1.) * (.36 * azureRim);
-      vec3 starLight = vec3(1., .96, .88) * star;
-      vInk = tint * (brightness + .30 * shine + .22 * lift + .20 * min(excitation,1.)) + rimLight + starLight;
-      float diameter = min(1.54, mix(.0070,.0135,sqrt(aSeed)) * uPixelsPerUnit);
-      vCoverage = smoothstep(.16, .84, diameter) * shoulderFade * smoothstep(-.16,.13,n.z)
-        * clamp(.80 + .34 * key + .24 * fill + .26 * edgeRim, 0., 1.);
+      float temperature = h.y;
+      vec3 tint = mix(vec3(.68,.84,1.), vec3(.99,.96,.89), smoothstep(.28,.86,temperature));
+      float twinkle = 1. + .08 * uMotion * sin(uTime * (1.4 + aSeed * 2.) + 517.3 * aSeed);
+      float brightness = (.29 + .82 * key * sky + .14 * fill + .18 * edgeRim) * mix(.65,1.14,h.z) * twinkle;
+      vec3 rimLight = vec3(.42, .83, 1.) * (.20 * coolRim) + vec3(.26, .64, 1.) * (.16 * azureRim);
+      vec3 starLight = vec3(1., .95, .87) * star;
+      vec3 rawInk = tint * (brightness + .20 * shine + .17 * lift + .22 * scatterMix) + rimLight + starLight;
+      vInk = rawInk / (1. + .16 * rawInk);
+      float baseDiameter = min(1.12, mix(.0048,.0096,sqrt(h.x)) * uPixelsPerUnit);
+      float diameter = baseDiameter * mix(1., .66, scatterMix);
+      vCoverage = smoothstep(.15, .82, baseDiameter) * shoulderFade * mix(smoothstep(-.16,.13,n.z), .95, scatterMix)
+        * clamp(.70 + .30 * key + .22 * fill + .20 * edgeRim + .22 * scatterMix, 0., 1.);
+      gl_PointSize = clamp(diameter * uDpr, 1., mix(2.15, 1.50, scatterMix));
     #endif
-    gl_PointSize = max(1., diameter * uDpr);
     gl_Position = projectionMatrix * mv;
     // Keep framing in the DOM anchor's image plane; rotation still reveals real XYZ depth.
     if (projectionMatrix[2][3] == -1.) gl_Position.xy *= gl_Position.w / -modelViewMatrix[3].z;
