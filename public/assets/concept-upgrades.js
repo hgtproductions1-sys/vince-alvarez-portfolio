@@ -275,6 +275,22 @@
         specs: ['Natural nacre', 'Individually matched', 'Last on, first off'],
       },
     });
+    var pieceRows = [].slice.call(document.querySelectorAll('.piece-row[data-piece]'));
+    function activateVelaPiece(key) {
+      pieceRows.forEach(function (row) {
+        row.setAttribute('aria-pressed', row.getAttribute('data-piece') === key ? 'true' : 'false');
+      });
+    }
+    if (pieceRows.length) {
+      activateVelaPiece('orbit');
+      pieceRows.forEach(function (row) {
+        ['pointerenter', 'focus', 'click'].forEach(function (evName) {
+          row.addEventListener(evName, function () {
+            activateVelaPiece(row.getAttribute('data-piece'));
+          });
+        });
+      });
+    }
   }
 
   /* 08. Stillform — Fix live room clearance guidance synced to #room-width & #room-quantity */
@@ -467,7 +483,7 @@
 
   /* 2. Progressive IntersectionObserver scroll reveals (never traps opacity:0) */
   var revealTargets = [].slice.call(document.querySelectorAll(
-    '.cu-head, .cu-cinema, .cu-card, .cu-workbench'
+    '.cu-head, .cu-cinema, .cu-3d-showcase, .cu-card, .cu-workbench'
   ));
   if (revealTargets.length) {
     revealTargets.forEach(function (el, idx) {
@@ -481,22 +497,59 @@
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             entry.target.setAttribute('data-cu-reveal', 'in');
+            entry.target.querySelectorAll('img[loading="lazy"]').forEach(function (im) {
+              im.loading = 'eager';
+            });
             io.unobserve(entry.target);
           }
         });
-      }, { rootMargin: '0px 0px -4% 0px', threshold: 0.04 });
+      }, { rootMargin: '240px 0px 120px 0px', threshold: 0.01 });
       revealTargets.forEach(function (el) { io.observe(el); });
       /* Safety fallback so scrolled elements never get stuck invisible */
       setTimeout(function () {
         revealTargets.forEach(function (el) {
           var rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 1.1) el.setAttribute('data-cu-reveal', 'in');
+          if (rect.top < window.innerHeight * 1.4) {
+            el.setAttribute('data-cu-reveal', 'in');
+            el.querySelectorAll('img[loading="lazy"]').forEach(function (im) {
+              im.loading = 'eager';
+            });
+          }
         });
-      }, 900);
+      }, 700);
     } else {
       revealTargets.forEach(function (el) { el.setAttribute('data-cu-reveal', 'in'); });
     }
   }
+
+  /* 2b. Interactive 3D Specimen Showcase Pills & Cross-Control Sync */
+  document.querySelectorAll('.cu-3d-showcase').forEach(function (box) {
+    var copyEl = box.querySelector('[data-3d-copy]');
+    var titleEl = box.querySelector('[data-3d-title]');
+    var pills = [].slice.call(box.querySelectorAll('.cu-3d-pill'));
+    function applyPillMeta(pill) {
+      pills.forEach(function (p) { p.setAttribute('aria-pressed', String(p === pill)); });
+      if (titleEl && pill.getAttribute('data-label')) titleEl.textContent = pill.getAttribute('data-label');
+      if (copyEl && pill.getAttribute('data-note')) copyEl.textContent = pill.getAttribute('data-note');
+    }
+    pills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        applyPillMeta(pill);
+        var syncSel = pill.getAttribute('data-3d-sync');
+        if (syncSel) {
+          var targetBtn = document.querySelector(syncSel);
+          if (targetBtn && targetBtn !== pill) targetBtn.click();
+        }
+      });
+      var syncSel = pill.getAttribute('data-3d-sync');
+      if (syncSel) {
+        var nativeBtn = document.querySelector(syncSel);
+        if (nativeBtn && nativeBtn !== pill) {
+          nativeBtn.addEventListener('click', function () { applyPillMeta(pill); });
+        }
+      }
+    });
+  });
 
   /* 3. Pointer-reactive subtle specular sheen on .cu-card (fine pointers only) */
   if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {

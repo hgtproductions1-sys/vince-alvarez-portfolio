@@ -24,8 +24,53 @@ html[data-concept="afterhours"] { --concept-accent: #ff68bc; }
   display: none !important;
 }
 
+html[data-concept] {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+html[data-concept] :is(section, aside, article)[id] {
+  scroll-margin-top: 96px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-concept] {
+    scroll-behavior: auto;
+  }
+}
+
 html[data-concept-hud="on"] body {
   padding-top: 42px;
+}
+
+html[data-concept-hud="on"] :is(
+  .house-header,
+  .sol-header,
+  .site-header,
+  .aeris-header,
+  .shop-header,
+  .atelier-header,
+  .top-bar,
+  .header,
+  .night-header
+) {
+  top: 42px;
+}
+
+@media (max-width: 768px) {
+  html[data-concept-hud="on"] :is(
+    .house-header,
+    .sol-header,
+    .site-header,
+    .aeris-header,
+    .shop-header,
+    .atelier-header,
+    .top-bar,
+    .header,
+    .night-header
+  ) {
+    top: 38px;
+  }
 }
 
 .concept-hud {

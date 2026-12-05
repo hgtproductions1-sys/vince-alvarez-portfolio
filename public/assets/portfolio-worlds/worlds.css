@@ -5,21 +5,15 @@
 .portfolio-world-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
-  opacity: 0;
-  mask-image: radial-gradient(ellipse 69% 76% at 71% 48%, #000 10%, transparent 100%);
-  transition: opacity 240ms ease;
+  opacity: 0 !important;
 }
 
 .portfolio-world-backdrop > canvas {
   display: block;
   width: 100%;
   height: 100%;
-}
-
-.portfolio-concept-world[data-world-backdrop="ready"] > .portfolio-world-backdrop {
-  opacity: .16;
 }
 
 .portfolio-concept-world > main {
@@ -31,6 +25,17 @@
   position: relative;
 }
 
+.portfolio-world-draggable {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.portfolio-world-draggable.is-dragging-3d {
+  cursor: grabbing;
+}
+
 .portfolio-world-layer {
   position: absolute;
   inset: 0;
@@ -38,7 +43,7 @@
   overflow: hidden;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 240ms ease;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .portfolio-world-layer[data-world-active] {
@@ -57,13 +62,14 @@
 
 :is([data-world-enhanced="ready"], [data-world-poster-ready]) > [data-world-fallback] {
   opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 .portfolio-world-poster {
   position: absolute;
-  inset: 7% 12% 10%;
-  width: 76%;
-  height: 83%;
+  inset: 6% 10% 8%;
+  width: 80%;
+  height: 86%;
   object-fit: contain;
   z-index: 1;
   pointer-events: none;
@@ -75,122 +81,234 @@
   opacity: 1;
 }
 
-:is(.bottle-world, .hero-object)[data-world-placement] figcaption {
+:is(.bottle-world, .hero-object, .collection-stage)[data-world-placement] figcaption {
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
+/* Refined Studio 3D Orbit Pill */
 .portfolio-world-rotate {
   position: absolute;
-  z-index: 5;
+  z-index: 6;
   right: 12px;
   bottom: 12px;
-  display: flex;
-  gap: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px 4px 10px;
+  border-radius: 999px;
+  background: rgba(15, 19, 28, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #f8fafc;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
 }
 
 .portfolio-world-rotate[hidden] {
-  display: none;
+  display: none !important;
+}
+
+.portfolio-world-hint {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(248, 250, 252, 0.76);
+  margin-right: 4px;
+  white-space: nowrap;
 }
 
 .portfolio-world-rotate > button {
   display: grid;
-  inline-size: 44px;
-  block-size: 44px;
+  inline-size: 26px;
+  block-size: 26px;
   padding: 0;
   place-items: center;
-  border: 1px solid #f7f2e449;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 50%;
-  background: #211e23;
-  color: #fff8eb;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
   line-height: 1;
-  font: 600 16px/1 Arial, sans-serif;
+  font: 600 13px/1 ui-sans-serif, system-ui, sans-serif;
   cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 
-.portfolio-world-rotate > button:is(:hover, :focus-visible) {
-  outline: 2px solid currentColor;
+.portfolio-world-rotate > button:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: scale(1.06);
+}
+
+.portfolio-world-rotate > button:focus-visible {
+  outline: 2px solid var(--concept-accent, #38bdf8);
   outline-offset: 2px;
 }
 
+/* Light-palette studio pill adaptation for airy daylight concepts */
 :is(
-    .hero-portico,
-    .suite-presentation,
-    .lead-visual
-  ) figure[data-world-enhanced="ready"],
+  html[data-concept="aeris"],
+  html[data-concept="stillform"],
+  html[data-concept="aurel-house"]
+) .portfolio-world-rotate {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(30, 41, 59, 0.16);
+  color: #1e293b;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
 :is(
-    .theatre-arch,
-    .route-map,
-    .bottle-world,
-    .collection-stage,
-    .object-display,
-    .hero-object,
-    .scent-landscape,
-    .pixel-world,
-    .window-content,
-    .detail-art,
-    .dialog-art
-  )[data-world-enhanced="ready"] {
-  background: radial-gradient(ellipse at 48% 36%, #f4e3c433, transparent 65%);
+  html[data-concept="aeris"],
+  html[data-concept="stillform"],
+  html[data-concept="aurel-house"]
+) .portfolio-world-hint {
+  color: rgba(30, 41, 59, 0.72);
+}
+
+:is(
+  html[data-concept="aeris"],
+  html[data-concept="stillform"],
+  html[data-concept="aurel-house"]
+) .portfolio-world-rotate > button {
+  background: rgba(30, 41, 59, 0.06);
+  border-color: rgba(30, 41, 59, 0.18);
+  color: #1e293b;
+}
+
+:is(
+  html[data-concept="aeris"],
+  html[data-concept="stillform"],
+  html[data-concept="aurel-house"]
+) .portfolio-world-rotate > button:hover {
+  background: rgba(30, 41, 59, 0.14);
+  border-color: rgba(30, 41, 59, 0.42);
+}
+
+/* Compact controls inside modal dialogs */
+dialog .portfolio-world-hint {
+  display: none;
+}
+dialog .portfolio-world-rotate {
+  padding: 3px;
+  right: 8px;
+  bottom: 8px;
+}
+
+/* Subtle atmospheric studio radial glow behind active 3D stages */
+:is(
+  .route-map,
+  .collection-stage,
+  .study-frame,
+  .object-display,
+  .scent-landscape,
+  .detail-art,
+  .dialog-art
+)[data-world-enhanced="ready"] {
+  background: radial-gradient(ellipse at 50% 44%, rgba(255, 248, 235, 0.12), transparent 68%);
+}
+
+html[data-concept="maison-vela"] :is(.collection-stage, .study-frame, #piece-dialog figure)[data-world-enhanced="ready"] {
+  background: radial-gradient(circle at 50% 46%, rgba(226, 218, 202, 0.11) 0%, rgba(23, 23, 27, 0.92) 72%);
+}
+
+html[data-concept="northline"] .route-map[data-world-enhanced="ready"] {
+  background: radial-gradient(ellipse at 50% 42%, rgba(56, 189, 248, 0.14), rgba(11, 23, 40, 0.94) 76%);
+  min-height: 400px;
+}
+
+html[data-concept="cipher-grid"] .network-scene[data-world-enhanced="ready"] {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(56, 189, 248, 0.14), rgba(8, 18, 26, 0.94) 74%);
+  min-height: 340px;
+}
+
+html[data-concept="afterhours"] .frequency-art[data-world-enhanced="ready"] {
+  min-height: 250px;
+  background: radial-gradient(ellipse at 50% 38%, rgba(255, 104, 188, 0.22), rgba(14, 10, 34, 0.95) 75%);
+}
+
+html[data-concept="afterhours"] .frequency-art[data-world-enhanced="ready"] :is(.frequency-orbit, .frequency-bars) {
+  opacity: 0.16;
 }
 
 :is(.bottle-world, .scent-landscape)[data-world-enhanced="ready"] .portfolio-world-layer {
   border-radius: min(2vw, 14px);
 }
 
-.bottle-world[data-world-enhanced="ready"] :is(.mist, .scent-ring) {
-  opacity: 0;
+.bottle-world[data-world-enhanced="ready"] .mist {
+  opacity: 0.35;
 }
 
-:is([data-world-placement="raw-index"], [data-world-placement="northline"])[data-world-enhanced="ready"] .portfolio-world-layer {
-  opacity: .84;
+#item-dialog .dialog-art,
+#product-dialog .detail-art {
+  position: relative;
+  min-height: 230px;
 }
 
-[data-world-placement="buddy-pantry"] .portfolio-world-layer {
-  inset: auto 0 0 43%;
-  height: 46%;
-}
-
-[data-world-placement="buddy-pantry"].box-summary .portfolio-world-layer {
-  inset: 0 0 46% 30%;
-  height: auto;
-}
-
-:is([data-world-placement="opera-sol"].programme-border, [data-world-placement="cipher-grid"].response-console)
-  .portfolio-world-layer {
-  inset: 2% 0 0 40%;
-  mask-image: linear-gradient(90deg, transparent, #000 27%);
-}
-
-:is([data-world-placement="opera-sol"].programme-border, [data-world-placement="cipher-grid"].response-console)
-  .portfolio-world-layer[data-world-active] {
-  opacity: .32;
-}
-
-[data-world-placement="northline"].polar-landscape .portfolio-world-layer {
-  mask-image: linear-gradient(90deg, transparent 12%, #0003 29%, #000 64%);
-}
-
-[data-world-placement="afterhours"] .portfolio-world-layer {
-  inset: 6% 8% 38% 47%;
-  mix-blend-mode: screen;
-  opacity: 0;
-}
-
-[data-world-placement="afterhours"] .portfolio-world-layer[data-world-active] {
-  opacity: .78;
-}
-
-[data-world-placement="afterhours"].frequency-art .portfolio-world-layer {
-  inset: 0;
-}
-
+/* Keep interactive DOM labels, buttons & pins cleanly layered above 3D canvases */
 :where([data-world-placement])
-  :is(.network-node, .scene-coordinate, .floating-note, .note-label, .type-sticker, .window-sticker,
-    .window-caption, .display-top, .display-bottom, .summary-mascot, .summary-price) {
-  z-index: 2;
+  :is(
+    .network-node,
+    .scene-coordinate,
+    .floating-note,
+    .note-label,
+    .landscape-caption,
+    .map-caption,
+    .study-caption,
+    .study-axis,
+    .display-top,
+    .display-bottom,
+    .item-art > span,
+    .cu-3d-meta,
+    .cu-3d-pills
+  ) {
+  position: relative;
+  z-index: 3;
 }
 
+html[data-concept="cipher-grid"] .network-scene .network-node,
+html[data-concept="cipher-grid"] .network-scene .scene-coordinate,
+html[data-concept="aeris"] .bottle-world .floating-note,
+html[data-concept="aeris"] .scent-landscape .note-label,
+html[data-concept="aeris"] .scent-landscape .landscape-caption,
+html[data-concept="maison-vela"] .study-frame .study-axis,
+html[data-concept="maison-vela"] .study-frame .study-caption {
+  position: absolute;
+}
+
+html[data-concept="aeris"] .scent-landscape[data-world-enhanced="ready"] .label-top {
+  top: 5% !important;
+  left: 5% !important;
+  right: auto !important;
+}
+
+html[data-concept="aeris"] .scent-landscape[data-world-enhanced="ready"] .label-right {
+  top: 40% !important;
+  right: 4% !important;
+  left: auto !important;
+  text-align: right !important;
+}
+
+html[data-concept="aeris"] .scent-landscape[data-world-enhanced="ready"] .label-bottom {
+  bottom: 15% !important;
+  right: 4% !important;
+  left: auto !important;
+  text-align: right !important;
+}
+
+html[data-concept="aeris"] .scent-landscape[data-world-enhanced="ready"] .landscape-caption {
+  bottom: 10px !important;
+  left: 12px !important;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(246, 248, 252, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Case-study & sample route worlds (/work/* & /samples/*) */
 .portfolio-route-world {
   position: fixed;
   inset: 0;
@@ -205,7 +323,7 @@
 }
 
 .portfolio-route-world[data-world-backdrop="ready"] > .portfolio-world-layer {
-  opacity: .43;
+  opacity: 0.43;
 }
 
 :is(.case-study, .sample-page):has(> .portfolio-route-world) {
@@ -227,7 +345,7 @@
 
 [data-world-placement="pantry-sample"] .portfolio-world-layer[data-world-active],
 [data-world-placement="index-sample"] .portfolio-world-layer[data-world-active] {
-  opacity: .3;
+  opacity: 0.3;
 }
 
 @media (max-width: 650px) {
@@ -235,24 +353,16 @@
     right: 8px;
     bottom: 8px;
   }
-
-  .portfolio-route-world[data-world-backdrop="ready"] > .portfolio-world-layer,
-  .portfolio-concept-world[data-world-backdrop="ready"] > .portfolio-world-backdrop {
-    opacity: .15;
+  .portfolio-world-hint {
+    display: none;
   }
-
-  [data-world-placement="stillform"].hero-object .portfolio-world-rotate {
-    right: max(12px, 12vw);
-  }
-
-  [data-world-placement="northline"].polar-landscape .portfolio-world-layer {
-    mask-image: linear-gradient(180deg, transparent 20%, #0005 40%, #000 69%);
+  .portfolio-route-world[data-world-backdrop="ready"] > .portfolio-world-layer {
+    opacity: 0.18;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .portfolio-world-layer,
-  .portfolio-world-backdrop,
   .portfolio-world-poster,
   [data-world-fallback] {
     transition: none;

@@ -924,3 +924,148 @@ html[data-concept="quest-mart"] .cu-cinema {
   }
 }
 
+/* ================================================================
+   V3 Interactive 3D Object Specimen Stages Across All 12 Concepts
+   ================================================================ */
+
+.cu-3d-showcase {
+  margin: clamp(20px, 3vw, 32px) 0;
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-border);
+  border-radius: var(--cu-radius);
+  box-shadow: var(--cu-shadow);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  align-items: stretch;
+}
+
+.cu-3d-stage-wrap {
+  position: relative;
+  min-height: clamp(280px, 36vw, 390px);
+  background: radial-gradient(ellipse at 50% 44%, rgba(255, 255, 255, 0.14), transparent 72%), var(--cu-surface-strong);
+  overflow: hidden;
+}
+
+.cu-3d-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(12, 16, 24, 0.74);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--cu-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.cu-3d-body {
+  padding: clamp(20px, 2.8vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  border-left: 1px solid var(--cu-border);
+}
+
+.cu-3d-body h3 {
+  margin: 0;
+  font-family: var(--cu-display);
+  font-size: clamp(22px, 2.3vw, 31px);
+  line-height: 1.14;
+  font-weight: 500;
+}
+
+.cu-3d-body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--cu-muted);
+}
+
+.cu-3d-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cu-3d-pill {
+  padding: 7px 13px;
+  border-radius: calc(var(--cu-radius) * 0.65 + 2px);
+  border: 1px solid var(--cu-border);
+  background: transparent;
+  color: var(--cu-fg);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.cu-3d-pill:hover {
+  border-color: var(--cu-accent);
+  background: var(--cu-surface-strong);
+  transform: translateY(-1px);
+}
+
+.cu-3d-pill[aria-pressed="true"] {
+  background: var(--cu-accent);
+  color: var(--cu-accent-fg);
+  border-color: var(--cu-accent);
+}
+
+/* Inline 3D stage inside Buddy Pantry #box-builder .box-summary */
+.buddy-3d-stage {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  border: 2px solid #2330bb;
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #fff3c4 78%);
+  overflow: hidden;
+}
+
+/* Aeris 2ml glass sample vial refinement in #sample-dialog */
+html[data-concept="aeris"] #sample-dialog .sample-vial {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(214, 226, 245, 0.45) 48%, rgba(165, 182, 214, 0.72) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.9), 0 12px 28px rgba(30, 41, 59, 0.14);
+}
+
+html[data-concept="buddy-pantry"] .cu-3d-showcase,
+html[data-concept="cherry-byte"] .cu-3d-showcase,
+html[data-concept="raw-index"] .cu-3d-showcase {
+  border-width: 2px;
+}
+
+html[data-concept="quest-mart"] .cu-3d-showcase,
+html[data-concept="quest-mart"] .cu-3d-pill {
+  border-width: 3px;
+}
+
+@media (max-width: 900px) {
+  .cu-3d-showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cu-3d-body {
+    border-left: 0;
+    border-top: 1px solid var(--cu-border);
+  }
+  .cu-3d-stage-wrap {
+    min-height: 250px;
+  }
+}
+
+

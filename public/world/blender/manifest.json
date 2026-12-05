@@ -2,20 +2,20 @@
   "blender": "4.5.16 LTS",
   "files": {
     "aeris-bottle-mobile.webp": {
-      "bytes": 6316,
-      "sha256": "fcac3aaf78e6c6de3ef2114f0bd1cfc57c6d0b3996088fd646df129d55b09135"
+      "bytes": 19804,
+      "sha256": "5c5b6808c37e519a8b10e577bd26afdd28da5a82c97b231f221269997d70956f"
     },
     "aeris-bottle.blend": {
       "bytes": 850689,
       "sha256": "7a712004cc600255af5b2e16a8225b9beaa22bf34e372d721107ea8810dee7f6"
     },
     "aeris-bottle.glb": {
-      "bytes": 141680,
-      "sha256": "f71eb04977979ae4fc55f794d318bb15a990b8a8eb57af8d1d9a7820b1b11a47"
+      "bytes": 737300,
+      "sha256": "0658f1a018b4505d6ea344d7496c204fdc5472b69bee3afeae7b5eb5c0952320"
     },
     "aeris-bottle.webp": {
-      "bytes": 7924,
-      "sha256": "37d89e54d8aa2d131e85855f67b5a5dda3fc2fb8d2151b0453259283dd998da1"
+      "bytes": 25536,
+      "sha256": "ad997932f0fc1d1128e1161ff8d077d9216a6edfa7d6e582cdba51553f15a010"
     },
     "orbit-asteroids-mobile.webp": {
       "bytes": 5514,
@@ -66,84 +66,108 @@
       "sha256": "bdbecd2d5c137592ea0d68de1240bb42159c1e6cbe81c3eec4fdeb075d69c529"
     },
     "stillform-chair-mobile.webp": {
-      "bytes": 9820,
-      "sha256": "e82cffee0b7e08130a1d22e5dd48d21851e7b10140f77b32dd57cc3ec4d03f70"
+      "bytes": 20758,
+      "sha256": "3db9017a7f906d23b6146d0b54c96f53cf178a0d2a8742fe737f635464e8c639"
     },
     "stillform-chair.blend": {
       "bytes": 991944,
       "sha256": "57f756425f7f64f2e86e4c9bc4f7622a6b45f122103b2ff547f2f5991b218e2a"
     },
     "stillform-chair.glb": {
-      "bytes": 160372,
-      "sha256": "bcfab62f04930453ce4e5d5822fdcefbf80b60394d4b75e65ce5de48681fd01e"
+      "bytes": 734680,
+      "sha256": "10cad5d1c1c8f2a782ccacdf46fad31fade9ca44a63a0a1bcabc24401e92381c"
     },
     "stillform-chair.webp": {
-      "bytes": 12304,
-      "sha256": "71cbe77ab0a8a72f4f67b2723dc7180231e4eea7d0db9ee2be3504d106b97c9a"
+      "bytes": 15986,
+      "sha256": "ed905a6c9b681bada02e26f0aca90c8fd538d295d64d7aee8f193b8bb2f13528"
     },
     "maison-vela-pendant-mobile.webp": {
-      "bytes": 12290,
-      "sha256": "344598898e73ec96a816faeaa55cfd97052806bd11277590e7afbf905c4dda82"
+      "bytes": 17934,
+      "sha256": "ae150df8bca64b8dcdc123c3527e6a68c31a0d21441fcce54a43c518d176929b"
     },
     "maison-vela-pendant.blend": {
       "bytes": 2470404,
       "sha256": "27f30f5b1050c29d7aa85359733c876d515b2289977561ac63751e67ca480139"
     },
     "maison-vela-pendant.glb": {
-      "bytes": 1877072,
-      "sha256": "dc7dfd36613e13ddd640e4469c32b3d9c9ecf2783862af076c48c329cafc6ed4"
+      "bytes": 1037836,
+      "sha256": "5dffe959394bc39a5277714a82c819516973655ec1fe56bf9aaf7034723e4da4"
     },
     "maison-vela-pendant.webp": {
-      "bytes": 14582,
-      "sha256": "5195c82fe10b75fd66d8213d32033758f6a8618dd8c51f77edf1435bfb25afef"
+      "bytes": 19120,
+      "sha256": "b86648412d7065af363c108eb2155ec5f4b74d57de96aa81ad68c505c07117e4"
     },
     "northline-relief-mobile.webp": {
-      "bytes": 9280,
-      "sha256": "99ca9160ecd1d8292326615ef0d826ca96ee761804031f7a40782acdbcb6dd7f"
+      "bytes": 24442,
+      "sha256": "94eb9efdaf1ed3b9e93453b66c1943a0d082f61831190e2a76db61504d3fc2f4"
     },
     "northline-relief.blend": {
       "bytes": 826804,
       "sha256": "1df6f95be5c95ab9c22e0868e231ea2b017cf670e780d41b65359368cbd9cecb"
     },
     "northline-relief.glb": {
-      "bytes": 476428,
-      "sha256": "ddfe92d57144f980d3116035c717177cf449e7a5e95b3b9df823204addec3d19"
+      "bytes": 1121192,
+      "sha256": "be2ae10778a21d462419afb87b3da936bf76ada12f59d792b4417379ae3f2d24"
     },
     "northline-relief.webp": {
-      "bytes": 11640,
-      "sha256": "71d5c82bba20eb6f9facfee614f49c72fdbbd4c6a15f8b6ea78e71f5b17ec197"
+      "bytes": 36832,
+      "sha256": "01e000087e8a741424a5aa3ffe79520a8ba6a9395251c9242b569066e0247c6f"
     },
     "quest-mart-mosswood-mobile.webp": {
-      "bytes": 8170,
-      "sha256": "4d9c90393c4b668b8f4bd3b2a0357d2b1dd7e1f922f9d926e024e8c8c1f10d70"
+      "bytes": 16590,
+      "sha256": "a2ab5569d5f5658723856c33bfa8f33404b0773db93168ccbfbc242f45b61d91"
     },
     "quest-mart-mosswood.blend": {
       "bytes": 595545,
       "sha256": "f9ccab7e8063f97526e6b52d8b82190de71e0b40262b42ddb63aee61eff76dde"
     },
     "quest-mart-mosswood.glb": {
-      "bytes": 26308,
-      "sha256": "b9c9a0317d7b46b5278099a03e71b28bd1f563e61f4072bc7a1cb394933f4afc"
+      "bytes": 524872,
+      "sha256": "c1fdaf4a4cb5fc448399d31dc1be360c95faac3f91107f57f1fb8c22279bfbd5"
     },
     "quest-mart-mosswood.webp": {
-      "bytes": 9120,
-      "sha256": "a6690af26478aa6463f6b0f0439142f27d23fa7c0a6b5d9146b2242315cac448"
+      "bytes": 21320,
+      "sha256": "950aafa479531c7eca75b9983c8506521c25317d510eeee3687d7c9209735197"
     },
     "stillform-bench-mobile.webp": {
-      "bytes": 9754,
-      "sha256": "116ae3dbf8a1f92c9035c4111e1d16c573fa3f200a6d5715915abbaf9c1a6f4c"
+      "bytes": 17792,
+      "sha256": "2872a028e2aab128c223e41e6045b54c1d3cdf8eb2321bd832d9e9147c0af7d4"
     },
     "stillform-bench.blend": {
       "bytes": 836235,
       "sha256": "8f1c4c69fcca8b641f6d22370d2daef410c039f006d8c1ce98f77019a5b49db7"
     },
     "stillform-bench.glb": {
-      "bytes": 114008,
-      "sha256": "f921b059189d2c302e3a07a446160fbf4aabb5677966a0e4f27b23691c598d46"
+      "bytes": 632652,
+      "sha256": "49847e6ce0a758f359dbba3b5fa376ad0e0a329fa61a7a55fc36542af3772829"
     },
     "stillform-bench.webp": {
-      "bytes": 11846,
-      "sha256": "8edf23bb5766290c729b1c161f45b46a8c6615f4ebff863da7af3e51efe027ce"
+      "bytes": 13780,
+      "sha256": "36c19f2773e62c684a38333d332d4db5f5a5c7faba213c83c69f39784f1cd92d"
+    },
+    "maison-vela-orbit.glb": {
+      "bytes": 346412,
+      "sha256": "dcedf1486e136fcb1cbe2edbedfde13f223160a071c4af570be31fcaa86eb5b5"
+    },
+    "maison-vela-arc.glb": {
+      "bytes": 287260,
+      "sha256": "1b772ab196b46d9fefb27d817c83d6bb39e2cdc3e694998335e2004a1b1230e2"
+    },
+    "maison-vela-orbit.webp": {
+      "bytes": 23936,
+      "sha256": "0fb6c1220ec2247612b111f39222932d14af5a08bac83e41ba7dc65d8c8588ac"
+    },
+    "maison-vela-orbit-mobile.webp": {
+      "bytes": 21676,
+      "sha256": "b6f668ab2a0f26999c3af2e4e07964d3f86b35ad109f30f2df27eede7a3a21d5"
+    },
+    "maison-vela-arc.webp": {
+      "bytes": 31002,
+      "sha256": "39c60f02858296e54f6785e40cd4e83ba07e8af9c81ee48b4cf9228bc746c470"
+    },
+    "maison-vela-arc-mobile.webp": {
+      "bytes": 28188,
+      "sha256": "a32e4f58fb360e1da21c132bf188bad2fdcb7ce394dc85767f23abdee994edb9"
     }
   }
 }
