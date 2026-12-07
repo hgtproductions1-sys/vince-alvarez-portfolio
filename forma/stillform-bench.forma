@@ -1,0 +1,72 @@
+# Stillform "Gather Bench" — 3-Bay Solid Oak & Woven Paper-Cord Dining Bench (Forma-Pipe)
+# Grounded strictly at z=0 with authentic low-slung Scandinavian bench proportions (z=0.66),
+# splayed tapered oak legs, mortised rails, bay dividers, H-stretchers, and 3 paper-cord bays.
+
+def circ2d(r, n=24) = [(r * cos(2 * pi * i / n), r * sin(2 * pi * i / n)) for i in range(n)]
+
+# Splayed tapered oak legs swept cleanly from floor (z=0) to apron (z=0.66)
+oak_leg_fr = sweep(
+  circ2d(0.030, 24),
+  bezier([(1.05, -0.36, 0.0), (1.00, -0.33, 0.34), (0.96, -0.31, 0.66)], segs=20),
+  scale_end=1.24
+)
+  | align_z0(0.0)
+  | smooth(angle=42)
+  | unwrap()
+  | mat("oak_wood_frame", color=(0.73, 0.55, 0.35), metallic=0.02, roughness=0.44)
+
+oak_leg_rr = oak_leg_fr | mirror(y)
+oak_leg_fl = oak_leg_fr | mirror(x)
+oak_leg_rl = oak_leg_rr | mirror(x)
+
+# Mortised long oak apron rails, end rails, bay dividers & low stretchers
+oak_apron_front = box(2.04, 0.064, 0.076, at=(0, -0.31, 0.64))
+  | bevel(all, 0.015, segs=2)
+  | smooth(angle=40)
+  | unwrap()
+  | mat("oak_wood_frame", color=(0.73, 0.55, 0.35), metallic=0.02, roughness=0.44)
+oak_apron_rear = oak_apron_front | mirror(y)
+
+oak_apron_right = box(0.064, 0.64, 0.076, at=(0.96, 0, 0.64))
+  | bevel(all, 0.015, segs=2)
+  | smooth(angle=40)
+  | unwrap()
+  | mat("oak_wood_frame", color=(0.73, 0.55, 0.35), metallic=0.02, roughness=0.44)
+oak_apron_left = oak_apron_right | mirror(x)
+
+oak_divider_r = box(0.054, 0.60, 0.072, at=(0.33, 0, 0.64))
+  | bevel(all, 0.013, segs=2)
+  | smooth(angle=40)
+  | unwrap()
+  | mat("oak_wood_frame", color=(0.73, 0.55, 0.35), metallic=0.02, roughness=0.44)
+oak_divider_l = oak_divider_r | mirror(x)
+
+oak_end_stretcher_r = tube([(1.00, -0.33, 0.24), (1.00, 0.33, 0.24)], r=0.021)
+  | smooth(angle=42)
+  | mat("oak_wood_stretcher", color=(0.73, 0.55, 0.35), metallic=0.02, roughness=0.44)
+oak_end_stretcher_l = oak_end_stretcher_r | mirror(x)
+
+oak_long_stretcher = tube([(-1.00, 0.0, 0.24), (1.00, 0.0, 0.24)], r=0.019)
+  | smooth(angle=42)
+  | mat("oak_wood_stretcher", color=(0.73, 0.55, 0.35), metallic=0.02, roughness=0.44)
+
+# 3 Sculpted envelope-woven Danish paper-cord saddle panels
+def bay_z(u, v) = 0.692 - 0.024 * (1.0 - u * u) * (1.0 - 0.4 * v * v) + 0.0038 * sin((abs(u) + abs(v)) * 38.0)
+
+cord_weave_center = sheet([
+  [(-0.295 + 0.59 * i / 20, -0.290 + 0.58 * j / 20, bay_z(-1.0 + 2.0 * i / 20, -1.0 + 2.0 * j / 20)) for i in range(21)]
+  for j in range(21)
+], t=0.044)
+  | smooth(angle=42)
+  | unwrap()
+  | mat("cord_weave_seat", color=(0.86, 0.79, 0.67), metallic=0.0, roughness=0.82)
+
+cord_weave_right = sheet([
+  [(0.362 + 0.565 * i / 20, -0.290 + 0.58 * j / 20, bay_z(-1.0 + 2.0 * i / 20, -1.0 + 2.0 * j / 20)) for i in range(21)]
+  for j in range(21)
+], t=0.044)
+  | smooth(angle=42)
+  | unwrap()
+  | mat("cord_weave_seat", color=(0.86, 0.79, 0.67), metallic=0.0, roughness=0.82)
+
+cord_weave_left = cord_weave_right | mirror(x)

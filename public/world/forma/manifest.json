@@ -1,0 +1,346 @@
+{
+  "engine": "forma-3d",
+  "version": "0.4.5",
+  "repository": "https://github.com/wrong-nebula/forma",
+  "strictWatertight": true,
+  "models": {
+    "aeris-bottle": {
+      "source": "forma/aeris-bottle.forma",
+      "parts": 6,
+      "verts": 2552,
+      "tris": 5080,
+      "watertight": true,
+      "evalMs": 646.4,
+      "glbBytes": 147400
+    },
+    "aurel-house-maquette": {
+      "source": "forma/aurel-house-maquette.forma",
+      "parts": 5,
+      "verts": 921,
+      "tris": 1822,
+      "watertight": true,
+      "evalMs": 666.08,
+      "glbBytes": 86840
+    },
+    "cherry-byte-camera": {
+      "source": "forma/cherry-byte-camera.forma",
+      "parts": 7,
+      "verts": 1900,
+      "tris": 3776,
+      "watertight": true,
+      "evalMs": 73.96,
+      "glbBytes": 95096
+    },
+    "cherry-byte-charm": {
+      "source": "forma/cherry-byte-charm.forma",
+      "parts": 6,
+      "verts": 3579,
+      "tris": 7142,
+      "watertight": true,
+      "evalMs": 131.39,
+      "glbBytes": 141896
+    },
+    "maison-vela-arc": {
+      "source": "forma/maison-vela-arc.forma",
+      "parts": 1,
+      "verts": 2546,
+      "tris": 5088,
+      "watertight": true,
+      "evalMs": 1849.19,
+      "glbBytes": 142240
+    },
+    "maison-vela-orbit": {
+      "source": "forma/maison-vela-orbit.forma",
+      "parts": 1,
+      "verts": 8192,
+      "tris": 16384,
+      "watertight": true,
+      "evalMs": 6741.72,
+      "glbBytes": 406604
+    },
+    "maison-vela-pendant": {
+      "source": "forma/maison-vela-pendant.forma",
+      "parts": 3,
+      "verts": 1242,
+      "tris": 2476,
+      "watertight": true,
+      "evalMs": 285.86,
+      "glbBytes": 88484
+    },
+    "northline-relief": {
+      "source": "forma/northline-relief.forma",
+      "parts": 4,
+      "verts": 2632,
+      "tris": 5248,
+      "watertight": true,
+      "evalMs": 1633.25,
+      "glbBytes": 150596
+    },
+    "orbit-asteroids": {
+      "source": "forma/orbit-asteroids.forma",
+      "parts": 3,
+      "verts": 3170,
+      "tris": 6328,
+      "watertight": true,
+      "evalMs": 220.82,
+      "glbBytes": 130800
+    },
+    "orbit-station": {
+      "source": "forma/orbit-station.forma",
+      "parts": 4,
+      "verts": 2656,
+      "tris": 5316,
+      "watertight": true,
+      "evalMs": 95.84,
+      "glbBytes": 112528
+    },
+    "orbit-transport": {
+      "source": "forma/orbit-transport.forma",
+      "parts": 7,
+      "verts": 3275,
+      "tris": 6514,
+      "watertight": true,
+      "evalMs": 212.51,
+      "glbBytes": 143492
+    },
+    "orbital-relay-drone": {
+      "source": "forma/orbital-relay-drone.forma",
+      "parts": 5,
+      "verts": 3657,
+      "tris": 7286,
+      "watertight": true,
+      "evalMs": 100.34,
+      "glbBytes": 151104
+    },
+    "quest-mart-console": {
+      "source": "forma/quest-mart-console.forma",
+      "parts": 7,
+      "verts": 1102,
+      "tris": 2172,
+      "watertight": true,
+      "evalMs": 88.27,
+      "glbBytes": 71224
+    },
+    "quest-mart-mosswood": {
+      "source": "forma/quest-mart-mosswood.forma",
+      "parts": 6,
+      "verts": 306,
+      "tris": 600,
+      "watertight": true,
+      "evalMs": 39.71,
+      "glbBytes": 34728
+    },
+    "stillform-bench": {
+      "source": "forma/stillform-bench.forma",
+      "parts": 16,
+      "verts": 8376,
+      "tris": 16648,
+      "watertight": true,
+      "evalMs": 478.03,
+      "glbBytes": 470708
+    },
+    "stillform-chair": {
+      "source": "forma/stillform-chair.forma",
+      "parts": 14,
+      "verts": 6906,
+      "tris": 13740,
+      "watertight": true,
+      "evalMs": 1868.15,
+      "glbBytes": 380328
+    }
+  },
+  "files": {
+    "aeris-bottle-mobile.webp": {
+      "bytes": 14492,
+      "sha256": "32e18df482203ba5a55813d1d11bb754de429ec2b58a527d77daec989e38e51b"
+    },
+    "aeris-bottle.glb": {
+      "bytes": 147400,
+      "sha256": "c9a1355be52976876b44fe68112ac35eba314c3654a41ccc3256196641912d96"
+    },
+    "aeris-bottle.webp": {
+      "bytes": 19104,
+      "sha256": "7accd5c2a0df03145e4b1b269fb33ad007f4d27af99506df5fa40401f3243812"
+    },
+    "aurel-house-maquette-mobile.webp": {
+      "bytes": 16616,
+      "sha256": "e95e2a8e429676a73ff50328e153df25e7736b419bf17517be66880ff4c9532a"
+    },
+    "aurel-house-maquette.glb": {
+      "bytes": 86840,
+      "sha256": "1e4b81b4d62a47966f9b3bc95d85c6ee5629f16f3d695664151bc135053d18df"
+    },
+    "aurel-house-maquette.webp": {
+      "bytes": 19314,
+      "sha256": "3d29301a38221add354b1b9a7a996d60f8bb528b24d9aeae1c12f19647fe416b"
+    },
+    "cherry-byte-camera-mobile.webp": {
+      "bytes": 15982,
+      "sha256": "811d018d316b7410e04f2c572967dd822eb952eb099223ac059b8050379c358c"
+    },
+    "cherry-byte-camera.glb": {
+      "bytes": 95096,
+      "sha256": "4dff52df0009496de4301e6e915b3ff6827eff759da392ca39a5b58887ed26fa"
+    },
+    "cherry-byte-camera.webp": {
+      "bytes": 21570,
+      "sha256": "d31fdf2773362fbf4c3dbb9f672733f6e5ce70f340a9f484e764e14b41b5d6e4"
+    },
+    "cherry-byte-charm-mobile.webp": {
+      "bytes": 23942,
+      "sha256": "ed183decf1c8f58df105577dfc950c2ac53246fe9d954d93d402b11c485e95fc"
+    },
+    "cherry-byte-charm.glb": {
+      "bytes": 141896,
+      "sha256": "e4de599eb62900d5884ecb064e2cf297a7a69be1a68fef3acc534560457e88fa"
+    },
+    "cherry-byte-charm.webp": {
+      "bytes": 24828,
+      "sha256": "81dedbf19fdc6118b980c653f05b4eab9b03ff6da6a330f222cbe577d5f28368"
+    },
+    "maison-vela-arc-mobile.webp": {
+      "bytes": 18202,
+      "sha256": "8b1a6835224c2d5b5a0657cb14dc54583cd411c0ead432569b6f83cf15a5960a"
+    },
+    "maison-vela-arc.glb": {
+      "bytes": 142240,
+      "sha256": "67abf5407217cd17c638090b064d7d9e4dc4572464869d2781f51e34fd298fea"
+    },
+    "maison-vela-arc.webp": {
+      "bytes": 19258,
+      "sha256": "d29d6f9f24220d6970d8ea2bc4f316836bab6a782f63c24a2bfe49478c3a803d"
+    },
+    "maison-vela-orbit-mobile.webp": {
+      "bytes": 20158,
+      "sha256": "669f4014511410e19fa8c96036e0fe127efba19a9ac15513be0afc71081eb865"
+    },
+    "maison-vela-orbit.glb": {
+      "bytes": 406604,
+      "sha256": "50954eb4979106e35ed83371baddf705de1520dfcd50924d7f20d97dc41e8206"
+    },
+    "maison-vela-orbit.webp": {
+      "bytes": 22308,
+      "sha256": "4b408c98b46ae5daf596552a1c54c6bd90b556899625bc41cf8bd337742a6e06"
+    },
+    "maison-vela-pendant-mobile.webp": {
+      "bytes": 23182,
+      "sha256": "2828b99c81988f86faa1986db74dcfba339877bf7ae9bec12ec1d95ae45608ed"
+    },
+    "maison-vela-pendant.glb": {
+      "bytes": 88484,
+      "sha256": "72995936b42a903d7146cf3eb1bd58c486be11320bbad7e499c769682ee02118"
+    },
+    "maison-vela-pendant.webp": {
+      "bytes": 24876,
+      "sha256": "fdf1c069b2b9069d41db1c78b5feb29e143a12ea29eaf93e3153abcdd9e75dff"
+    },
+    "northline-relief-mobile.webp": {
+      "bytes": 16430,
+      "sha256": "de0d69c55f63755fcee2d1dc8a607793f0d0ab9e37624ebb635fb7bdb911011b"
+    },
+    "northline-relief.glb": {
+      "bytes": 150596,
+      "sha256": "fe79dfdc72d82ff52ffcd73a621caedcc71bf8917be0c5655d3e6fda6cc09a7a"
+    },
+    "northline-relief.webp": {
+      "bytes": 23958,
+      "sha256": "d0e88d4d95396b05eaa24e39e92611abb98691b855bff2148cd7cc840c34a590"
+    },
+    "orbit-asteroids-mobile.webp": {
+      "bytes": 10198,
+      "sha256": "ceee6f53143a2fcf062fa90e3693bb829fed3d70a87d80011724ced2dfd49800"
+    },
+    "orbit-asteroids.glb": {
+      "bytes": 130800,
+      "sha256": "171755b75cc103cff3b86cc34741208018728518f3eb7eff3872cd493be67eae"
+    },
+    "orbit-asteroids.webp": {
+      "bytes": 7630,
+      "sha256": "b0e3a2f0740a6d3ffd4e0a8ac493742b9bee445e9ac79ed92323bc343692bc0d"
+    },
+    "orbit-station-mobile.webp": {
+      "bytes": 29456,
+      "sha256": "9429ec5ce2491a23c71e16dc80bc50c35d611cf0ea6e241f8b12f49478a5c80e"
+    },
+    "orbit-station.glb": {
+      "bytes": 112528,
+      "sha256": "15c461ecaf0343e51bf02b6ad0da2b2a1dec49c1d68cb0212c9aeffda90ff069"
+    },
+    "orbit-station.webp": {
+      "bytes": 26862,
+      "sha256": "588aa64187f31eae7f381cbc4e53fc0be1ba3fa41a08c74ecfbaaa1948f8f3da"
+    },
+    "orbit-transport-mobile.webp": {
+      "bytes": 14858,
+      "sha256": "8a8ce9fae5f971ea8990a3914a4f45b2f32ce1c83a48434e317c1f4dd513ff36"
+    },
+    "orbit-transport.glb": {
+      "bytes": 143492,
+      "sha256": "e180f33a4c28ddc0a70ce58c57d794bbb1b513a5cbe83bad978e24699a67eccc"
+    },
+    "orbit-transport.webp": {
+      "bytes": 16408,
+      "sha256": "5fb0b7b17933b7675e95d85fe2a6cad265a86ed4dbf15addb0d59147b449020d"
+    },
+    "orbital-relay-drone-mobile.webp": {
+      "bytes": 27092,
+      "sha256": "ccc9242a68059b33f7fce4e200bbf87248bb402b4ddab5f2dcbf4e7e91630cbf"
+    },
+    "orbital-relay-drone.glb": {
+      "bytes": 151104,
+      "sha256": "de6b099e48ca9d61dfa7b5ba462c0b757d3e21714969a57dea2158b8cd7119b8"
+    },
+    "orbital-relay-drone.webp": {
+      "bytes": 28818,
+      "sha256": "849bd37a75f73ada65c5830ea27aca94232c4c5ea09133bca335e1f54c53e81f"
+    },
+    "quest-mart-console-mobile.webp": {
+      "bytes": 16122,
+      "sha256": "14bfd4a8eec2447586570b799fb4b49f4ccb5e62e709bbaf3931fa327c4d803b"
+    },
+    "quest-mart-console.glb": {
+      "bytes": 71224,
+      "sha256": "bed26c721a1df271e3d0a823ce126095fa473d06efde8458ef33c7335e30bb47"
+    },
+    "quest-mart-console.webp": {
+      "bytes": 20858,
+      "sha256": "8cb16e4d88d2873528b44e55b75d52a47b9c0004d1ed503448d97f1a17a2b22c"
+    },
+    "quest-mart-mosswood-mobile.webp": {
+      "bytes": 16078,
+      "sha256": "a5cba707aa64bb7434fc07690db8099bfb5f00670737070be2c07b4fcdb1875d"
+    },
+    "quest-mart-mosswood.glb": {
+      "bytes": 34728,
+      "sha256": "d61e3cf01a44c5f99df3ae5bb4e1d455e5d302d5d8cbe12db4166f4c6400c466"
+    },
+    "quest-mart-mosswood.webp": {
+      "bytes": 20494,
+      "sha256": "ea68d0bddf8289239e27723c23e9a5f0f49edb5c90f461ef65dc035d0e18d2e7"
+    },
+    "stillform-bench-mobile.webp": {
+      "bytes": 17490,
+      "sha256": "6f1342cbf16e0becf2f5e4ffa3356ad8720cacdd75961d4b68045b478e59c6e2"
+    },
+    "stillform-bench.glb": {
+      "bytes": 470708,
+      "sha256": "c0e543ff567dbf0bbb902120cbb078e7da117d22137ff88a97ff0eabf59fccf9"
+    },
+    "stillform-bench.webp": {
+      "bytes": 13494,
+      "sha256": "167930bd92a443161762376760fba40f27d7ef2e74ae792952dabafd01159163"
+    },
+    "stillform-chair-mobile.webp": {
+      "bytes": 17046,
+      "sha256": "284c2d716cf89c4f67e41e5086d5cbeaef4c8c82525a68061312aa0a66e0fcff"
+    },
+    "stillform-chair.glb": {
+      "bytes": 380328,
+      "sha256": "8aed685984a3667e9d9b0417323fc44e28dfd9d19d68f36408827267059f3762"
+    },
+    "stillform-chair.webp": {
+      "bytes": 13386,
+      "sha256": "3e700e00fe893dd0e3611d2cc44d959d4a0a60f80d88530c9730783ee5418b0d"
+    }
+  }
+}

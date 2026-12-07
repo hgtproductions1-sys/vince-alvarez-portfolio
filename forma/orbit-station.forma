@@ -1,0 +1,46 @@
+# Orbital Telemetry & Centrifuge Station — Act 3 Exterior Silhouette (Forma-Pipe)
+# Replaces headless Blender orbit-station.glb with a precision Forma orbital station.
+
+# Central pressurized command & docking core
+_core_spine = cyl(0.34, 2.35, segs=32, at=(0, 0, 0))
+  | bevel(outer_rim, 0.04, segs=2)
+  | add(cyl(0.52, 0.48, segs=16, at=(0, 0, 0)) | bevel(outer_rim, 0.04, segs=2))
+  | add(cyl(0.24, 0.28, segs=24, at=(0, 0, 1.24)))
+  | cut(cyl(0.14, 0.22, segs=24, at=(0, 0, 1.34)))
+
+station_core = _core_spine
+  | smooth(angle=34)
+  | mat("graphite_modular_frame", color=(0.10, 0.15, 0.20), metallic=0.78, roughness=0.34)
+
+# Rotating outer habitat centrifuge ring + 4 radial transfer spokes
+_hab_ring = torus(1.36, 0.16, at=(0, 0, -0.12))
+_spoke_x = cyl(0.068, 2.56, segs=18, axis=x, at=(0, 0, -0.12))
+_spoke_y = cyl(0.068, 2.56, segs=18, axis=y, at=(0, 0, -0.12))
+
+habitat_wheel = _hab_ring
+  | add(_spoke_x)
+  | add(_spoke_y)
+  | smooth(angle=42)
+  | mat("titanium_pressure_hull", color=(0.18, 0.26, 0.34), metallic=0.72, roughness=0.32)
+
+# Illuminated telemetry & observation ring bands
+_glow_upper = torus(1.36, 0.024, at=(0, 0, 0.035))
+_glow_lower = torus(0.55, 0.022, at=(0, 0, 0.18))
+_dock_beacon = torus(0.21, 0.018, at=(0, 0, 1.38))
+
+telemetry_rings = _glow_upper
+  | add(_glow_lower)
+  | add(_dock_beacon)
+  | smooth(angle=48)
+  | mat("instrument_cyan_glow", color=(0.24, 0.78, 0.96), emissive=(0.18, 0.74, 0.96), emissive_strength=2.2, roughness=0.18)
+
+# Truss boom + 4 instanced photovoltaic solar array wings
+_solar_truss = box(3.65, 0.08, 0.08, at=(0, 0, 0.56))
+  | mat("truss_alloy", color=(0.24, 0.34, 0.42), metallic=0.82, roughness=0.30)
+solar_truss = _solar_truss
+
+_panel_wing = box(0.62, 1.38, 0.024)
+  | bevel(vertical, 0.02, segs=1)
+  | mat("photovoltaic_cell_glass", color=(0.05, 0.14, 0.26), metallic=0.42, roughness=0.14)
+
+inst(_panel_wing, at=[(-1.45, 0.82, 0.56), (-1.45, -0.82, 0.56), (1.45, 0.82, 0.56), (1.45, -0.82, 0.56)], name="solar_wing")

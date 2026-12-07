@@ -1,0 +1,40 @@
+# Northline Arctic Fjord & Alpine Relief — Multi-Strata Heightfield Diorama (Forma-Pipe)
+# Uses Forma's watertight sheet() surface thickening with natural coastal peninsula falloff,
+# exact vertex-registered snowpack strata (zero ridge z-fighting), specular fjord sea & slate plinth.
+
+# Natural coastal falloff + ridged multifractal elevation (32 x 20 grid -> 1,920 macro calls < 2048 cap!)
+def elev(x, y) = 0.27 + ((1.0 - (x / 2.48) * (x / 2.48)) * (1.0 - (y / 1.62) * (y / 1.62))) * ((1.02 / (1.0 + (x - 0.68) * (x - 0.68) * 0.78 + (y - 0.36) * (y - 0.36) * 1.25) + 0.82 / (1.0 + (x + 0.58) * (x + 0.58) * 1.15 + (y + 0.62) * (y + 0.62) * 1.55) + 0.66 / (1.0 + (x + 1.42) * (x + 1.42) * 2.1 + (y - 0.46) * (y - 0.46) * 2.1)) * (0.42 + 0.42 * (1.0 - abs(sin((x + 0.22 * sin(y * 1.5)) * 1.55 + 0.55 * sin((y + 0.20 * cos(x * 1.3)) * 1.85)))) + 0.24 * (1.0 - abs(cos((y + 0.20 * cos(x * 1.3)) * 2.35 - (x + 0.22 * sin(y * 1.5)) * 1.25))))) - 0.20 / (1.0 + (y - (0.28 * x - 0.08)) * (y - (0.28 * x - 0.08)) * 4.8)
+
+# Exact vertex-registered snowline: -0.105 below rock under z=0.56, smooth +0.075 glacier cap above z=0.56
+def snow_z(e) = e - 0.105 + 0.180 * (0.5 + 0.5 * (e - 0.56) / sqrt((e - 0.56) * (e - 0.56) + 0.0045))
+
+# 1. Exposed dark Arctic gneiss & coastal basalt bedrock massif
+alpine_terrain = sheet([
+  [(-2.34 + 4.68 * i / 31, -1.51 + 3.02 * j / 19, elev(-2.34 + 4.68 * i / 31, -1.51 + 3.02 * j / 19)) for i in range(32)]
+  for j in range(20)
+], t=0.085)
+  | smooth(angle=46)
+  | unwrap()
+  | mat("arctic_gneiss_terrain", color=(0.17, 0.22, 0.27), metallic=0.05, roughness=0.86)
+
+# 2. High-altitude wind-sculpted alpine snowpack (registered to identical x,y grid!)
+alpine_snowpack = sheet([
+  [(-2.34 + 4.68 * i / 31, -1.51 + 3.02 * j / 19, snow_z(elev(-2.34 + 4.68 * i / 31, -1.51 + 3.02 * j / 19))) for i in range(32)]
+  for j in range(20)
+], t=0.052)
+  | smooth(angle=52)
+  | unwrap()
+  | mat("alpine_glacier_snow", color=(0.93, 0.96, 0.99), metallic=0.0, roughness=0.48)
+
+# 3. Specular translucent Arctic fjord sea filling the central glacial sound & bays (top at z = 0.36)
+fjord_water = box(4.70, 3.04, 0.26, z0=0.10)
+  | bevel(vertical, 0.05, segs=2)
+  | smooth(angle=35)
+  | mat("arctic_fjord_water", color=(0.07, 0.29, 0.42), metallic=0.08, roughness=0.05, transmission=0.54, ior=1.333)
+
+# 4. Beveled dark slate cartographic plinth (named plinth so trail raycaster ignores base!)
+cartographic_plinth = box(4.82, 3.14, 0.11, z0=0.0)
+  | bevel(vertical, 0.06, segs=3)
+  | bevel(top_rim, 0.018, segs=1)
+  | smooth(angle=32)
+  | mat("slate_cartographic_plinth", color=(0.08, 0.12, 0.17), metallic=0.14, roughness=0.64)

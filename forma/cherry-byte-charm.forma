@@ -1,0 +1,56 @@
+# Cherry Byte "Double Cherry" — Refractive Ruby-Pink Blown Glass Charm & Chrome Clasp (Forma-Pipe)
+# Twin dimpled ruby-glass cherries, curved botanical stems, sculpted leaf, and liquid-chrome clasp.
+
+# Twin blown ruby-pink glass cherries with top stem dimple cuts (scaled at origin before move!)
+_cherry_l = sphere(0.32)
+  | scale(1.04, 0.98, 0.94)
+  | move(-0.30, -0.04, 0.32)
+  | cut(sphere(0.11, at=(-0.28, -0.04, 0.62)))
+
+_cherry_r = sphere(0.30)
+  | scale(1.04, 0.98, 0.94)
+  | move(0.31, 0.05, 0.38)
+  | cut(sphere(0.10, at=(0.29, 0.05, 0.66)))
+
+ruby_glass_cherries = _cherry_l
+  | add(_cherry_r)
+  | smooth(angle=60)
+  | mat("refractive_ruby_glass", color=(1.0, 0.18, 0.54), metallic=0.0, roughness=0.03, transmission=0.88, ior=1.52)
+
+# Twin arching botanical stems meeting at top chrome collar
+_stem_l = tube(bezier([(-0.28, -0.04, 0.54), (-0.22, -0.02, 0.92), (-0.08, 0.0, 1.18), (0.0, 0.0, 1.34)], segs=24), r=0.028)
+_stem_r = tube(bezier([(0.29, 0.05, 0.58), (0.24, 0.03, 0.94), (0.09, 0.01, 1.18), (0.0, 0.0, 1.34)], segs=24), r=0.028)
+
+cherry_stems = _stem_l
+  | add(_stem_r)
+  | smooth(angle=48)
+  | mat("botanical_lime_stem", color=(0.52, 0.80, 0.14), metallic=0.02, roughness=0.28)
+
+# Sculpted glossy acid-lime acrylic leaf built at origin, rotated, then attached at stem junction (0, 0, 1.31)
+def leaf_w(u) = 0.018 + 0.145 * sin(u * pi) * (1.15 - 0.35 * u)
+cherry_leaf = sheet([
+  [(0.52 * i / 16, (-1.0 + 2.0 * j / 8) * leaf_w(i / 16), 0.07 * sin(i * pi / 16) - 0.09 * (i / 16) + 0.014 * abs(-1.0 + 2.0 * j / 8)) for i in range(17)]
+  for j in range(9)
+], t=0.020)
+  | rot(10, 18, -16)
+  | move(0.02, 0.0, 1.31)
+  | smooth(angle=48)
+  | mat("glossy_lime_acrylic", color=(0.66, 0.92, 0.24), metallic=0.04, roughness=0.14, transmission=0.35, ior=1.49)
+
+# Liquid-chrome stem cap, jump ring & Y2K split keyring (rotated around origin before translating!)
+chrome_stem_cap = cyl(0.062, 0.11, segs=28, at=(0, 0, 1.35))
+  | bevel(outer_rim, 0.016, segs=2)
+  | smooth(angle=48)
+  | mat("liquid_mirror_chrome", color=(0.95, 0.96, 0.99), metallic=1.0, roughness=0.05)
+
+chrome_jump_ring = torus(0.068, 0.020)
+  | rot(0, 90, 0)
+  | move(0, 0, 1.45)
+  | smooth(angle=48)
+  | mat("liquid_mirror_chrome", color=(0.95, 0.96, 0.99), metallic=1.0, roughness=0.05)
+
+chrome_split_ring = torus(0.175, 0.030)
+  | rot(90, 0, 0)
+  | move(0, 0, 1.63)
+  | smooth(angle=48)
+  | mat("liquid_mirror_chrome", color=(0.95, 0.96, 0.99), metallic=1.0, roughness=0.05)

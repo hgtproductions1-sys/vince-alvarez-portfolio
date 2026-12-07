@@ -226,11 +226,12 @@ export function createSculpture(T, route, mobile = false) {
 
     // Stepped limestone estate plinth
     platform('#c8bca4', 2.55, 0.14);
-    panel(0, 0.06, 0, 3.85, 2.75, 0.12, 0.14, bathStone).rotation.x = -Math.PI / 2;
-    panel(0, 0.14, -0.32, 3.25, 1.75, 0.09, 0.08, oakParquet).rotation.x = -Math.PI / 2;
+    const fallbackEstate = createGroup();
+    panel(0, 0.06, 0, 3.85, 2.75, 0.12, 0.14, bathStone, fallbackEstate).rotation.x = -Math.PI / 2;
+    panel(0, 0.14, -0.32, 3.25, 1.75, 0.09, 0.08, oakParquet, fallbackEstate).rotation.x = -Math.PI / 2;
 
     // Main Palladian Portico & Piano Nobile Facade
-    const villa = createGroup();
+    const villa = createGroup(fallbackEstate);
     panel(0, 1.08, -0.82, 2.85, 1.76, 0.52, 0.04, bathStone, villa, 0.012);
     // Rusticated ground cornice + upper entablature + classical triangular pediment
     panel(0, 0.88, -0.54, 2.94, 0.08, 0.12, 0.02, carvedStone, villa, 0.008);
@@ -267,12 +268,12 @@ export function createSculpture(T, route, mobile = false) {
     }
 
     // Reflecting Pool & Garden Parterre in foreground (+Z)
-    const garden = createGroup();
+    const garden = createGroup(fallbackEstate);
     panel(-0.42, 0.145, 0.68, 1.78, 0.82, 0.06, 0.08, carvedStone, garden).rotation.x = -Math.PI / 2;
     panel(-0.42, 0.165, 0.68, 1.58, 0.62, 0.03, 0.05, poolWater, garden).rotation.x = -Math.PI / 2;
 
     // Secluded Classical Folly Pavilion on the East Lawn (+X, +Z)
-    const folly = createGroup();
+    const folly = createGroup(fallbackEstate);
     folly.position.set(1.12, 0.14, 0.64);
     cylinder(0, 0.05, 0, 0.56, 0.1, carvedStone, folly, 36);
     for (let i = 0; i < 6; i++) {
@@ -298,8 +299,8 @@ export function createSculpture(T, route, mobile = false) {
       [0.54, 0.22],
       [1.62, 0.12],
     ]) {
-      taperedCylinder(tx, 0.22, tz, 0.085, 0.06, 0.15, terracotta, group, 20);
-      const tree = sphere(tx, 0.54, tz, 0.13, cypressLeaf, group, 3);
+      taperedCylinder(tx, 0.22, tz, 0.085, 0.06, 0.15, terracotta, fallbackEstate, 20);
+      const tree = sphere(tx, 0.54, tz, 0.13, cypressLeaf, fallbackEstate, 3);
       tree.scale.set(0.12, 0.34, 0.12);
     }
 
@@ -309,6 +310,7 @@ export function createSculpture(T, route, mobile = false) {
 
     update = ({ key }) => {
       const mode = key || 'garden';
+      fallbackEstate.visible = !showModel('estate', true);
       gardenGlow.emissiveIntensity = mode === 'garden' ? 2.2 : 0.75;
       drawingGlow.emissiveIntensity = mode === 'drawing' ? 2.3 : 0.75;
       follyLantern.material = mode === 'pavilion' ? gardenGlow : warmWindow;
@@ -700,8 +702,8 @@ export function createSculpture(T, route, mobile = false) {
       let labelNode = null;
       const legacyRules = [];
       root.traverse(node => {
-        if (/cotton-paper-label/i.test(node.name)) labelNode = node;
-        if (/letterpress-rule/i.test(node.name)) legacyRules.push(node);
+        if (/cotton[-_]paper[-_]label/i.test(node.name)) labelNode = node;
+        if (/letterpress[-_]rule/i.test(node.name)) legacyRules.push(node);
       });
       if (!labelNode?.geometry) return;
       for (const r of legacyRules) r.visible = false;
@@ -734,7 +736,7 @@ export function createSculpture(T, route, mobile = false) {
       });
       materials.set(labelMat, labelMat);
       variantLabel = new T.Mesh(planeGeo, labelMat);
-      variantLabel.position.set(0, 0, bb.max.z + 0.003);
+      variantLabel.position.set((bb.min.x + bb.max.x) * 0.5, (bb.min.y + bb.max.y) * 0.5, bb.max.z + 0.003);
       labelNode.add(variantLabel);
       currentLabelKey = '';
       drawLabel('light');
@@ -1358,7 +1360,11 @@ export function createSculpture(T, route, mobile = false) {
       const defaultKey = isCherry ? 'charm' : 'pocket-player';
       const active = key && items[key] ? key : defaultKey;
       for (const [name, item] of Object.entries(items)) item.visible = name === active;
-      if (showModel('mosswood', active === 'mosswood')) items.mosswood.visible = false;
+      for (const formaSlot of ['pocket-player', 'mosswood', 'charm', 'camera']) {
+        if (showModel(formaSlot, active === formaSlot) && items[formaSlot]) {
+          items[formaSlot].visible = false;
+        }
+      }
 
       if (isCherry) {
         const idx = ['charm', 'camera', 'headphones', 'star'].indexOf(active);
@@ -1419,7 +1425,8 @@ export function createSculpture(T, route, mobile = false) {
       const active = key && pieces[key] ? key : 'orbit';
       for (const slot of ['orbit', 'arc', 'line']) {
         const isActive = slot === active;
-        pieces[slot].visible = isActive && !showModel(slot, isActive);
+        const modelShown = showModel(slot, isActive);
+        pieces[slot].visible = isActive && !modelShown;
       }
     };
   }
@@ -1886,6 +1893,19 @@ export function createSculpture(T, route, mobile = false) {
       model.traverse(node => {
         if (!node.isMesh) return;
         node.receiveShadow = true;
+        if (slot === 'line' && /pearl|nacre/i.test((node.material?.name || '') + ' ' + node.name)) {
+          const nacre = new T.MeshPhysicalMaterial({
+            color: '#faf5ec',
+            metalness: 0.03,
+            roughness: 0.12,
+            clearcoat: 0.94,
+            clearcoatRoughness: 0.06,
+            iridescence: 0.88,
+            iridescenceIOR: 1.36,
+          });
+          materials.set(nacre, nacre);
+          node.material = nacre;
+        }
         const mats = Array.isArray(node.material) ? node.material : [node.material];
         node.castShadow = mats.some(material => !material.transmission || material.transmission < 0.45);
         for (const material of mats) {
@@ -1899,7 +1919,9 @@ export function createSculpture(T, route, mobile = false) {
             else if (/label|paper/.test(name)) surface(material, 'paper');
           } else if (slot === 'arc') {
             surface(material, 'metal');
-          } else if (slot === 'terrain' && /terrain|topography/.test(name)) {
+          } else if (slot === 'terrain' && /terrain|topography|gneiss/.test(name)) {
+            surface(material, 'stone');
+          } else if (slot === 'estate' && /terrace|limestone|slate/.test(name)) {
             surface(material, 'stone');
           }
         }
@@ -1920,12 +1942,19 @@ export function createSculpture(T, route, mobile = false) {
         const length = bounds.max.z - bounds.min.z;
         outer.scale.set(4.82 / width, 1.12 / height, 3.14 / length);
         outer.position.y = 0.02;
+      } else if (slot === 'estate') {
+        const width = bounds.max.x - bounds.min.x;
+        outer.scale.setScalar(3.76 / width);
+        outer.position.y = 0.01;
       } else {
         const targetHeights = {
           bottle: 2.52,
           chair: 2.04,
-          bench: 1.04,
+          bench: 0.82,
+          'pocket-player': 1.56,
           mosswood: 1.48,
+          charm: 1.56,
+          camera: 1.02,
           line: 1.42,
           orbit: 1.18,
           arc: 1.12,
@@ -1936,7 +1965,10 @@ export function createSculpture(T, route, mobile = false) {
           bottle: 0.16,
           chair: 0.0,
           bench: 0.0,
+          'pocket-player': 0.24,
           mosswood: 0.24,
+          charm: 0.24,
+          camera: 0.42,
           line: 0.34,
           orbit: 0.38,
           arc: 0.38,

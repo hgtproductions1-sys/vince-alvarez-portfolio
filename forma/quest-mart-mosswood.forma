@@ -1,0 +1,59 @@
+# Quest Mart "Mosswood Tales" — Molded Sage-ABS Retro Game Cartridge (Forma-Pipe)
+# Strict watertight boolean shell with top hardware lock notch, 4 rear/front grip ribs,
+# recessed forest-pine & golden-moon cover art sticker, insertion arrow, and 12 gold PCB pins.
+
+# Molded sage-ABS cartridge housing (-Y front face -> +Z in Three.js)
+_groove = box(0.92, 0.05, 0.018)
+cartridge_shell = box(1.08, 0.21, 1.28, z0=0.0)
+  | bevel(vertical, 0.045, segs=3)
+  | cut(box(0.18, 0.30, 0.16, at=(0.48, 0.0, 1.24)))
+  | cut(box(0.84, 0.04, 0.72, at=(0.0, -0.105, 0.66)))
+  | cut(box(0.86, 0.13, 0.18, at=(0.0, 0.0, 0.06)))
+  | cut(_groove, at=[(0, -0.11, 1.09 + 0.036 * i) for i in range(4)])
+  | cut(_groove, at=[(0, 0.11, 1.09 + 0.036 * i) for i in range(4)])
+  | smooth(angle=32)
+  | unwrap()
+  | mat("sage_abs_shell", color=(0.55, 0.67, 0.54), metallic=0.03, roughness=0.40)
+
+# Recessed glossy cover-art sticker base
+cover_sticker = box(0.81, 0.016, 0.69, at=(0.0, -0.092, 0.66))
+  | mat("sticker_parchment", color=(0.96, 0.91, 0.74), metallic=0.0, roughness=0.22)
+
+# Crisp low-relief layered Mosswood pine silhouettes & forest horizon on front cover sticker
+def pine_poly(w, h) = [
+  (-w * 0.22, 0.0), (w * 0.22, 0.0),
+  (w * 0.22, h * 0.16), (w, h * 0.16), (w * 0.35, h * 0.52),
+  (w * 0.78, h * 0.52), (0.0, h),
+  (-w * 0.78, h * 0.52), (-w * 0.35, h * 0.52),
+  (-w, h * 0.16), (-w * 0.22, h * 0.16)
+]
+
+_tree_l = extrude2d(pine_poly(0.14, 0.34), -0.009, 0.009) | rot(90, 0, 0) | move(-0.20, -0.101, 0.42)
+_tree_c = extrude2d(pine_poly(0.17, 0.44), -0.010, 0.010) | rot(90, 0, 0) | move(0.02, -0.102, 0.42)
+_tree_r = extrude2d(pine_poly(0.13, 0.30), -0.009, 0.009) | rot(90, 0, 0) | move(0.23, -0.101, 0.42)
+
+forest_art = box(0.79, 0.012, 0.11, at=(0.0, -0.100, 0.38))
+  | add(_tree_l)
+  | add(_tree_c)
+  | add(_tree_r)
+  | smooth(angle=30)
+  | mat("mosswood_pine_green", color=(0.20, 0.43, 0.26), metallic=0.02, roughness=0.35)
+
+golden_moon = cyl(0.075, 0.014, segs=28, axis=y, at=(0.22, -0.102, 0.85))
+  | smooth(angle=35)
+  | mat("harvest_moon_gold", color=(0.95, 0.73, 0.28), metallic=0.35, roughness=0.24)
+
+# Molded front insertion arrow triangle
+insert_arrow = extrude2d([(-0.068, 0.23), (0.068, 0.23), (0.0, 0.14)], -0.008, 0.008)
+  | rot(90, 0, 0)
+  | move(0, -0.106, 0.0)
+  | mat("dark_abs_accent", color=(0.14, 0.22, 0.29), metallic=0.05, roughness=0.48)
+
+# Internal dark-emerald FR-4 PCB edge board + 12 gold-plated contact fingers
+pcb_board = box(0.80, 0.032, 0.16, at=(0.0, 0.0, 0.08))
+  | mat("fr4_pcb_substrate", color=(0.10, 0.30, 0.20), metallic=0.10, roughness=0.45)
+
+_gold_pin = box(0.036, 0.042, 0.12)
+  | mat("gold_edge_contact", color=(0.94, 0.78, 0.34), metallic=0.96, roughness=0.16)
+
+inst(_gold_pin, at=[(-0.33 + 0.06 * i, 0.0, 0.065) for i in range(12)], name="pcb_gold_pin")

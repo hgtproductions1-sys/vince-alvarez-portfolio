@@ -1,0 +1,22 @@
+# Maison Vela "The Orbit Ring" — Sculptural 925 Sterling Silver Signet Ring (Forma-Pipe)
+# Pure boolean-free quad torus subdivided and sculpted via trilinear FFD lattice
+# into a tapered wide-crown comfort-fit signet ring with zero boolean creases or rim ripples.
+
+orbit_signet_ring = torus(0.465, 0.088)
+  | scale(1.0, 1.0, 1.58)
+  | subsurf(levels=1)
+  | deform("lattice", corners=[
+      (-0.56, -0.62, -0.255),
+      ( 0.56, -0.62, -0.255),
+      (-0.48,  0.48, -0.100),
+      ( 0.48,  0.48, -0.100),
+      (-0.56, -0.62,  0.255),
+      ( 0.56, -0.62,  0.255),
+      (-0.48,  0.48,  0.100),
+      ( 0.48,  0.48,  0.100)
+    ])
+  | rot(68, 14, -24)
+  | align_z0(0.0)
+  | smooth(angle=65)
+  | unwrap()
+  | mat("sterling_silver_925", color=(0.95, 0.95, 0.93), metallic=1.0, roughness=0.065)

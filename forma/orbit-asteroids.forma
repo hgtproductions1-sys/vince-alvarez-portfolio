@@ -1,0 +1,37 @@
+# Peripheral Orbital Asteroids — 3 Distinct Cratered Basaltic Boulders (Forma-Pipe)
+# Replaces headless Blender orbit-asteroids.glb with strict watertight CSG boulders.
+
+# Asteroid A: Elongated carbonaceous chondrite with impact craters
+asteroid_1 = sphere(0.56)
+  | scale(1.22, 0.76, 0.84)
+  | deform("lattice", corners=[
+      (-0.74, -0.44, -0.48), (0.68, -0.38, -0.42), (-0.62, 0.46, -0.50), (0.76, 0.42, -0.44),
+      (-0.66, -0.48, 0.46),  (0.72, -0.42, 0.52),  (-0.70, 0.40, 0.48),  (0.64, 0.48, 0.42)
+    ])
+  | cut(sphere(0.28), at=[(0.36, 0.24, 0.32), (-0.42, -0.18, 0.26), (0.12, -0.38, -0.24)])
+  | move(-1.45, 0, 0)
+  | smooth(angle=38)
+  | mat("weathered_basalt", color=(0.15, 0.18, 0.22), metallic=0.08, roughness=0.92)
+
+# Asteroid B: Angular fractured silicate boulder
+asteroid_2 = sphere(0.54)
+  | scale(0.95, 1.14, 0.74)
+  | deform("lattice", corners=[
+      (-0.56, -0.62, -0.42), (0.52, -0.54, -0.36), (-0.48, 0.58, -0.46), (0.60, 0.64, -0.38),
+      (-0.50, -0.56, 0.44),  (0.58, -0.60, 0.38),  (-0.58, 0.62, 0.40),  (0.46, 0.52, 0.46)
+    ])
+  | cut(sphere(0.25), at=[(-0.28, 0.36, 0.28), (0.34, -0.26, -0.22)])
+  | smooth(angle=36)
+  | mat("weathered_basalt", color=(0.15, 0.18, 0.22), metallic=0.08, roughness=0.92)
+
+# Asteroid C: Flattened oblate orbital fragment
+asteroid_3 = sphere(0.55)
+  | scale(1.12, 0.88, 0.66)
+  | deform("lattice", corners=[
+      (-0.66, -0.50, -0.34), (0.62, -0.46, -0.40), (-0.58, 0.54, -0.38), (0.68, 0.48, -0.32),
+      (-0.60, -0.52, 0.38),  (0.66, -0.44, 0.34),  (-0.64, 0.46, 0.40),  (0.56, 0.52, 0.36)
+    ])
+  | cut(sphere(0.24), at=[(0.26, 0.28, 0.30), (-0.34, -0.28, -0.22)])
+  | move(1.45, 0, 0)
+  | smooth(angle=38)
+  | mat("weathered_basalt", color=(0.15, 0.18, 0.22), metallic=0.08, roughness=0.92)

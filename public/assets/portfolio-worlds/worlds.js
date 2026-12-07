@@ -6,6 +6,8 @@ const venues = {
     places: [['.aurel-3d-stage', null]],
     keys: '[data-suite]',
     rotate: true,
+    models: { estate: 'aurel-house-maquette' },
+    poster: 'aurel-house-maquette',
   },
   'opera-sol': {
     colors: ['#2e111c', '#db986a', '#6a3873'],
@@ -47,8 +49,11 @@ const venues = {
     ],
     keys: '[data-inspect], [data-3d-item]',
     rotate: true,
-    models: { mosswood: 'quest-mart-mosswood' },
-    poster: 'quest-mart-mosswood',
+    models: {
+      'pocket-player': 'quest-mart-console',
+      mosswood: 'quest-mart-mosswood',
+    },
+    poster: 'quest-mart-console',
   },
   'maison-vela': {
     colors: ['#17171d', '#f0d1af', '#aaa6d6'],
@@ -86,6 +91,11 @@ const venues = {
     ],
     keys: '[data-inspect], [data-3d-item]',
     rotate: true,
+    models: {
+      charm: 'cherry-byte-charm',
+      camera: 'cherry-byte-camera',
+    },
+    poster: 'cherry-byte-charm',
   },
   'raw-index': {
     colors: ['#3f352f', '#e8d4b2', '#da8e72'],
@@ -128,7 +138,7 @@ const venues = {
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const asset = new URL(import.meta.url);
 const local = name => new URL(name, asset).href;
-const blender = name => '/world/blender/' + name;
+const forma = name => '/world/forma/' + name;
 
 const rigPosition = {
   garden: [-0.22, 0.04, 0],
@@ -349,6 +359,7 @@ function createWorld(route, marker) {
   }
 
   function reset() {
+    requested.clear();
     for (const p of placements) setReady(p, false);
     delete viewport.dataset.worldBackdrop;
     if (rendering) {
@@ -435,8 +446,11 @@ function createWorld(route, marker) {
   function modelSlot(stateNow) {
     if (route === 'aeris') return 'bottle';
     if (route === 'northline') return 'terrain';
+    if (route === 'aurel-house') return 'estate';
     if (route === 'stillform') return stateNow.key === 'bench' ? 'bench' : 'chair';
     if (route === 'maison-vela') return ['orbit', 'arc', 'line'].includes(stateNow.key) ? stateNow.key : 'orbit';
+    if (route === 'quest-mart') return stateNow.key || 'pocket-player';
+    if (route === 'cherry-byte') return stateNow.key || 'charm';
     return stateNow.key;
   }
 
@@ -453,8 +467,8 @@ function createWorld(route, marker) {
       return;
     }
     place.poster.sizes = '(min-width: 850px) 900px, 560px';
-    place.poster.srcset = blender(relevant + '-mobile.webp') + ' 560w, ' + blender(relevant + '.webp') + ' 900w';
-    place.poster.src = blender(relevant + '-mobile.webp');
+    place.poster.srcset = forma(relevant + '-mobile.webp') + ' 560w, ' + forma(relevant + '.webp') + ' 900w';
+    place.poster.src = forma(relevant + '-mobile.webp');
   }
 
   function loadModel(slot) {
@@ -463,7 +477,7 @@ function createWorld(route, marker) {
     requested.add(slot);
     const { sculpture, disposeModel } = rendering;
     void import(local('GLTFLoader.js'))
-      .then(({ GLTFLoader }) => new GLTFLoader().loadAsync(blender(name + '.glb')))
+      .then(({ GLTFLoader }) => new GLTFLoader().loadAsync(forma(name + '.glb')))
       .then(({ scene: model }) => {
         if (rendering?.sculpture !== sculpture || stopped || failed) {
           disposeModel(model);
@@ -662,7 +676,7 @@ function createWorld(route, marker) {
 
         setReady(place, true);
         place.target.dataset.worldChoice = stateNow.key || 'default';
-        place.target.dataset.worldModel = sculpture.hasVisibleModel() ? 'blender' : 'procedural';
+        place.target.dataset.worldModel = sculpture.hasVisibleModel() ? 'forma' : 'procedural';
       }
 
       // Route-level backdrop only for [data-portfolio-world] case studies (/work/* & /samples/*)

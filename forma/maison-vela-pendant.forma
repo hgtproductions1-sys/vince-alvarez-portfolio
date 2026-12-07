@@ -1,0 +1,51 @@
+# Maison Vela "The Still Pendant" — 18k Gold Chain & Freshwater Baroque Pearl (Forma-Pipe)
+# Smooth organic asymmetric baroque nacre silhouette suspended from a flared 18k gold
+# tulip bail and 41 interlocking catenary oval cable-chain links.
+
+# Organic asymmetrical Freshwater Baroque Pearl (lofted across 22 smooth latitude rings)
+def pearl_r(u, t) = 0.31 * sqrt(abs(u * (1.0 - u)) * 3.85 + 0.004) * (1.16 - 0.34 * u + 0.07 * sin(u * pi * 2.0)) * (1.0 + 0.055 * cos(t + 0.8 * u) + 0.038 * sin(2.0 * t - 1.4 * u))
+def pearl_ring(u, n=32) = [(pearl_r(u, 2 * pi * i / n) * cos(2 * pi * i / n) + 0.018 * sin(u * pi), pearl_r(u, 2 * pi * i / n) * sin(2 * pi * i / n) * 0.93) for i in range(n)]
+
+baroque_pearl = loft([
+  (0.02 + 0.78 * j / 21, pearl_ring(0.02 + 0.96 * j / 21, 32))
+  for j in range(22)
+])
+  | smooth(angle=65)
+  | unwrap()
+  | mat("baroque_pearl_nacre", color=(0.98, 0.96, 0.92), metallic=0.03, roughness=0.12)
+
+# Flared 18k yellow-gold tulip pearl cup & pin collar
+gold_tulip_bail = revolve([
+  (0.0, 0.74),
+  (0.145, 0.76),
+  (0.158, 0.79),
+  (0.072, 0.85),
+  (0.052, 0.93),
+  (0.056, 0.99),
+  (0.0, 0.99)
+], segs=40)
+  | smooth(angle=45)
+  | mat("solid_gold_18k", color=(0.93, 0.79, 0.48), metallic=1.0, roughness=0.13)
+
+# Upper 18k gold bail eyelet rotated at origin then mounted cleanly atop tulip collar
+gold_bail_eyelet = torus(0.064, 0.018)
+  | rot(90, 0, 0)
+  | move(0, 0, 1.038)
+  | smooth(angle=48)
+  | mat("solid_gold_18k", color=(0.93, 0.79, 0.48), metallic=1.0, roughness=0.13)
+
+# Interlocking 41-link 18k gold catenary cable chain
+def chain_x(i, n=40) = -0.82 + 1.64 * i / n
+def chain_z(x) = 1.075 + 0.78 * (sqrt(x * x + 0.018) - 0.134)
+
+_gold_link = torus(0.034, 0.0095)
+  | scale(1.32, 0.88, 1.0)
+  | smooth(angle=45)
+  | mat("solid_gold_18k", color=(0.93, 0.79, 0.48), metallic=1.0, roughness=0.13)
+
+inst(
+  _gold_link,
+  at=[(chain_x(i, 40), 0.0, chain_z(chain_x(i, 40))) for i in range(41)],
+  rot=[(82 + 42 * cos(i * pi), 28 * sin(i * pi * 0.5), -38 * chain_x(i, 40)) for i in range(41)],
+  name="gold_chain_link"
+)

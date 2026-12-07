@@ -213,7 +213,7 @@ function createAnamorphicBeacons(station: Station, compact: boolean) {
 }
 
 function installModel(world: THREE.Group, placeholder: THREE.Group, name: string, invalidate: () => void) {
-  new GLTFLoader().load('/world/blender/' + name + '.glb', ({ scene }) => {
+  new GLTFLoader().load('/world/forma/' + name + '.glb', ({ scene }) => {
     if (!activeWorlds.has(world)) {
       disposeGeometry(scene);
       return;
@@ -278,7 +278,7 @@ function orbital(group: THREE.Group, compact: boolean, highMaps: boolean, loader
     rocks.push(rock);
   });
   if (!compact) {
-    new GLTFLoader().load('/world/blender/orbit-asteroids.glb', ({ scene }) => {
+    new GLTFLoader().load('/world/forma/orbit-asteroids.glb', ({ scene }) => {
       if (activeWorlds.has(group)) {
         const variants: THREE.BufferGeometry[] = [];
         scene.traverse(object => {
@@ -287,7 +287,9 @@ function orbital(group: THREE.Group, compact: boolean, highMaps: boolean, loader
         if (variants.length > 0) {
           rocks.forEach((rock, index) => {
             rock.geometry.dispose();
-            rock.geometry = variants[index % variants.length].clone();
+            const g = variants[index % variants.length].clone();
+            g.center();
+            rock.geometry = g;
             rock.scale.multiplyScalar((.075 + index * .025) / .55);
           });
           invalidate();
@@ -306,7 +308,7 @@ function orbital(group: THREE.Group, compact: boolean, highMaps: boolean, loader
   if (relayDrone) {
     relayDrone.scale.setScalar(.54);
     relayDrone.rotation.set(.18, .54, -.12);
-    new GLTFLoader().load('/3d/scifi/orbital-relay-drone.gltf', ({ scene }) => {
+    new GLTFLoader().load('/world/forma/orbital-relay-drone.glb', ({ scene }) => {
       if (!activeWorlds.has(group)) {
         disposeGeometry(scene);
         return;
@@ -430,7 +432,7 @@ function createStationTraffic(world: THREE.Group, station: Station, compact: boo
   const craft = body(world, 'Exterior bay orbital silhouette', [3.6, .65, -18.5]);
   craft.scale.setScalar(.36);
   craft.rotation.set(.12, -.48, .08);
-  const modelUrl = station === '03_orbital_gallery_chamber' ? '/world/blender/orbit-station.glb' : '/3d/scifi/orbital-relay-drone.gltf';
+  const modelUrl = station === '03_orbital_gallery_chamber' ? '/world/forma/orbit-station.glb' : '/world/forma/orbital-relay-drone.glb';
   new GLTFLoader().load(modelUrl, ({ scene }) => {
     if (!activeWorlds.has(world)) {
       disposeGeometry(scene);

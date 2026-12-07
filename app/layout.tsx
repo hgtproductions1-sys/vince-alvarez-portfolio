@@ -153,7 +153,7 @@ const openingBootstrap = `(function(){
   window.addEventListener('vince:hero-gate',gate);
   deadline=setTimeout(function(){release('timeout');},14000);
 
-  ['/portrait/vince-shoulder-bust.bin','/3d/scifi/scifi-orbital-reflections.exr','/world/blender/01_orbital_horizon_bay.glb'].forEach(function(url){
+  ['/portrait/vince-shoulder-bust.bin','/3d/scifi/scifi-orbital-reflections.exr','/3d/scifi/01_orbital_horizon_bay.glb'].forEach(function(url){
     var link=document.createElement('link');
     link.rel='preload';
     link.as='fetch';

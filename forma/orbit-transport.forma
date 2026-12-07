@@ -1,0 +1,96 @@
+# Orbital Survey Transport — Sleek Hard-Surface Sci-Fi Shuttle (Forma-Pipe)
+# Replaces headless Blender orbit-transport.glb with a strict watertight Forma assembly.
+
+def hull_sec(w, h, chine=0.68) = [
+  (-w, -h * 0.25),
+  (-w * chine, -h),
+  (w * chine, -h),
+  (w, -h * 0.25),
+  (w * 0.82, h * 0.55),
+  (w * 0.36, h),
+  (-w * 0.36, h),
+  (-w * 0.82, h * 0.55)
+]
+
+# Lofted chined delta fuselage along Y (-Y aft .. +Y nose) -> rotated cleanly
+_fuselage_raw = loft([
+  (-1.05, hull_sec(0.36, 0.16)),
+  (-0.65, hull_sec(0.46, 0.22)),
+  (-0.10, hull_sec(0.44, 0.24)),
+  (0.45, hull_sec(0.32, 0.19)),
+  (0.95, hull_sec(0.18, 0.12)),
+  (1.36, hull_sec(0.06, 0.05))
+]) | rot(90, 0, 0) | move(0, 0.15, 0.04)
+
+# Recessed ventral docking bay & dorsal panel seam cuts
+_ventral_bay = box(0.34, 0.62, 0.08, at=(0, -0.18, -0.12))
+_seam_cuts = box(0.52, 0.03, 0.06, at=[(0, -0.35, 0.24), (0, 0.05, 0.23)])
+
+fuselage = _fuselage_raw
+  | cut(_ventral_bay)
+  | cut(_seam_cuts)
+  | smooth(angle=34)
+  | mat("ceramic_graphite_hull", color=(0.14, 0.21, 0.28), metallic=0.72, roughness=0.30)
+
+# Swept dihedral delta wings (port + starboard via mirror)
+_wing_profile = [
+  (0.32, -0.78),
+  (1.18, -0.62),
+  (1.26, -0.34),
+  (0.38, 0.34)
+]
+_wing_half = extrude2d(_wing_profile, -0.028, 0.028)
+  | bevel(vertical, 0.035, segs=2)
+  | rot(0, -6, 0)
+  | move(0, 0, 0.02)
+
+wings = _wing_half
+  | add(_wing_half | mirror(x))
+  | smooth(angle=32)
+  | mat("titanium_wing_skin", color=(0.18, 0.26, 0.34), metallic=0.78, roughness=0.28)
+
+# Twin armored hollow ion-drive nacelles
+_nacelle_body = cyl(0.16, 1.12, segs=36, axis=y, at=(0.58, -0.34, -0.04))
+  | bevel(outer_rim, 0.028, segs=2)
+  | cut(cyl(0.115, 0.42, segs=32, axis=y, at=(0.58, -0.78, -0.04)))
+  | cut(cyl(0.095, 0.26, segs=32, axis=y, at=(0.58, 0.14, -0.04)))
+
+nacelles = _nacelle_body
+  | add(_nacelle_body | mirror(x))
+  | smooth(angle=38)
+  | mat("recessed_armor", color=(0.06, 0.09, 0.13), metallic=0.82, roughness=0.36)
+
+# Glowing cyan ion-thruster plasma cores & flush nozzle/intake rings (rotate at origin, then move!)
+_nozzle_ring = torus(0.126, 0.016) | rot(90, 0, 0) | move(0.58, -0.89, -0.04)
+_intake_ring = torus(0.104, 0.013) | rot(90, 0, 0) | move(0.58, 0.21, -0.04)
+_thruster_core = cyl(0.098, 0.08, segs=28, axis=y, at=(0.58, -0.72, -0.04))
+
+drive_glow_cores = _thruster_core
+  | add(_thruster_core | mirror(x))
+  | smooth(angle=45)
+  | mat("ion_drive_plasma", color=(0.22, 0.78, 0.98), emissive=(0.16, 0.74, 0.98), emissive_strength=2.6, roughness=0.15)
+
+drive_glow_rings = _nozzle_ring
+  | add(_nozzle_ring | mirror(x))
+  | add(_intake_ring)
+  | add(_intake_ring | mirror(x))
+  | smooth(angle=45)
+  | mat("ion_drive_plasma", color=(0.22, 0.78, 0.98), emissive=(0.16, 0.74, 0.98), emissive_strength=2.6, roughness=0.15)
+
+# Canted twin vertical stabilizer fins & telemetry spine
+_fin = extrude2d([(-0.32, 0.0), (0.18, 0.0), (-0.08, 0.34), (-0.38, 0.32)], -0.018, 0.018)
+  | rot(90, 0, 90)
+  | rot(0, 18, 0)
+  | move(0.32, -0.48, 0.14)
+
+stabilizers = _fin
+  | add(_fin | mirror(x))
+  | smooth(angle=30)
+  | mat("alloy_trim", color=(0.22, 0.48, 0.62), metallic=0.65, roughness=0.30)
+
+# Tinted armored cockpit canopy glass
+canopy = sphere(0.24)
+  | scale(0.58, 1.55, 0.44)
+  | move(0, 0.38, 0.20)
+  | smooth(angle=50)
+  | mat("cockpit_glass", color=(0.08, 0.24, 0.36), metallic=0.15, roughness=0.08, transmission=0.62, ior=1.48)

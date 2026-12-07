@@ -1,0 +1,105 @@
+# Aeris Eau de Parfum — Optical Flint-Glass Superellipse Flacon (Forma-Pipe)
+# Strict watertight multi-part assembly with refractive glass, parfum liquid,
+# curved dip tube, champagne-brass collar, 36-flute mineral cap, and rag-paper label.
+
+def se_ring(a, b, n=40) = [
+  (
+    a * cos(2 * pi * i / n) / sqrt(abs(cos(2 * pi * i / n)) + 0.0001),
+    b * sin(2 * pi * i / n) / sqrt(abs(sin(2 * pi * i / n)) + 0.0001)
+  )
+  for i in range(n)
+]
+
+# Outer optical flint-glass vessel with thick glass punt base & sculpted shoulders
+_outer_vessel = loft([
+  (0.00, se_ring(0.56, 0.34)),
+  (0.04, se_ring(0.62, 0.38)),
+  (0.18, se_ring(0.64, 0.39)),
+  (1.26, se_ring(0.64, 0.39)),
+  (1.44, se_ring(0.58, 0.35)),
+  (1.58, se_ring(0.40, 0.26)),
+  (1.68, se_ring(0.23, 0.22)),
+  (1.76, se_ring(0.21, 0.21)),
+  (1.94, se_ring(0.21, 0.21))
+])
+
+# Inner hollowed glass sham cavity (thick optical glass base at z=0.22..1.54)
+_inner_cavity = loft([
+  (0.22, se_ring(0.48, 0.26)),
+  (0.32, se_ring(0.53, 0.29)),
+  (1.24, se_ring(0.53, 0.29)),
+  (1.42, se_ring(0.45, 0.24)),
+  (1.58, se_ring(0.15, 0.15)),
+  (2.02, se_ring(0.14, 0.14))
+])
+
+glass_vessel = _outer_vessel
+  | cut(_inner_cavity)
+  | smooth(angle=42)
+  | unwrap()
+  | mat("optical_flint_glass", color=(0.96, 0.98, 1.0), metallic=0.0, roughness=0.035, transmission=0.95, ior=1.53)
+
+# Refractive inner parfum liquid volume with concave capillary meniscus rim
+_liquid_body = loft([
+  (0.24, se_ring(0.47, 0.25)),
+  (0.34, se_ring(0.518, 0.28)),
+  (1.18, se_ring(0.518, 0.28)),
+  (1.24, se_ring(0.505, 0.27))
+]) | cut(sphere(0.85, at=(0, 0, 2.04)))
+
+parfum_liquid = _liquid_body
+  | smooth(angle=45)
+  | mat("parfum_liquid", color=(0.88, 0.77, 0.51), metallic=0.0, roughness=0.05, transmission=0.72, ior=1.36)
+
+# Curved translucent internal atomizer dip-tube reaching front-right bottom corner
+_tube_path = bezier([
+  (0.0, 0.0, 1.90),
+  (0.04, -0.02, 1.35),
+  (0.16, -0.06, 0.72),
+  (0.34, -0.12, 0.27)
+], segs=24)
+
+dip_tube = tube(_tube_path, r=0.018)
+  | smooth(angle=45)
+  | mat("atomizer_dip_tube", color=(0.93, 0.96, 0.99), metallic=0.0, roughness=0.08, transmission=0.82, ior=1.48)
+
+# Machined stepped champagne-brass atomizer collar
+brass_collar = revolve([
+  (0.14, 1.90),
+  (0.242, 1.90),
+  (0.248, 1.92),
+  (0.248, 2.08),
+  (0.236, 2.10),
+  (0.18, 2.10),
+  (0.18, 2.15),
+  (0.0, 2.15)
+], segs=64)
+  | smooth(angle=34)
+  | mat("champagne_brass_collar", color=(0.83, 0.74, 0.58), metallic=0.94, roughness=0.20)
+
+# Weighted 36-flute mineral slate-navy cap
+_cap_blank = revolve([
+  (0.0, 2.09),
+  (0.272, 2.09),
+  (0.282, 2.11),
+  (0.282, 2.54),
+  (0.266, 2.59),
+  (0.22, 2.615),
+  (0.0, 2.62)
+], segs=72)
+
+_flute_cutter = cyl(0.013, 0.42, segs=12, at=(0, 0, 0))
+
+fluted_cap = _cap_blank
+  | cut(_flute_cutter, at=[(0.285 * cos(2 * pi * i / 36), 0.285 * sin(2 * pi * i / 36), 2.33) for i in range(36)])
+  | smooth(angle=32)
+  | mat("mineral_slate_cap", color=(0.18, 0.23, 0.32), metallic=0.24, roughness=0.28)
+
+# Curved cotton-rag paper label inset on front face (-Y in Forma -> +Z in Three.js)
+cotton_paper_label = sheet([
+  [(-0.38 + 0.76 * i / 20, -0.393 + 0.032 * (-0.38 + 0.76 * i / 20) * (-0.38 + 0.76 * i / 20), 0.50 + 0.56 * j / 8) for i in range(21)]
+  for j in range(9)
+], t=0.012)
+  | smooth(angle=45)
+  | unwrap()
+  | mat("cotton_rag_paper", color=(0.96, 0.94, 0.90), metallic=0.0, roughness=0.82)
