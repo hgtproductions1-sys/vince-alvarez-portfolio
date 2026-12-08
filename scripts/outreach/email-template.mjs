@@ -300,7 +300,9 @@ body,table,td{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Hel
               Vince Elijah Alvarez
             </p>
             <p style="margin:0 0 12px;font-size:12px;line-height:18px;color:#94A3B8;">
-              Independent Website Designer &amp; WordPress Specialist &middot; Naga City, PH (Working Worldwide)<br>
+              Independent Website Designer &amp; WordPress Specialist &middot; ${escapeHtml(
+                process.env.OUTREACH_POSTAL_ADDRESS || 'Naga City, Camarines Sur 4400, PH (Working Worldwide)'
+              )}<br>
               <a href="mailto:contact@vincealvarez.site" style="color:#7DD3FC;text-decoration:none;">contact@vincealvarez.site</a> &middot; <a href="${PORTFOLIO_URL}" target="_blank" rel="noopener" style="color:#7DD3FC;text-decoration:none;">vincealvarez.site</a> &middot; <a href="${CALENDLY_URL}" target="_blank" rel="noopener" style="color:#7DD3FC;text-decoration:none;">calendly.com/hgtproductions1/30min</a>
             </p>
             <p style="margin:0;font-size:11px;line-height:17px;color:#64748B;">
@@ -315,6 +317,7 @@ body,table,td{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Hel
 </body>
 </html>`;
 
+  const postalLine = process.env.OUTREACH_POSTAL_ADDRESS || 'Naga City, Camarines Sur 4400, PH';
   const text = [
     `Hi ${lead.businessName} team,`,
     '',
@@ -334,7 +337,7 @@ body,table,td{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Hel
     '',
     'Best,',
     'Vince Elijah Alvarez',
-    'Independent Website Designer · contact@vincealvarez.site · https://vincealvarez.site',
+    `Independent Website Designer · ${postalLine} · contact@vincealvarez.site · https://vincealvarez.site`,
     '',
     `Not looking to build or refresh your website right now? Reply "no thanks" and I won't follow up.`,
   ].join('\n');

@@ -1,0 +1,87 @@
+name: Daily 100-Business Outreach
+
+on:
+  schedule:
+    # Runs daily at 14:00 UTC (6:00 AM PST / 9:00 AM EST), well after Resend's 00:00 UTC daily quota reset
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Discover, audit, and verify 100+ leads without sending emails'
+        type: boolean
+        required: false
+        default: false
+      limit:
+        description: 'Max emails to send in this run (Resend Free tier = 100/day)'
+        type: string
+        required: false
+        default: '100'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-outreach
+  cancel-in-progress: false
+
+jobs:
+  outreach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Discover and audit 110 fresh US SMB leads
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        run: node scripts/outreach/discover-and-audit-leads.mjs --target 110
+
+      - name: Verify email renders and build interactive preview
+        run: |
+          node scripts/outreach/send-outreach.mjs --verify
+          node scripts/outreach/build-preview-artifact.mjs
+
+      - name: Send daily batch of 100 outreach emails via Resend
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run != true }}
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          OUTREACH_FROM: ${{ vars.OUTREACH_FROM || 'Vince Alvarez <hello@vincealvarez.site>' }}
+          OUTREACH_REPLY_TO: ${{ vars.OUTREACH_REPLY_TO || 'hgtproductions1@gmail.com' }}
+          OUTREACH_POSTAL_ADDRESS: ${{ vars.OUTREACH_POSTAL_ADDRESS || 'Naga City, Camarines Sur 4400, PH (Working Worldwide)' }}
+        run: |
+          if [ -z "$RESEND_API_KEY" ]; then
+            echo "::error::RESEND_API_KEY GitHub Actions secret is not set. Add RESEND_API_KEY under Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          LIMIT="${{ inputs.limit || '100' }}"
+          node scripts/outreach/send-outreach.mjs --send-campaign --confirm --limit "$LIMIT"
+
+      - name: Upload private daily outreach report & CSV artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: outreach-batch-${{ github.run_number }}
+          path: outreach/
+          retention-days: 30
+
+      - name: Persist deduplication hashes and directory cursor
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/outreach/state/sent-hashes.json scripts/outreach/state/directory-cursor.json
+          if git diff --cached --quiet; then
+            echo "No outreach state changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(outreach): update sent-hashes and directory cursor [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main

@@ -5,8 +5,7 @@ import { getTestLead, renderOutreachEmail } from './email-template.mjs';
 
 const ROOT_DIR = process.cwd();
 const LEADS_JSON = path.join(ROOT_DIR, 'outreach', 'leads-100.json');
-const DEFAULT_OUT =
-  '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/bd2dedb9-0d0f-459f-85c0-96f4c287ecbe/outreach-campaign-preview.html';
+const DEFAULT_OUT = path.join(ROOT_DIR, 'outreach', 'outreach-campaign-preview.html');
 
 export function buildPreviewArtifactHtml(outPath = DEFAULT_OUT) {
   if (!fs.existsSync(LEADS_JSON)) {

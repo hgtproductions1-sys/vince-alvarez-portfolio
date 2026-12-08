@@ -9,10 +9,21 @@ import {
   getTestLead,
   renderOutreachEmail,
 } from './email-template.mjs';
+import {
+  buildLedgerLookup,
+  isCandidateExcluded,
+  loadCursor,
+  loadLedger,
+  recordEntryInLedger,
+  saveCursor,
+  saveLedger,
+  syncFromResend,
+} from './ledger.mjs';
 
 const ROOT_DIR = process.cwd();
 const OUT_DIR = path.join(ROOT_DIR, 'outreach');
 const LEADS_JSON = path.join(OUT_DIR, 'leads-100.json');
+const RUN_META_JSON = path.join(OUT_DIR, 'run-meta.json');
 const RENDER_DIR = path.join(OUT_DIR, 'rendered');
 const SEND_LOG = path.join(OUT_DIR, 'send-log.jsonl');
 
@@ -61,17 +72,22 @@ function appendSendLog(entry) {
   fs.appendFileSync(SEND_LOG, JSON.stringify({ ts: new Date().toISOString(), ...entry }) + '\n');
 }
 
-async function resendRequest(endpoint, { method = 'GET', body } = {}) {
+async function resendRequest(endpoint, { method = 'GET', body, idempotencyKey = null } = {}) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     throw new Error('RESEND_API_KEY is not set in the environment.');
   }
+  const headers = {
+    Authorization: `Bearer ${apiKey}`,
+    'Content-Type': 'application/json',
+    'User-Agent': 'VinceAlvarezOutreach/2.0',
+  };
+  if (idempotencyKey) {
+    headers['Idempotency-Key'] = idempotencyKey;
+  }
   const res = await fetch(`https://api.resend.com${endpoint}`, {
     method,
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-    },
+    headers,
     body: body ? JSON.stringify(body) : undefined,
     signal: AbortSignal.timeout(15000),
   });
@@ -82,7 +98,13 @@ async function resendRequest(endpoint, { method = 'GET', body } = {}) {
   } catch {
     data = { raw: text };
   }
-  return { ok: res.ok, status: res.status, data };
+  return {
+    ok: res.ok,
+    status: res.status,
+    data,
+    dailyQuotaHeader: res.headers.get('x-resend-daily-quota'),
+    monthlyQuotaHeader: res.headers.get('x-resend-monthly-quota'),
+  };
 }
 
 async function setupDomain() {
@@ -125,11 +147,14 @@ async function setupDomain() {
   }
 }
 
-async function sendViaResend({ to, subject, html, text, id }) {
+async function sendViaResend({ to, subject, html, text, id, utcDate }) {
   const from = DEFAULT_FROM;
   const replyTo = DEFAULT_REPLY_TO;
-  const res = await resendRequest('/emails', {
+  const safeId = String(id || 'test').replace(/[^a-zA-Z0-9_-]/g, '_');
+  const idempotencyKey = `vince-outreach/${utcDate}/${safeId}`;
+  return resendRequest('/emails', {
     method: 'POST',
+    idempotencyKey,
     body: {
       from,
       to: [to],
@@ -139,11 +164,33 @@ async function sendViaResend({ to, subject, html, text, id }) {
       text,
       tags: [
         { name: 'campaign', value: 'vince_web_audit_outreach' },
-        { name: 'lead_id', value: String(id || 'test').replace(/[^a-zA-Z0-9_-]/g, '_') },
+        { name: 'lead_id', value: safeId },
+        { name: 'utc_day', value: utcDate },
       ],
     },
   });
-  return res;
+}
+
+function assertValidRender(lead, rendered) {
+  const bytes = Buffer.byteLength(rendered.html, 'utf8');
+  if (bytes >= 35 * 1024) {
+    throw new Error(`Rendered email for ${lead.id} exceeds 35 KB (${bytes} bytes)`);
+  }
+  if (!rendered.html.includes(CALENDLY_URL)) {
+    throw new Error(`Rendered email for ${lead.id} missing Calendly CTA ${CALENDLY_URL}`);
+  }
+  if (!rendered.html.includes(SHOWREEL_MP4_URL) || !rendered.html.includes(SHOWREEL_GIF_URL)) {
+    throw new Error(`Rendered email for ${lead.id} missing showreel video/GIF fallback`);
+  }
+  if (!rendered.html.includes(PORTFOLIO_URL)) {
+    throw new Error(`Rendered email for ${lead.id} missing portfolio link`);
+  }
+  if (!rendered.html.includes('Reply "no thanks"')) {
+    throw new Error(`Rendered email for ${lead.id} missing opt-out footer`);
+  }
+  if (!rendered.text || !rendered.text.includes(CALENDLY_URL)) {
+    throw new Error(`Plain-text body for ${lead.id} incomplete`);
+  }
 }
 
 function verifyAndRender(leads, { writeFiles }) {
@@ -204,30 +251,41 @@ function verifyAndRender(leads, { writeFiles }) {
   }
 }
 
-function assertValidRender(lead, rendered) {
-  const bytes = Buffer.byteLength(rendered.html, 'utf8');
-  if (bytes >= 35 * 1024) {
-    throw new Error(`Rendered email for ${lead.id} exceeds 35 KB (${bytes} bytes)`);
+async function printStatusAndSync() {
+  const ledger = loadLedger();
+  const cursor = loadCursor();
+  let syncStats = { synced: false, reason: 'RESEND_API_KEY not set' };
+  if (process.env.RESEND_API_KEY) {
+    syncStats = await syncFromResend(ledger);
+    saveLedger(ledger);
   }
-  if (!rendered.html.includes(CALENDLY_URL)) {
-    throw new Error(`Rendered email for ${lead.id} missing Calendly CTA ${CALENDLY_URL}`);
-  }
-  if (!rendered.html.includes(SHOWREEL_MP4_URL) || !rendered.html.includes(SHOWREEL_GIF_URL)) {
-    throw new Error(`Rendered email for ${lead.id} missing showreel video/GIF fallback`);
-  }
-  if (!rendered.html.includes(PORTFOLIO_URL)) {
-    throw new Error(`Rendered email for ${lead.id} missing portfolio link`);
-  }
-  if (!rendered.html.includes('Reply "no thanks"')) {
-    throw new Error(`Rendered email for ${lead.id} missing opt-out footer`);
-  }
-  if (!rendered.text || !rendered.text.includes(CALENDLY_URL)) {
-    throw new Error(`Plain-text body for ${lead.id} incomplete`);
-  }
+  const nextUtcMidnight = new Date();
+  nextUtcMidnight.setUTCHours(24, 0, 0, 0);
+  console.log(
+    JSON.stringify(
+      {
+        utcNow: new Date().toISOString(),
+        nextFreeDailyQuotaResetUtc: nextUtcMidnight.toISOString(),
+        resendSync: syncStats,
+        ledger: {
+          totalRecordedEmails: ledger.totalRecordedEmails,
+          domains: ledger.domainHashes.length,
+          names: ledger.nameHashes.length,
+          prefixes: ledger.namePrefixHashes.length,
+          suppressed: ledger.suppressedHashes.length,
+          dailyCounts: ledger.dailyCounts,
+        },
+        directoryCursor: cursor,
+      },
+      null,
+      2
+    )
+  );
 }
 
 async function main() {
   const args = process.argv.slice(2);
+  const doStatus = args.includes('--status') || args.includes('--sync-ledger');
   const doVerify = args.includes('--verify');
   const doRenderAll = args.includes('--render-all');
   const doSetupDomain = args.includes('--setup-domain');
@@ -236,13 +294,17 @@ async function main() {
   const doSendCampaign = args.includes('--send-campaign');
   const hasConfirm = args.includes('--confirm');
   const limitIdx = args.indexOf('--limit');
-  const limit = limitIdx !== -1 ? Number(args[limitIdx + 1]) : 85;
+  const limit = limitIdx !== -1 ? Number(args[limitIdx + 1]) : 100;
 
-  if (!doVerify && !doRenderAll && !doSetupDomain && !doTest && !doSendCampaign) {
+  if (!doStatus && !doVerify && !doRenderAll && !doSetupDomain && !doTest && !doSendCampaign) {
     console.log(
-      'Usage: node scripts/outreach/send-outreach.mjs [--verify] [--render-all] [--setup-domain] [--test caalnr13@gmail.com] [--send-campaign --confirm --limit 85]'
+      'Usage: node scripts/outreach/send-outreach.mjs [--status] [--verify] [--render-all] [--setup-domain] [--test caalnr13@gmail.com] [--send-campaign --confirm --limit 100]'
     );
     process.exit(0);
+  }
+
+  if (doStatus) {
+    await printStatusAndSync();
   }
 
   if (doVerify || doRenderAll) {
@@ -253,6 +315,8 @@ async function main() {
   if (doSetupDomain) {
     await setupDomain();
   }
+
+  const utcDate = new Date().toISOString().slice(0, 10);
 
   if (doTest) {
     const targetEmail =
@@ -265,8 +329,15 @@ async function main() {
     }
     const lead = getTestLead(targetEmail);
     const { subject, html, text } = renderOutreachEmail(lead);
-    const res = await sendViaResend({ to: targetEmail, subject, html, text, id: lead.id });
-    appendSendLog({ id: lead.id, email: targetEmail, mode: 'test', status: res.ok ? 'sent' : 'error', resendStatus: res.status, data: res.data });
+    const res = await sendViaResend({ to: targetEmail, subject, html, text, id: lead.id, utcDate });
+    appendSendLog({
+      id: lead.id,
+      email: targetEmail,
+      mode: 'test',
+      status: res.ok ? 'sent' : 'error',
+      resendStatus: res.status,
+      data: res.data,
+    });
     if (!res.ok) {
       console.error('[outreach:test] Resend API error:', res.status, res.data);
       process.exit(1);
@@ -283,20 +354,41 @@ async function main() {
       console.error('[outreach:send] RESEND_API_KEY is missing.');
       process.exit(2);
     }
+
+    const ledger = loadLedger();
+    try {
+      const syncStats = await syncFromResend(ledger);
+      saveLedger(ledger);
+      console.log(
+        `[outreach:send] Synced Resend history (${syncStats.totalFetched} total, ${syncStats.sentTodayUtc} sent on ${syncStats.todayUtc} UTC).`
+      );
+    } catch (err) {
+      console.warn(`[outreach:send] Resend sync warning: ${err.message}`);
+    }
+
+    const lookup = buildLedgerLookup(ledger);
     const leads = loadLeads();
     verifyAndRender(leads, { writeFiles: false });
 
     const sentSet = loadSentSet();
-    const pending = leads.filter((l) => !sentSet.has(l.email.toLowerCase()));
+    const pending = leads.filter((l) => {
+      if (sentSet.has(l.email.toLowerCase())) return false;
+      if (isCandidateExcluded(lookup, l)) return false;
+      return true;
+    });
     const batch = Number.isFinite(limit) && limit > 0 ? pending.slice(0, limit) : pending;
 
-    console.log(`[outreach:send] Sending ${batch.length} emails (${sentSet.size} already logged as sent)...`);
+    console.log(
+      `[outreach:send] Ready to send ${batch.length} new leads (${leads.length - pending.length} skipped by local/ledger deduplication)...`
+    );
 
     let sentCount = 0;
     let consecutiveErrors = 0;
+    let hitDailyQuota = false;
+
     for (const lead of batch) {
       const { subject, html, text } = renderOutreachEmail(lead);
-      let res = await sendViaResend({ to: lead.email, subject, html, text, id: lead.id });
+      let res = await sendViaResend({ to: lead.email, subject, html, text, id: lead.id, utcDate });
 
       if (res.status === 429) {
         const errBlob = JSON.stringify(res.data || {});
@@ -310,12 +402,12 @@ async function main() {
             resendId: null,
             error: res.data,
           });
-          console.warn('[outreach:send] Hit Resend quota limit (daily/monthly). Stopping gracefully for resume.');
+          console.warn('[outreach:send] Hit Resend quota limit (daily/monthly). Stopping gracefully for next UTC day.');
+          hitDailyQuota = true;
           break;
         }
-        // Per-second rate_limit_exceeded: wait 2000ms and retry once
         await new Promise((r) => setTimeout(r, 2000));
-        res = await sendViaResend({ to: lead.email, subject, html, text, id: lead.id });
+        res = await sendViaResend({ to: lead.email, subject, html, text, id: lead.id, utcDate });
         const retryBlob = JSON.stringify(res.data || {});
         if (res.status === 429 && /daily_quota_exceeded|monthly_quota_exceeded/i.test(retryBlob)) {
           appendSendLog({
@@ -327,7 +419,8 @@ async function main() {
             resendId: null,
             error: res.data,
           });
-          console.warn('[outreach:send] Hit Resend quota limit after retry. Stopping gracefully for resume.');
+          console.warn('[outreach:send] Hit Resend quota limit after retry. Stopping gracefully.');
+          hitDailyQuota = true;
           break;
         }
       }
@@ -339,6 +432,7 @@ async function main() {
         status: res.ok ? 'sent' : 'error',
         resendStatus: res.status,
         resendId: res.data?.id || null,
+        dailyQuotaHeader: res.dailyQuotaHeader,
         error: res.ok ? null : res.data,
       });
 
@@ -346,18 +440,51 @@ async function main() {
         consecutiveErrors++;
         console.error(`[outreach:send] Error sending to ${lead.email}:`, res.status, res.data);
         if (consecutiveErrors >= 3) {
+          saveLedger(ledger);
           console.error('[outreach:send] Aborting after 3 consecutive non-quota errors.');
           process.exit(1);
         }
       } else {
         consecutiveErrors = 0;
         sentCount++;
-        console.log(`  [${sentCount}/${batch.length}] sent -> ${lead.email} (${lead.id})`);
+        recordEntryInLedger(ledger, {
+          email: lead.email,
+          businessName: lead.businessName,
+          currentWebsite: lead.currentWebsite,
+          status: 'sent',
+          dateUtc: utcDate,
+        });
+        console.log(
+          `  [${sentCount}/${batch.length}] sent -> ${lead.email} (${lead.id})${
+            res.dailyQuotaHeader ? ` [quota:${res.dailyQuotaHeader}]` : ''
+          }`
+        );
       }
 
       await new Promise((r) => setTimeout(r, 750));
     }
-    console.log(`[outreach:send] Batch complete. Sent ${sentCount} emails in this run.`);
+
+    saveLedger(ledger);
+
+    if (sentCount > 0 && fs.existsSync(RUN_META_JSON)) {
+      try {
+        const meta = JSON.parse(fs.readFileSync(RUN_META_JSON, 'utf8'));
+        const cur = loadCursor();
+        cur.nextSourceIndex = meta.nextSourceIndex ?? cur.nextSourceIndex;
+        cur.completedRuns = (cur.completedRuns || 0) + 1;
+        cur.lastRunUtcDate = utcDate;
+        saveCursor(cur);
+        console.log(`[outreach:send] Advanced directory cursor to slice ${cur.nextSourceIndex}.`);
+      } catch {
+        // ignore meta parse error
+      }
+    }
+
+    console.log(
+      `[outreach:send] Batch complete. Sent ${sentCount} emails in this run.${
+        hitDailyQuota ? ' Stopped cleanly on Resend quota cap.' : ''
+      }`
+    );
   }
 }
 
