@@ -1,0 +1,125 @@
+/* Scroll-story layer: chapter airlock beats, rail spine, backdrop depth and reveal helpers.
+   Everything here is additive and decorative; reduced motion falls back to static states. */
+
+/* ---------- Chapter airlock beat ---------- */
+.chapter-beacon { position: fixed; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; contain: strict; }
+.chapter-beacon-numeral {
+  position: absolute; left: clamp(12px, 3vw, 56px); top: 50%;
+  font: 600 clamp(220px, 34vw, 560px)/.8 var(--font-display, sans-serif);
+  letter-spacing: -.04em; color: transparent;
+  -webkit-text-stroke: 1px rgba(125, 211, 252, .26);
+  text-shadow: 0 0 60px rgba(56, 189, 248, .10);
+  opacity: 0; translate: 0 -50%;
+  animation: beacon-numeral 2s var(--ease-orbital) forwards;
+}
+.chapter-beacon[data-dir='up'] .chapter-beacon-numeral { animation-name: beacon-numeral-up; }
+@keyframes beacon-numeral {
+  0% { opacity: 0; transform: translateY(9vh) scale(.96); filter: blur(10px); }
+  28% { opacity: .9; filter: blur(0); }
+  70% { opacity: .55; }
+  100% { opacity: 0; transform: translateY(-7vh) scale(1.02); filter: blur(4px); }
+}
+@keyframes beacon-numeral-up {
+  0% { opacity: 0; transform: translateY(-9vh) scale(.96); filter: blur(10px); }
+  28% { opacity: .9; filter: blur(0); }
+  70% { opacity: .55; }
+  100% { opacity: 0; transform: translateY(7vh) scale(1.02); filter: blur(4px); }
+}
+
+.chapter-beacon-scan {
+  position: absolute; inset: 0 0 auto; height: 34vh;
+  background: linear-gradient(180deg, transparent, rgba(56, 189, 248, .055) 78%, rgba(125, 211, 252, .5) 99.4%, transparent);
+  mix-blend-mode: screen; opacity: 0;
+  animation: beacon-scan 1.05s cubic-bezier(.55, .1, .25, 1) forwards;
+}
+.chapter-beacon[data-dir='up'] .chapter-beacon-scan { rotate: 180deg; animation-name: beacon-scan-up; }
+@keyframes beacon-scan { 0% { opacity: 0; transform: translateY(-34vh); } 12% { opacity: 1; } 88% { opacity: .9; } 100% { opacity: 0; transform: translateY(100vh); } }
+@keyframes beacon-scan-up { 0% { opacity: 0; transform: translateY(-100vh); } 12% { opacity: 1; } 88% { opacity: .9; } 100% { opacity: 0; transform: translateY(34vh); } }
+
+.chapter-beacon-card {
+  position: fixed; left: clamp(16px, 2.4vw, 40px); bottom: clamp(18px, 3.2vh, 34px); z-index: 45;
+  display: grid; gap: 4px; min-width: 210px; padding: 12px 16px 14px;
+  border: 1px solid rgba(56, 189, 248, .28); border-radius: 12px;
+  background: linear-gradient(135deg, rgba(10, 16, 28, .9), rgba(6, 10, 18, .78));
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .05);
+  color: var(--text-primary);
+  animation: beacon-card 2s var(--ease-orbital) forwards;
+}
+.chapter-beacon-card i { font: 500 9px/1.2 var(--font-instrument, monospace); letter-spacing: .22em; text-transform: uppercase; color: #7dd3fc; font-style: normal; }
+.chapter-beacon-card b { display: flex; align-items: baseline; gap: 10px; font: 600 18px/1.1 var(--font-display, sans-serif); letter-spacing: .01em; }
+.chapter-beacon-card em { font: 500 11px/1 var(--font-instrument, monospace); font-style: normal; color: var(--text-muted); }
+.chapter-beacon-meter { position: relative; height: 1px; margin-top: 6px; background: rgba(148, 163, 184, .2); overflow: hidden; }
+.chapter-beacon-meter::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #38bdf8, #a5f3fc); transform-origin: left; animation: beacon-meter 1.5s .2s cubic-bezier(.4, 0, .2, 1) both; }
+@keyframes beacon-card {
+  0% { opacity: 0; transform: translateY(14px); clip-path: inset(0 100% 0 0 round 12px); }
+  18% { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 12px); }
+  82% { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 12px); }
+  100% { opacity: 0; transform: translateY(-8px); clip-path: inset(0 0 0 0 round 12px); }
+}
+@keyframes beacon-meter { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (max-width: 767px) {
+  .chapter-beacon-card { left: 50%; translate: -50% 0; min-width: 0; padding: 9px 14px 11px; bottom: max(14px, env(safe-area-inset-bottom)); }
+  .chapter-beacon-card b { font-size: 15px; }
+  .chapter-beacon-numeral { left: auto; right: -4vw; font-size: 62vw; }
+}
+
+/* ---------- Chapter rail: progress spine + active label ---------- */
+.immersive-act-nav::before,
+.immersive-act-nav::after {
+  content: ''; position: absolute; left: 50%; top: 22px; width: 1px; height: calc(5 * 44px + 4 * 8px - 44px);
+  translate: -50% 0; pointer-events: none;
+}
+.immersive-act-nav::before { background: linear-gradient(180deg, transparent, rgba(148, 163, 184, .22) 12%, rgba(148, 163, 184, .22) 88%, transparent); }
+.immersive-act-nav::after {
+  background: linear-gradient(180deg, #38bdf8, #a5f3fc);
+  box-shadow: 0 0 10px rgba(56, 189, 248, .55);
+  transform-origin: top; transform: scaleY(var(--story-progress, 0));
+}
+.immersive-act-nav a { z-index: 1; background: rgba(5, 7, 11, .72); transition: border-color .35s var(--ease-orbital), color .35s var(--ease-orbital), box-shadow .35s var(--ease-orbital); }
+.immersive-act-nav a[aria-current] { box-shadow: 0 0 0 4px rgba(56, 189, 248, .08), 0 0 22px rgba(56, 189, 248, .25); }
+.immersive-act-nav a[aria-current] > b { opacity: 1; color: #d5e5fa; border-color: rgba(56, 189, 248, .3); letter-spacing: .14em; text-transform: uppercase; font-family: var(--font-instrument, monospace); }
+html:not([data-scrolled-story='true']) .immersive-act-nav a[aria-current] > b { opacity: 0; }
+.immersive-act-nav a > b { transition: opacity .35s var(--ease-orbital), translate .35s var(--ease-orbital); translate: 6px 0; }
+.immersive-act-nav a:is([aria-current], :hover, :focus-visible) > b { translate: 0 0; }
+
+/* ---------- Backdrop depth: parallax drift + feathered seams ---------- */
+.section-backdrop:not(.section-backdrop-hero) {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16vh, #000 calc(100% - 16vh), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 16vh, #000 calc(100% - 16vh), transparent 100%);
+}
+.section-backdrop:not(.section-backdrop-hero) .section-backdrop-image {
+  height: calc(100% + 18vh);
+  transform: translate3d(0, var(--backdrop-drift, 0px), 0) scale(var(--backdrop-zoom, 1.04));
+  will-change: transform;
+}
+
+/* ---------- Legibility scrim for copy columns over live scenery ---------- */
+html:not([data-live-backdrop='hero']) .immersive-portfolio[data-section-backdrops] .immersive-scene-canvas::after {
+  background:
+    linear-gradient(90deg, rgba(4, 7, 12, .74) 0%, rgba(4, 7, 12, .46) 32%, rgba(4, 7, 12, .16) 66%, rgba(4, 7, 12, .26) 100%),
+    linear-gradient(0deg, rgba(4, 7, 12, .48), transparent 36%),
+    linear-gradient(180deg, rgba(4, 7, 12, .42), transparent 22%);
+}
+
+/* Heading scrims: same darkness behind the copy, but feathered on every edge so
+   they never read as a hard black slab over the scenery. */
+.upgraded-work > .upgrade-work-intro::before,
+.upgrade-section-heading::before {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0, #000 22%, #000 80%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0, #000 22%, #000 80%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* ---------- Reveal helpers (set by GSAP; this only prepares paint) ---------- */
+[data-story-reveal] { will-change: transform, opacity; }
+.immersive-footer { transform-origin: 50% 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-beacon { display: none; }
+  .section-backdrop:not(.section-backdrop-hero) .section-backdrop-image { transform: none; height: 100%; }
+  .immersive-act-nav::after { transform: none; opacity: 0; }
+}
+html[data-motion='paused'] .chapter-beacon { display: none; }

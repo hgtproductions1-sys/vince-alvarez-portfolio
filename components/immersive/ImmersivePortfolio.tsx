@@ -9,6 +9,7 @@ import { useGSAP } from '@gsap/react';
 import { useExperience } from '../ExperienceProvider';
 import { chapters } from '@/lib/chapters';
 import { SectionBackdrops } from './SectionBackdrops';
+import { ChapterBeacon } from './ChapterBeacon';
 import { dossierPosition, measureReadingStops, productionPosition } from '@/lib/sectionScroll';
 import { ACT_STOPS, clampProgress, publishScrollStore, scrollStore, subscribeScrollStore, updateScrollStore, type ImmersiveAct } from '@/lib/scrollStore';
 import { orbitalPalette } from '@/lib/orbital-stations';
@@ -310,9 +311,10 @@ function StoryReadout() {
     let lastReadout = 0;
     let wasVisible = false;
     const unsubscribe = subscribeScrollStore(() => {
-      const { scrollProgress, scrollVelocity, activeAct } = scrollStore;
+      const { scrollProgress, scrollVelocity, activeAct, actProgress } = scrollStore;
       if (bar.current && previousProgress !== scrollProgress) {
         bar.current.style.transform = 'scaleX(' + scrollProgress + ')';
+        nav.current?.style.setProperty('--story-progress', Math.min(1, (activeAct - 1 + actProgress) / 4).toFixed(4));
         previousProgress = scrollProgress;
       }
       const speed = Math.round(Math.abs(scrollVelocity));
@@ -323,7 +325,10 @@ function StoryReadout() {
         lastReadout = now;
       }
       const visible = scrollY >= 120;
-      if (wasVisible !== visible && telemetry.current) telemetry.current.dataset.visible = String(visible);
+      if (wasVisible !== visible && telemetry.current) {
+        telemetry.current.dataset.visible = String(visible);
+        document.documentElement.dataset.scrolledStory = String(visible);
+      }
       wasVisible = visible;
       if (previousAct === activeAct) return;
       previousAct = activeAct;
@@ -393,8 +398,24 @@ export function ImmersivePortfolio({ children }: { children: ReactNode }) {
     };
     const hasAnimatedLayout = () => motionEnabled && matchMedia(DESKTOP).matches;
     const initialReading = hasAnimatedLayout() ? captureReading() : null;
+    type RevealOptions = { from?: 'up' | 'left' | 'right'; delay?: number; stagger?: number; start?: string; blur?: boolean; scale?: number; distance?: number };
+    // Shared entrance: plays once, keeps elements focusable (opacity, never visibility) and
+    // only touches scale when asked so it never fights scrubbed scaleX/scaleY tweens.
+    const reveal = (targets: gsap.TweenTarget, trigger: Element | null | undefined, options: RevealOptions = {}) => {
+      const { from = 'up', delay = 0, stagger = .09, start = 'top 76%', blur = true, scale, distance = 44 } = options;
+      const list = gsap.utils.toArray<HTMLElement>(targets).filter(node => node instanceof HTMLElement);
+      if (!list.length || !trigger) return;
+      const offset = from === 'left' ? { x: -distance, y: 0 } : from === 'right' ? { x: distance, y: 0 } : { x: 0, y: distance };
+      const fromVars: gsap.TweenVars = { ...offset, opacity: 0 };
+      const toVars: gsap.TweenVars = { x: 0, y: 0, opacity: 1, duration: 1.15, ease: 'power4.out', stagger: { each: stagger, ease: 'power2.out' }, delay, scrollTrigger: { trigger, start, once: true } };
+      if (blur) { fromVars.filter = 'blur(9px)'; toVars.filter = 'blur(0px)'; toVars.clearProps = 'filter'; }
+      if (typeof scale === 'number') { fromVars.scale = scale; toVars.scale = 1; }
+      gsap.fromTo(list, fromVars, toVars);
+    };
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       if (!motionEnabled) return;
+      const footer = element.querySelector<HTMLElement>('.immersive-footer');
+      reveal(footer, footer, { start: 'top 99%', distance: 28, blur: false });
       element.querySelectorAll<HTMLElement>('[data-kinetic-band]').forEach(band => {
         const ltr = band.querySelector<HTMLElement>('[data-band-ltr]');
         const rtl = band.querySelector<HTMLElement>('[data-band-rtl]');
@@ -446,11 +467,11 @@ export function ImmersivePortfolio({ children }: { children: ReactNode }) {
       if (hero && hero.offsetHeight <= innerHeight + 150) {
         const lines = hero.querySelectorAll('.hero-orbital-letters [data-wordmark-line], .hero-name:not(.hero-orbital-title) > span:not(.sr-only)');
         const timeline = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: '+=30%', pin: hero, scrub: true, invalidateOnRefresh: true } });
-        lines.forEach((line, index) => timeline.to(line, { x: () => innerWidth * (index ? .058 : -.058), opacity: .34, duration: 1, ease: 'none' }, 0));
+        lines.forEach((line, index) => timeline.to(line, { x: () => innerWidth * (index ? .085 : -.085), yPercent: index ? 6 : -6, opacity: .06, duration: 1, ease: 'power1.in' }, 0));
         const heroLeft = hero.querySelectorAll('.hero-copy');
         const heroRight = hero.querySelectorAll('.hero-reel-flank');
-        if (heroLeft.length) timeline.to(heroLeft, { x: -54, y: -10, scale: .96, opacity: .34, duration: 1, ease: 'none' }, 0);
-        if (heroRight.length) timeline.to(heroRight, { x: 54, y: -10, scale: .96, opacity: .34, duration: 1, ease: 'none' }, 0);
+        if (heroLeft.length) timeline.to(heroLeft, { x: -40, y: -36, opacity: 0, duration: .8, ease: 'power1.in' }, 0);
+        if (heroRight.length) timeline.to(heroRight, { x: 40, y: -36, opacity: 0, duration: .8, ease: 'power1.in' }, 0);
       }
 
       const corridor = element.querySelector<HTMLElement>('[data-immersive-act="2"]');
@@ -464,32 +485,10 @@ export function ImmersivePortfolio({ children }: { children: ReactNode }) {
         const progressBar = corridor.querySelector<HTMLElement>('[data-arch-progress-bar]');
         const circuitFill = corridor.querySelector<SVGPathElement>('[data-arch-circuit-fill]');
         if (hud) {
-          gsap.fromTo(
-            hud,
-            { x: -72, opacity: .3 },
-            {
-              x: 0,
-              opacity: 1,
-              ease: 'power2.out',
-              immediateRender: false,
-              scrollTrigger: { trigger: corridor, start: 'top 88%', end: 'top 22%', scrub: .55, invalidateOnRefresh: true },
-            },
-          );
+          reveal(hud.querySelectorAll(':scope > .immersive-act-heading > *'), pin, { start: 'top 74%' });
+          reveal(hud.querySelectorAll('.corridor-navigation a'), pin, { start: 'top 74%', delay: .28, stagger: .07, distance: 26, blur: false });
         }
-        if (stage) {
-          gsap.fromTo(
-            stage,
-            { x: 78, scale: .95, opacity: .35 },
-            {
-              x: 0,
-              scale: 1,
-              opacity: 1,
-              ease: 'power2.out',
-              immediateRender: false,
-              scrollTrigger: { trigger: corridor, start: 'top 88%', end: 'top 22%', scrub: .55, invalidateOnRefresh: true },
-            },
-          );
-        }
+        reveal(stage, pin, { from: 'right', start: 'top 74%', delay: .16, scale: .94, blur: false, distance: 70 });
         if (cards.length === 3 && hud && progressBar) {
           gsap.set(cards, { x: () => Math.min(380, pin.clientWidth * .32), z: -180, rotateY: -18, scale: .86, autoAlpha: 0, transformPerspective: 1350, force3D: true });
           gsap.set(cards[0], { x: 0, z: 0, rotateY: 0, scale: 1, autoAlpha: 1 });
@@ -552,33 +551,9 @@ export function ImmersivePortfolio({ children }: { children: ReactNode }) {
       if (work) {
         const workIntro = work.querySelector<HTMLElement>('.upgrade-work-intro');
         const workControls = work.querySelectorAll<HTMLElement>('.work-telemetry-strip, .catalog-filter-row');
-        if (workIntro) {
-          gsap.fromTo(
-            workIntro,
-            { x: -64, opacity: .32 },
-            {
-              x: 0,
-              opacity: 1,
-              ease: 'power2.out',
-              immediateRender: false,
-              scrollTrigger: { trigger: work, start: 'top 88%', end: 'top 24%', scrub: .55, invalidateOnRefresh: true },
-            },
-          );
-        }
-        if (workControls.length) {
-          gsap.fromTo(
-            workControls,
-            { x: 64, opacity: .32 },
-            {
-              x: 0,
-              opacity: 1,
-              stagger: .06,
-              ease: 'power2.out',
-              immediateRender: false,
-              scrollTrigger: { trigger: work, start: 'top 88%', end: 'top 24%', scrub: .55, invalidateOnRefresh: true },
-            },
-          );
-        }
+        if (workIntro) reveal(workIntro.children, work, { start: 'top 72%' });
+        reveal(workControls, work, { start: 'top 72%', delay: .22, stagger: .08, distance: 24, blur: false });
+        if (viewport) reveal(viewport, work, { start: 'top 72%', delay: .3, scale: .95, blur: false, distance: 80 });
       }
       if (work && workPin && viewport && track && work.dataset.workFilter !== 'concepts' && !workPin.closest('[hidden]')) {
         work.dataset.workEnhanced = 'true';
@@ -653,33 +628,8 @@ export function ImmersivePortfolio({ children }: { children: ReactNode }) {
         const spineFill = arsenal.querySelector<HTMLElement>('[data-dossier-spine-fill]');
         const ringA = arsenal.querySelector<HTMLElement>('[data-dossier-ring-a]');
         const ringB = arsenal.querySelector<HTMLElement>('[data-dossier-ring-b]');
-        if (dossierRail) {
-          gsap.fromTo(
-            dossierRail,
-            { x: -68, opacity: .32 },
-            {
-              x: 0,
-              opacity: 1,
-              ease: 'power2.out',
-              immediateRender: false,
-              scrollTrigger: { trigger: arsenal, start: 'top 88%', end: 'top 22%', scrub: .55, invalidateOnRefresh: true },
-            },
-          );
-        }
-        if (dossierStage) {
-          gsap.fromTo(
-            dossierStage,
-            { x: 74, scale: .96, opacity: .35 },
-            {
-              x: 0,
-              scale: 1,
-              opacity: 1,
-              ease: 'power2.out',
-              immediateRender: false,
-              scrollTrigger: { trigger: arsenal, start: 'top 88%', end: 'top 22%', scrub: .55, invalidateOnRefresh: true },
-            },
-          );
-        }
+        if (dossierRail) reveal(dossierRail.children, dossierPin, { start: 'top 74%' });
+        if (dossierStage) reveal(dossierStage, dossierPin, { from: 'right', delay: .18, scale: .95, blur: false, distance: 70, start: 'top 74%' });
         if (slides.length === 3 && spineFill) {
           arsenal.dataset.dossierEnhanced = 'true';
           gsap.set(slides[0], { x: 0, y: 0, z: 0, rotateX: 0, rotateY: 0, scale: 1, autoAlpha: 1, transformPerspective: 1350, force3D: true });
@@ -762,45 +712,16 @@ export function ImmersivePortfolio({ children }: { children: ReactNode }) {
           },
         });
         if (horizon) convTl.to(horizon, { strokeDashoffset: 0, duration: .9, ease: 'power2.out' }, 0);
-        if (convCopy) {
-          convTl.fromTo(convCopy, { x: -84, y: 24, scale: .95, autoAlpha: .3 }, { x: 0, y: 0, scale: 1, autoAlpha: 1, duration: .88, ease: 'power2.out' }, .04);
-        }
-        if (convConsole) {
-          convTl.fromTo(convConsole, { x: 84, y: 24, scale: .95, autoAlpha: .3 }, { x: 0, y: 0, scale: 1, autoAlpha: 1, duration: .88, ease: 'power2.out' }, .10);
-        }
+        if (convCopy) reveal(convCopy.children, convergence, { start: 'top 72%' });
+        if (convConsole) reveal(convConsole, convergence, { from: 'right', delay: .15, scale: .95, blur: false, start: 'top 72%' });
       }
 
       const conceptStage = element.querySelector<HTMLElement>('#homepage-concepts');
       if (conceptStage) {
         const conceptHeading = conceptStage.querySelector<HTMLElement>('.concept-stage-heading');
         const conceptDeck = conceptStage.querySelector<HTMLElement>('.concept-carousel');
-        if (conceptHeading) {
-          gsap.fromTo(
-            conceptHeading,
-            { x: -64, opacity: .32 },
-            {
-              x: 0,
-              opacity: 1,
-              ease: 'power2.out',
-              immediateRender: false,
-              scrollTrigger: { trigger: conceptStage, start: 'top 88%', end: 'top 32%', scrub: .5, invalidateOnRefresh: true },
-            },
-          );
-        }
-        if (conceptDeck) {
-          gsap.fromTo(
-            conceptDeck,
-            { x: 64, scale: .96, opacity: .38 },
-            {
-              x: 0,
-              scale: 1,
-              opacity: 1,
-              ease: 'power2.out',
-              immediateRender: false,
-              scrollTrigger: { trigger: conceptStage, start: 'top 84%', end: 'top 26%', scrub: .5, invalidateOnRefresh: true },
-            },
-          );
-        }
+        if (conceptHeading) reveal(conceptHeading.children.length ? conceptHeading.children : conceptHeading, conceptStage);
+        if (conceptDeck) reveal(conceptDeck, conceptStage, { delay: .2, scale: .96, blur: false, distance: 60 });
       }
 
       return () => {
@@ -819,11 +740,8 @@ export function ImmersivePortfolio({ children }: { children: ReactNode }) {
     });
     mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
       if (!motionEnabled) return;
-      element.querySelectorAll<HTMLElement>('[data-capability-slide], [data-work-panel], [data-dossier-slide], [data-story-card]:not([data-dossier-slide] *)').forEach((card, index) => {
-        gsap.fromTo(card, { x: index % 2 === 0 ? -28 : 28, y: 16, scale: .97, opacity: .45 }, {
-          x: 0, y: 0, scale: 1, opacity: 1, ease: 'power2.out',
-          scrollTrigger: { trigger: card, start: 'top 92%', end: 'top 64%', scrub: .4 },
-        });
+      element.querySelectorAll<HTMLElement>('[data-capability-slide], [data-work-panel], [data-dossier-slide], [data-story-card]:not([data-dossier-slide] *)').forEach(card => {
+        reveal(card, card, { start: 'top 88%', distance: 32, scale: .97, blur: false });
       });
     });
     if (motionEnabled) ScrollTrigger.sort();
@@ -838,6 +756,6 @@ export function ImmersivePortfolio({ children }: { children: ReactNode }) {
   }, { scope: root, dependencies: [motionEnabled, workRevision], revertOnUpdate: true });
 
   return <MotionConfig reducedMotion="user"><ReactLenis root options={LENIS_OPTIONS}><div className="immersive-portfolio" data-immersive-root data-section-backdrops data-active-act="1" style={orbitalColors} ref={root}>
-    <SceneInput root={root} /><SectionBackdrops root={root} /><div className="immersive-stage-grid" aria-hidden="true" /><StoryReadout /><div className="immersive-dom relative z-10">{children}</div>
+    <SceneInput root={root} /><SectionBackdrops root={root} /><div className="immersive-stage-grid" aria-hidden="true" /><StoryReadout /><ChapterBeacon /><div className="immersive-dom relative z-10">{children}</div>
   </div></ReactLenis></MotionConfig>;
 }

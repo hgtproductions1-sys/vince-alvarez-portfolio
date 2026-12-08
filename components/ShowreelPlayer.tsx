@@ -35,7 +35,7 @@ export function ShowreelPlayer({ dialogOnly = false }: { dialogOnly?: boolean })
   const [captions, setCaptions] = useState(true);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(SHOWREEL_DURATION);
-  const { galleryOpen, setGalleryOpen } = useExperience();
+  const { galleryOpen, setGalleryOpen, openingComplete } = useExperience();
 
   const restore = useCallback(() => {
     if (dialog.current?.open) return;
@@ -69,6 +69,22 @@ export function ShowreelPlayer({ dialogOnly = false }: { dialogOnly?: boolean })
       setGalleryOpen(false);
     };
   }, [open, setGalleryOpen]);
+
+  // Deep link: /#showreel opens the reel once the opening sequence has handed over.
+  useEffect(() => {
+    if (!openingComplete) return;
+    const fromHash = () => {
+      if (window.location.hash !== '#showreel') return;
+      history.replaceState(history.state, '', window.location.pathname + window.location.search);
+      open();
+    };
+    const frame = requestAnimationFrame(fromHash);
+    window.addEventListener('hashchange', fromHash);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('hashchange', fromHash);
+    };
+  }, [openingComplete, open]);
 
   useEffect(() => {
     if (galleryOpen || !contactPending.current) return;

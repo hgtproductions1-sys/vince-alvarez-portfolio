@@ -94,6 +94,11 @@ export function SectionBackdrops({ root }: { root: RefObject<HTMLDivElement | nu
         if (layer.style.transform !== transform) layer.style.transform = transform;
         const height = `${rect.height}px`;
         if (layer.style.height !== height) layer.style.height = height;
+        if (target.id !== 'hero') {
+          // Depth: the artwork travels ~18vh slower than its section across the viewport pass.
+          const pass = scrollStore.reduced || scrollStore.paused ? 0 : clampProgress((viewportHeight - rect.top) / Math.max(1, rect.height + viewportHeight));
+          layer.style.setProperty('--backdrop-drift', `${(-pass * viewportHeight * .18).toFixed(1)}px`);
+        }
       }
       for (const id of shownLayers) {
         if (shown.has(id)) continue;
