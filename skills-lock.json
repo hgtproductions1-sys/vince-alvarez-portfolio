@@ -42,6 +42,27 @@
       "source": "mengto/skills",
       "sourceType": "github"
     },
+    "cold-email": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "b4a22fd523c3e32a9af77b471b71fc7809876788c01a84f84aad8a8f355b77e0",
+      "skillPath": "skills/cold-email/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "cold-email-deliverability": {
+      "commit": "b2ed3628695e523919af440eab77648e16c5eea8",
+      "computedHash": "2ec01d8922033356a8e859eb0894cc2789af585cf15eba980c7e8d821973d83a",
+      "skillPath": "skills/cold-email-deliverability/SKILL.md",
+      "source": "mbfinotti/sales-skills",
+      "sourceType": "github"
+    },
+    "email-html-mjml": {
+      "commit": "c756db33010abf1d3e19153c56f78ece7f79cda4",
+      "computedHash": "9d97d45ab3cd3bdb56a2f988c803198987f9d5885e610b27aebe31251f660353",
+      "skillPath": "email-html-mjml/SKILL.md",
+      "source": "framix-team/skill-email-html-mjml",
+      "sourceType": "github"
+    },
     "find-skills": {
       "commit": "48b26c69ffee94fe2208b77230204f5200d76a80",
       "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",

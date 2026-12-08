@@ -9,3 +9,4 @@ preview/
 
 .vercel
 .env*
+/outreach/

@@ -1,0 +1,329 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  CALENDLY_URL,
+  PORTFOLIO_URL,
+  SHOWREEL_GIF_URL,
+  SHOWREEL_MP4_URL,
+  getTestLead,
+  renderOutreachEmail,
+} from './email-template.mjs';
+
+const ROOT_DIR = process.cwd();
+const OUT_DIR = path.join(ROOT_DIR, 'outreach');
+const LEADS_JSON = path.join(OUT_DIR, 'leads-100.json');
+const RENDER_DIR = path.join(OUT_DIR, 'rendered');
+const SEND_LOG = path.join(OUT_DIR, 'send-log.jsonl');
+
+const DOMAIN = 'vincealvarez.site';
+const DEFAULT_FROM = process.env.OUTREACH_FROM || 'Vince Alvarez <hello@vincealvarez.site>';
+const DEFAULT_REPLY_TO = process.env.OUTREACH_REPLY_TO || 'hgtproductions1@gmail.com';
+
+function slugify(input) {
+  return String(input || 'lead')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 40);
+}
+
+function loadLeads() {
+  if (!fs.existsSync(LEADS_JSON)) {
+    throw new Error(`Missing leads file: ${LEADS_JSON}. Run discover-and-audit-leads.mjs first.`);
+  }
+  const leads = JSON.parse(fs.readFileSync(LEADS_JSON, 'utf8'));
+  if (!Array.isArray(leads)) {
+    throw new Error('leads-100.json must be a JSON array');
+  }
+  return leads;
+}
+
+function loadSentSet() {
+  const sent = new Set();
+  if (!fs.existsSync(SEND_LOG)) return sent;
+  const lines = fs.readFileSync(SEND_LOG, 'utf8').split('\n').filter(Boolean);
+  for (const line of lines) {
+    try {
+      const row = JSON.parse(line);
+      if (row.status === 'sent' && row.email) {
+        sent.add(String(row.email).toLowerCase());
+      }
+    } catch {
+      // ignore malformed log lines
+    }
+  }
+  return sent;
+}
+
+function appendSendLog(entry) {
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.appendFileSync(SEND_LOG, JSON.stringify({ ts: new Date().toISOString(), ...entry }) + '\n');
+}
+
+async function resendRequest(endpoint, { method = 'GET', body } = {}) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    throw new Error('RESEND_API_KEY is not set in the environment.');
+  }
+  const res = await fetch(`https://api.resend.com${endpoint}`, {
+    method,
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: body ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.timeout(15000),
+  });
+  const text = await res.text();
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    data = { raw: text };
+  }
+  return { ok: res.ok, status: res.status, data };
+}
+
+async function setupDomain() {
+  if (!process.env.RESEND_API_KEY) {
+    console.error('[outreach:setup-domain] RESEND_API_KEY is missing. Add RESEND_API_KEY first.');
+    process.exit(1);
+  }
+
+  const list = await resendRequest('/domains');
+  if (!list.ok) {
+    console.error('[outreach:setup-domain] Failed to list Resend domains:', list.status, list.data);
+    process.exit(1);
+  }
+
+  let domainObj = (list.data?.data || []).find((d) => d.name === DOMAIN);
+  if (!domainObj) {
+    console.log(`[outreach:setup-domain] Registering domain ${DOMAIN} in Resend...`);
+    const created = await resendRequest('/domains', {
+      method: 'POST',
+      body: { name: DOMAIN, region: 'us-east-1' },
+    });
+    if (!created.ok) {
+      console.error('[outreach:setup-domain] Create domain failed:', created.status, created.data);
+      process.exit(1);
+    }
+    domainObj = created.data;
+  }
+
+  const detail = await resendRequest(`/domains/${domainObj.id}`);
+  const domainData = detail.ok ? detail.data : domainObj;
+
+  console.log(`[outreach:setup-domain] Domain: ${domainData.name} (${domainData.id})`);
+  console.log(`[outreach:setup-domain] Status: ${domainData.status}`);
+  console.log('[outreach:setup-domain] Required DNS records:');
+  console.log(JSON.stringify(domainData.records || [], null, 2));
+
+  if (domainData.status !== 'verified') {
+    const verify = await resendRequest(`/domains/${domainData.id}/verify`, { method: 'POST' });
+    console.log('[outreach:setup-domain] Triggered verify:', verify.status, JSON.stringify(verify.data));
+  }
+}
+
+async function sendViaResend({ to, subject, html, text, id }) {
+  const from = DEFAULT_FROM;
+  const replyTo = DEFAULT_REPLY_TO;
+  const res = await resendRequest('/emails', {
+    method: 'POST',
+    body: {
+      from,
+      to: [to],
+      reply_to: replyTo,
+      subject,
+      html,
+      text,
+      tags: [
+        { name: 'campaign', value: 'vince_web_audit_outreach' },
+        { name: 'lead_id', value: String(id || 'test').replace(/[^a-zA-Z0-9_-]/g, '_') },
+      ],
+    },
+  });
+  return res;
+}
+
+function verifyAndRender(leads, { writeFiles }) {
+  if (leads.length < 100) {
+    throw new Error(`Expected >= 100 leads in ${LEADS_JSON}, found ${leads.length}`);
+  }
+
+  const seenEmails = new Set();
+  let maxBytes = 0;
+
+  if (writeFiles) {
+    fs.mkdirSync(RENDER_DIR, { recursive: true });
+  }
+
+  const testLead = getTestLead('caalnr13@gmail.com');
+  const testRendered = renderOutreachEmail(testLead);
+  assertValidRender(testLead, testRendered);
+  maxBytes = Math.max(maxBytes, Buffer.byteLength(testRendered.html, 'utf8'));
+
+  if (writeFiles) {
+    fs.writeFileSync(path.join(RENDER_DIR, '000-test-caalnr13.html'), testRendered.html);
+  }
+
+  for (const lead of leads) {
+    const email = String(lead.email || '').toLowerCase();
+    if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,10}$/.test(email)) {
+      throw new Error(`Invalid email for ${lead.id}: ${lead.email}`);
+    }
+    if (seenEmails.has(email)) {
+      throw new Error(`Duplicate email in leads-100.json: ${email}`);
+    }
+    seenEmails.add(email);
+
+    if (!lead.mxVerified) {
+      throw new Error(`Lead ${lead.id} (${email}) is missing mxVerified=true`);
+    }
+    if (!lead.customReason || lead.customReason.length < 40) {
+      throw new Error(`Lead ${lead.id} has empty or too-short customReason`);
+    }
+
+    const rendered = renderOutreachEmail(lead);
+    assertValidRender(lead, rendered);
+    maxBytes = Math.max(maxBytes, Buffer.byteLength(rendered.html, 'utf8'));
+
+    if (writeFiles) {
+      const file = `${lead.id}-${slugify(lead.businessName)}.html`;
+      fs.writeFileSync(path.join(RENDER_DIR, file), rendered.html);
+    }
+  }
+
+  console.log(
+    `[outreach:verify] PASS — Verified ${leads.length} unique MX-checked leads + test preview (max HTML size: ${(
+      maxBytes / 1024
+    ).toFixed(2)} KB < 35 KB Gmail-safe ceiling).`
+  );
+  if (writeFiles) {
+    console.log(`[outreach:render] Wrote ${leads.length + 1} customized HTML files to ${RENDER_DIR}`);
+  }
+}
+
+function assertValidRender(lead, rendered) {
+  const bytes = Buffer.byteLength(rendered.html, 'utf8');
+  if (bytes >= 35 * 1024) {
+    throw new Error(`Rendered email for ${lead.id} exceeds 35 KB (${bytes} bytes)`);
+  }
+  if (!rendered.html.includes(CALENDLY_URL)) {
+    throw new Error(`Rendered email for ${lead.id} missing Calendly CTA ${CALENDLY_URL}`);
+  }
+  if (!rendered.html.includes(SHOWREEL_MP4_URL) || !rendered.html.includes(SHOWREEL_GIF_URL)) {
+    throw new Error(`Rendered email for ${lead.id} missing showreel video/GIF fallback`);
+  }
+  if (!rendered.html.includes(PORTFOLIO_URL)) {
+    throw new Error(`Rendered email for ${lead.id} missing portfolio link`);
+  }
+  if (!rendered.html.includes('Reply "no thanks"')) {
+    throw new Error(`Rendered email for ${lead.id} missing opt-out footer`);
+  }
+  if (!rendered.text || !rendered.text.includes(CALENDLY_URL)) {
+    throw new Error(`Plain-text body for ${lead.id} incomplete`);
+  }
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const doVerify = args.includes('--verify');
+  const doRenderAll = args.includes('--render-all');
+  const doSetupDomain = args.includes('--setup-domain');
+  const testIdx = args.indexOf('--test');
+  const doTest = testIdx !== -1;
+  const doSendCampaign = args.includes('--send-campaign');
+  const hasConfirm = args.includes('--confirm');
+  const limitIdx = args.indexOf('--limit');
+  const limit = limitIdx !== -1 ? Number(args[limitIdx + 1]) : 85;
+
+  if (!doVerify && !doRenderAll && !doSetupDomain && !doTest && !doSendCampaign) {
+    console.log(
+      'Usage: node scripts/outreach/send-outreach.mjs [--verify] [--render-all] [--setup-domain] [--test caalnr13@gmail.com] [--send-campaign --confirm --limit 85]'
+    );
+    process.exit(0);
+  }
+
+  if (doVerify || doRenderAll) {
+    const leads = loadLeads();
+    verifyAndRender(leads, { writeFiles: doRenderAll });
+  }
+
+  if (doSetupDomain) {
+    await setupDomain();
+  }
+
+  if (doTest) {
+    const targetEmail =
+      args[testIdx + 1] && !args[testIdx + 1].startsWith('--') ? args[testIdx + 1] : 'caalnr13@gmail.com';
+    if (!process.env.RESEND_API_KEY) {
+      console.error(
+        `[outreach:test] RESEND_API_KEY is missing. Set RESEND_API_KEY and re-run: node scripts/outreach/send-outreach.mjs --test ${targetEmail}`
+      );
+      process.exit(2);
+    }
+    const lead = getTestLead(targetEmail);
+    const { subject, html, text } = renderOutreachEmail(lead);
+    const res = await sendViaResend({ to: targetEmail, subject, html, text, id: lead.id });
+    appendSendLog({ id: lead.id, email: targetEmail, mode: 'test', status: res.ok ? 'sent' : 'error', resendStatus: res.status, data: res.data });
+    if (!res.ok) {
+      console.error('[outreach:test] Resend API error:', res.status, res.data);
+      process.exit(1);
+    }
+    console.log(`[outreach:test] Test email sent to ${targetEmail} (Resend ID: ${res.data?.id})`);
+  }
+
+  if (doSendCampaign) {
+    if (!hasConfirm) {
+      console.error('[outreach:send] Refusing to send campaign without explicit --confirm flag.');
+      process.exit(1);
+    }
+    if (!process.env.RESEND_API_KEY) {
+      console.error('[outreach:send] RESEND_API_KEY is missing.');
+      process.exit(2);
+    }
+    const leads = loadLeads();
+    verifyAndRender(leads, { writeFiles: false });
+
+    const sentSet = loadSentSet();
+    const pending = leads.filter((l) => !sentSet.has(l.email.toLowerCase()));
+    const batch = Number.isFinite(limit) && limit > 0 ? pending.slice(0, limit) : pending;
+
+    console.log(`[outreach:send] Sending ${batch.length} emails (${sentSet.size} already logged as sent)...`);
+
+    let sentCount = 0;
+    for (const lead of batch) {
+      const { subject, html, text } = renderOutreachEmail(lead);
+      const res = await sendViaResend({ to: lead.email, subject, html, text, id: lead.id });
+      appendSendLog({
+        id: lead.id,
+        email: lead.email,
+        mode: 'campaign',
+        status: res.ok ? 'sent' : 'error',
+        resendStatus: res.status,
+        resendId: res.data?.id || null,
+        error: res.ok ? null : res.data,
+      });
+
+      if (res.status === 429) {
+        console.warn('[outreach:send] Hit HTTP 429 rate/quota limit. Stopping gracefully for later resume.');
+        break;
+      }
+      if (!res.ok) {
+        console.error(`[outreach:send] Error sending to ${lead.email}:`, res.status, res.data);
+      } else {
+        sentCount++;
+        console.log(`  [${sentCount}/${batch.length}] sent -> ${lead.email} (${lead.id})`);
+      }
+
+      await new Promise((r) => setTimeout(r, 650));
+    }
+    console.log(`[outreach:send] Batch complete. Sent ${sentCount} emails in this run.`);
+  }
+}
+
+main().catch((err) => {
+  console.error('[outreach] FATAL:', err.message);
+  process.exit(1);
+});
