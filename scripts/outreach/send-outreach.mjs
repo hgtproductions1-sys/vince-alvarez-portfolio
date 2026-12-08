@@ -293,9 +293,45 @@ async function main() {
     console.log(`[outreach:send] Sending ${batch.length} emails (${sentSet.size} already logged as sent)...`);
 
     let sentCount = 0;
+    let consecutiveErrors = 0;
     for (const lead of batch) {
       const { subject, html, text } = renderOutreachEmail(lead);
-      const res = await sendViaResend({ to: lead.email, subject, html, text, id: lead.id });
+      let res = await sendViaResend({ to: lead.email, subject, html, text, id: lead.id });
+
+      if (res.status === 429) {
+        const errBlob = JSON.stringify(res.data || {});
+        if (/daily_quota_exceeded|monthly_quota_exceeded/i.test(errBlob)) {
+          appendSendLog({
+            id: lead.id,
+            email: lead.email,
+            mode: 'campaign',
+            status: 'error',
+            resendStatus: res.status,
+            resendId: null,
+            error: res.data,
+          });
+          console.warn('[outreach:send] Hit Resend quota limit (daily/monthly). Stopping gracefully for resume.');
+          break;
+        }
+        // Per-second rate_limit_exceeded: wait 2000ms and retry once
+        await new Promise((r) => setTimeout(r, 2000));
+        res = await sendViaResend({ to: lead.email, subject, html, text, id: lead.id });
+        const retryBlob = JSON.stringify(res.data || {});
+        if (res.status === 429 && /daily_quota_exceeded|monthly_quota_exceeded/i.test(retryBlob)) {
+          appendSendLog({
+            id: lead.id,
+            email: lead.email,
+            mode: 'campaign',
+            status: 'error',
+            resendStatus: res.status,
+            resendId: null,
+            error: res.data,
+          });
+          console.warn('[outreach:send] Hit Resend quota limit after retry. Stopping gracefully for resume.');
+          break;
+        }
+      }
+
       appendSendLog({
         id: lead.id,
         email: lead.email,
@@ -306,18 +342,20 @@ async function main() {
         error: res.ok ? null : res.data,
       });
 
-      if (res.status === 429) {
-        console.warn('[outreach:send] Hit HTTP 429 rate/quota limit. Stopping gracefully for later resume.');
-        break;
-      }
       if (!res.ok) {
+        consecutiveErrors++;
         console.error(`[outreach:send] Error sending to ${lead.email}:`, res.status, res.data);
+        if (consecutiveErrors >= 3) {
+          console.error('[outreach:send] Aborting after 3 consecutive non-quota errors.');
+          process.exit(1);
+        }
       } else {
+        consecutiveErrors = 0;
         sentCount++;
         console.log(`  [${sentCount}/${batch.length}] sent -> ${lead.email} (${lead.id})`);
       }
 
-      await new Promise((r) => setTimeout(r, 650));
+      await new Promise((r) => setTimeout(r, 750));
     }
     console.log(`[outreach:send] Batch complete. Sent ${sentCount} emails in this run.`);
   }
