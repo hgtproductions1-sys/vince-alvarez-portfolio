@@ -15,6 +15,8 @@ const OUT_DIR = path.join(ROOT_DIR, 'outreach');
 const LEADS_JSON = path.join(OUT_DIR, 'leads-100.json');
 const RENDER_DIR = path.join(OUT_DIR, 'rendered');
 const SEND_LOG = path.join(OUT_DIR, 'send-log.jsonl');
+const PRIOR_HISTORY_JSON = path.join(OUT_DIR, 'prior-sent-history.json');
+const SUPPRESSED_JSON = path.join(OUT_DIR, 'suppressed.json');
 
 const DOMAIN = 'vincealvarez.site';
 const DEFAULT_FROM = process.env.OUTREACH_FROM || 'Vince Alvarez <hello@vincealvarez.site>';
@@ -28,6 +30,22 @@ function slugify(input) {
     .slice(0, 40);
 }
 
+function normalizeBizKey(name) {
+  return String(name || '')
+    .toLowerCase()
+    .replace(/,?\s+(inc|llc|ltd|corp|co|pllc|pc|pa)\.?$/i, '')
+    .replace(/[^a-z0-9]/g, '');
+}
+
+function extractSubjectBizName(subj) {
+  const s = String(subj || '');
+  const m =
+    s.match(/^A website idea for (.+)$/i) ||
+    s.match(/^(?:quick website idea for|quick site note for)\s+(.+)$/i) ||
+    s.match(/^(.+?)\s+(?:website check|mobile site note)(?:\s+\[test preview\])?$/i);
+  return m ? m[1].trim() : null;
+}
+
 function loadLeads() {
   if (!fs.existsSync(LEADS_JSON)) {
     throw new Error(`Missing leads file: ${LEADS_JSON}. Run discover-and-audit-leads.mjs first.`);
@@ -39,26 +57,84 @@ function loadLeads() {
   return leads;
 }
 
-function loadSentSet() {
-  const sent = new Set();
-  if (!fs.existsSync(SEND_LOG)) return sent;
-  const lines = fs.readFileSync(SEND_LOG, 'utf8').split('\n').filter(Boolean);
-  for (const line of lines) {
+function loadLocalHistory() {
+  const sentEmails = new Set();
+  const sentBizKeys = new Set();
+  const sentBizPrefixes = new Set();
+
+  if (fs.existsSync(PRIOR_HISTORY_JSON)) {
     try {
-      const row = JSON.parse(line);
-      if (row.status === 'sent' && row.email) {
-        sent.add(String(row.email).toLowerCase());
+      const h = JSON.parse(fs.readFileSync(PRIOR_HISTORY_JSON, 'utf8'));
+      for (const e of h.emails || []) sentEmails.add(String(e).toLowerCase());
+      for (const n of h.normalizedBusinessNames || []) {
+        if (n.length >= 3) sentBizKeys.add(n);
+        if (n.length >= 14) sentBizPrefixes.add(n);
       }
     } catch {
-      // ignore malformed log lines
+      // ignore
     }
   }
-  return sent;
+
+  if (fs.existsSync(SUPPRESSED_JSON)) {
+    try {
+      const sup = JSON.parse(fs.readFileSync(SUPPRESSED_JSON, 'utf8'));
+      for (const e of sup.emails || []) sentEmails.add(String(e).toLowerCase());
+      for (const n of sup.businessNames || []) {
+        const k = normalizeBizKey(n);
+        if (k.length >= 3) sentBizKeys.add(k);
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  if (fs.existsSync(SEND_LOG)) {
+    const lines = fs.readFileSync(SEND_LOG, 'utf8').split('\n').filter(Boolean);
+    for (const line of lines) {
+      try {
+        const row = JSON.parse(line);
+        if ((row.status === 'sent' || row.status === 'bounced') && row.email) {
+          sentEmails.add(String(row.email).toLowerCase());
+        }
+        if (row.status === 'sent' && row.businessName) {
+          const k = normalizeBizKey(row.businessName);
+          if (k.length >= 3) sentBizKeys.add(k);
+        }
+      } catch {
+        // ignore malformed log lines
+      }
+    }
+  }
+
+  return { sentEmails, sentBizKeys, sentBizPrefixes };
 }
 
 function appendSendLog(entry) {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.appendFileSync(SEND_LOG, JSON.stringify({ ts: new Date().toISOString(), ...entry }) + '\n');
+}
+
+function recordInPriorHistory(email, businessName) {
+  try {
+    let data = { updatedAt: new Date().toISOString(), emails: [], normalizedBusinessNames: [], bouncedDomains: [] };
+    if (fs.existsSync(PRIOR_HISTORY_JSON)) {
+      data = JSON.parse(fs.readFileSync(PRIOR_HISTORY_JSON, 'utf8'));
+    }
+    const emailSet = new Set((data.emails || []).map((e) => String(e).toLowerCase()));
+    const nameSet = new Set(data.normalizedBusinessNames || []);
+    if (email) emailSet.add(String(email).toLowerCase());
+    if (businessName) {
+      const k = normalizeBizKey(businessName);
+      if (k.length >= 3) nameSet.add(k);
+    }
+    data.updatedAt = new Date().toISOString();
+    data.emails = [...emailSet].sort();
+    data.normalizedBusinessNames = [...nameSet].sort();
+    fs.mkdirSync(OUT_DIR, { recursive: true });
+    fs.writeFileSync(PRIOR_HISTORY_JSON, JSON.stringify(data, null, 2));
+  } catch {
+    // non-fatal
+  }
 }
 
 async function resendRequest(endpoint, { method = 'GET', body } = {}) {
@@ -82,7 +158,78 @@ async function resendRequest(endpoint, { method = 'GET', body } = {}) {
   } catch {
     data = { raw: text };
   }
-  return { ok: res.ok, status: res.status, data };
+  return {
+    ok: res.ok,
+    status: res.status,
+    data,
+    dailyQuotaUsed: res.headers.get('x-resend-daily-quota'),
+    monthlyQuotaUsed: res.headers.get('x-resend-monthly-quota'),
+  };
+}
+
+async function fetchAllResendHistory() {
+  const all = [];
+  let after = null;
+  for (let page = 0; page < 25; page++) {
+    const res = await resendRequest(`/emails?limit=100${after ? `&after=${after}` : ''}`);
+    if (!res.ok) break;
+    const rows = res.data?.data || [];
+    if (rows.length === 0) break;
+    all.push(...rows);
+    if (!res.data?.has_more) break;
+    after = rows[rows.length - 1].id;
+  }
+
+  const todayUtc = new Date().toISOString().slice(0, 10);
+  const byUtcDate = {};
+  const byEvent = {};
+  const remoteEmails = new Set();
+  const remoteBizKeys = new Set();
+
+  for (const r of all) {
+    const d = String(r.created_at || '').slice(0, 10);
+    byUtcDate[d] = (byUtcDate[d] || 0) + 1;
+    byEvent[r.last_event || 'unknown'] = (byEvent[r.last_event || 'unknown'] || 0) + 1;
+    for (const t of r.to || []) remoteEmails.add(String(t).toLowerCase());
+    const bn = extractSubjectBizName(r.subject);
+    if (bn) {
+      const k = normalizeBizKey(bn);
+      if (k.length >= 3) remoteBizKeys.add(k);
+    }
+  }
+
+  const total = all.length;
+  const bounced = byEvent.bounced || 0;
+  const bounceRate = total > 0 ? (bounced / total) * 100 : 0;
+
+  return {
+    total,
+    todayUtc,
+    todayUtcSent: byUtcDate[todayUtc] || 0,
+    byUtcDate,
+    byEvent,
+    bounced,
+    bounceRate,
+    remoteEmails,
+    remoteBizKeys,
+  };
+}
+
+function getNextUtcMidnightLabel() {
+  const now = new Date();
+  const nextMidnight = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 0));
+  const diffMs = nextMidnight.getTime() - now.getTime();
+  const hrs = Math.floor(diffMs / 3_600_000);
+  const mins = Math.round((diffMs % 3_600_000) / 60_000);
+  const pstStr = nextMidnight.toLocaleString('en-US', {
+    timeZone: 'America/Los_Angeles',
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZoneName: 'short',
+  });
+  return `${nextMidnight.toISOString()} (${pstStr}, in ~${hrs}h ${mins}m)`;
 }
 
 async function setupDomain() {
@@ -128,7 +275,7 @@ async function setupDomain() {
 async function sendViaResend({ to, subject, html, text, id }) {
   const from = DEFAULT_FROM;
   const replyTo = DEFAULT_REPLY_TO;
-  const res = await resendRequest('/emails', {
+  return resendRequest('/emails', {
     method: 'POST',
     body: {
       from,
@@ -143,7 +290,6 @@ async function sendViaResend({ to, subject, html, text, id }) {
       ],
     },
   });
-  return res;
 }
 
 function verifyAndRender(leads, { writeFiles }) {
@@ -218,6 +364,12 @@ function assertValidRender(lead, rendered) {
   if (!rendered.html.includes(PORTFOLIO_URL)) {
     throw new Error(`Rendered email for ${lead.id} missing portfolio link`);
   }
+  if (!rendered.html.includes('hgtproductions1@gmail.com')) {
+    throw new Error(`Rendered email for ${lead.id} missing working reply address`);
+  }
+  if (!rendered.html.includes('Philippines 4600')) {
+    throw new Error(`Rendered email for ${lead.id} missing CAN-SPAM physical postal address`);
+  }
   if (!rendered.html.includes('Reply "no thanks"')) {
     throw new Error(`Rendered email for ${lead.id} missing opt-out footer`);
   }
@@ -226,8 +378,20 @@ function assertValidRender(lead, rendered) {
   }
 }
 
+function isAlreadySent(lead, localHist, remoteHist) {
+  const em = String(lead.email || '').toLowerCase();
+  if (localHist.sentEmails.has(em) || remoteHist.remoteEmails.has(em)) return true;
+  const bk = normalizeBizKey(lead.businessName);
+  if (bk && (localHist.sentBizKeys.has(bk) || remoteHist.remoteBizKeys.has(bk))) return true;
+  for (const pref of localHist.sentBizPrefixes) {
+    if (bk.startsWith(pref) || pref.startsWith(bk)) return true;
+  }
+  return false;
+}
+
 async function main() {
   const args = process.argv.slice(2);
+  const doStatus = args.includes('--status');
   const doVerify = args.includes('--verify');
   const doRenderAll = args.includes('--render-all');
   const doSetupDomain = args.includes('--setup-domain');
@@ -236,13 +400,37 @@ async function main() {
   const doSendCampaign = args.includes('--send-campaign');
   const hasConfirm = args.includes('--confirm');
   const limitIdx = args.indexOf('--limit');
-  const limit = limitIdx !== -1 ? Number(args[limitIdx + 1]) : 85;
+  const limit = limitIdx !== -1 ? Number(args[limitIdx + 1]) : 100;
 
-  if (!doVerify && !doRenderAll && !doSetupDomain && !doTest && !doSendCampaign) {
+  if (!doStatus && !doVerify && !doRenderAll && !doSetupDomain && !doTest && !doSendCampaign) {
     console.log(
-      'Usage: node scripts/outreach/send-outreach.mjs [--verify] [--render-all] [--setup-domain] [--test caalnr13@gmail.com] [--send-campaign --confirm --limit 85]'
+      'Usage: node scripts/outreach/send-outreach.mjs [--status] [--verify] [--render-all] [--setup-domain] [--test caalnr13@gmail.com] [--send-campaign --confirm --limit 100]'
     );
     process.exit(0);
+  }
+
+  if (doStatus) {
+    const localHist = loadLocalHistory();
+    const remoteHist = process.env.RESEND_API_KEY
+      ? await fetchAllResendHistory()
+      : { total: 0, todayUtc: 'N/A', todayUtcSent: 0, byUtcDate: {}, byEvent: {}, bounced: 0, bounceRate: 0, remoteEmails: new Set(), remoteBizKeys: new Set() };
+
+    let queuedTotal = 0;
+    let queuedUnsent = 0;
+    if (fs.existsSync(LEADS_JSON)) {
+      const leads = loadLeads();
+      queuedTotal = leads.length;
+      queuedUnsent = leads.filter((l) => !isAlreadySent(l, localHist, remoteHist)).length;
+    }
+
+    console.log('=== Vince Alvarez Outreach Status ===');
+    console.log(`Resend sent total (30d API): ${remoteHist.total}`);
+    console.log(`Resend by UTC day:           ${JSON.stringify(remoteHist.byUtcDate)}`);
+    console.log(`Resend events:               ${JSON.stringify(remoteHist.byEvent)} (bounce rate: ${remoteHist.bounceRate.toFixed(2)}%)`);
+    console.log(`UTC today (${remoteHist.todayUtc}) sent: ${remoteHist.todayUtcSent} / 100 free daily cap`);
+    console.log(`Next Resend UTC reset:       ${getNextUtcMidnightLabel()}`);
+    console.log(`Master exclusion emails:     ${new Set([...localHist.sentEmails, ...remoteHist.remoteEmails]).size}`);
+    console.log(`Queued leads in leads-100:   ${queuedUnsent} unsent / ${queuedTotal} total`);
   }
 
   if (doVerify || doRenderAll) {
@@ -266,7 +454,15 @@ async function main() {
     const lead = getTestLead(targetEmail);
     const { subject, html, text } = renderOutreachEmail(lead);
     const res = await sendViaResend({ to: targetEmail, subject, html, text, id: lead.id });
-    appendSendLog({ id: lead.id, email: targetEmail, mode: 'test', status: res.ok ? 'sent' : 'error', resendStatus: res.status, data: res.data });
+    appendSendLog({
+      id: lead.id,
+      businessName: lead.businessName,
+      email: targetEmail,
+      mode: 'test',
+      status: res.ok ? 'sent' : 'error',
+      resendStatus: res.status,
+      data: res.data,
+    });
     if (!res.ok) {
       console.error('[outreach:test] Resend API error:', res.status, res.data);
       process.exit(1);
@@ -283,17 +479,31 @@ async function main() {
       console.error('[outreach:send] RESEND_API_KEY is missing.');
       process.exit(2);
     }
+
     const leads = loadLeads();
     verifyAndRender(leads, { writeFiles: false });
 
-    const sentSet = loadSentSet();
-    const pending = leads.filter((l) => !sentSet.has(l.email.toLowerCase()));
+    const localHist = loadLocalHistory();
+    const remoteHist = await fetchAllResendHistory();
+    const pending = leads.filter((l) => !isAlreadySent(l, localHist, remoteHist));
     const batch = Number.isFinite(limit) && limit > 0 ? pending.slice(0, limit) : pending;
 
-    console.log(`[outreach:send] Sending ${batch.length} emails (${sentSet.size} already logged as sent)...`);
+    console.log(
+      `[outreach:send] Resend UTC today (${remoteHist.todayUtc}) sent=${remoteHist.todayUtcSent}, cumulative bounceRate=${remoteHist.bounceRate.toFixed(2)}%.`
+    );
+    console.log(
+      `[outreach:send] ${batch.length} new uncontacted leads queued (${leads.length - pending.length} filtered as already sent)...`
+    );
+
+    if (batch.length === 0) {
+      console.log('[outreach:send] Zero unsent leads left in leads-100.json. Re-run discover-and-audit-leads.mjs.');
+      process.exit(0);
+    }
 
     let sentCount = 0;
     let consecutiveErrors = 0;
+    let hitDailyQuota = false;
+
     for (const lead of batch) {
       const { subject, html, text } = renderOutreachEmail(lead);
       let res = await sendViaResend({ to: lead.email, subject, html, text, id: lead.id });
@@ -301,39 +511,27 @@ async function main() {
       if (res.status === 429) {
         const errBlob = JSON.stringify(res.data || {});
         if (/daily_quota_exceeded|monthly_quota_exceeded/i.test(errBlob)) {
-          appendSendLog({
-            id: lead.id,
-            email: lead.email,
-            mode: 'campaign',
-            status: 'error',
-            resendStatus: res.status,
-            resendId: null,
-            error: res.data,
-          });
-          console.warn('[outreach:send] Hit Resend quota limit (daily/monthly). Stopping gracefully for resume.');
+          hitDailyQuota = true;
+          console.warn(
+            `[outreach:send] Resend quota limit reached (${res.data?.name || 'quota_exceeded'}: ${res.data?.message || errBlob}).`
+          );
+          console.warn(`[outreach:send] Next UTC daily quota reset: ${getNextUtcMidnightLabel()}`);
           break;
         }
-        // Per-second rate_limit_exceeded: wait 2000ms and retry once
         await new Promise((r) => setTimeout(r, 2000));
         res = await sendViaResend({ to: lead.email, subject, html, text, id: lead.id });
         const retryBlob = JSON.stringify(res.data || {});
         if (res.status === 429 && /daily_quota_exceeded|monthly_quota_exceeded/i.test(retryBlob)) {
-          appendSendLog({
-            id: lead.id,
-            email: lead.email,
-            mode: 'campaign',
-            status: 'error',
-            resendStatus: res.status,
-            resendId: null,
-            error: res.data,
-          });
-          console.warn('[outreach:send] Hit Resend quota limit after retry. Stopping gracefully for resume.');
+          hitDailyQuota = true;
+          console.warn('[outreach:send] Resend quota limit reached after retry. Stopping cleanly.');
+          console.warn(`[outreach:send] Next UTC daily quota reset: ${getNextUtcMidnightLabel()}`);
           break;
         }
       }
 
       appendSendLog({
         id: lead.id,
+        businessName: lead.businessName,
         email: lead.email,
         mode: 'campaign',
         status: res.ok ? 'sent' : 'error',
@@ -352,12 +550,20 @@ async function main() {
       } else {
         consecutiveErrors = 0;
         sentCount++;
-        console.log(`  [${sentCount}/${batch.length}] sent -> ${lead.email} (${lead.id})`);
+        recordInPriorHistory(lead.email, lead.businessName);
+        const qInfo = res.dailyQuotaUsed ? ` [dailyQuota=${res.dailyQuotaUsed}]` : '';
+        console.log(`  [${sentCount}/${batch.length}] sent -> ${lead.email} (${lead.businessName})${qInfo}`);
       }
 
-      await new Promise((r) => setTimeout(r, 750));
+      await new Promise((r) => setTimeout(r, 850));
     }
-    console.log(`[outreach:send] Batch complete. Sent ${sentCount} emails in this run.`);
+
+    console.log(
+      `[outreach:send] Run complete. Sent ${sentCount} new emails in this run.${hitDailyQuota ? ' (Stopped at Resend daily quota boundary.)' : ''}`
+    );
+    if (hitDailyQuota && sentCount === 0) {
+      process.exitCode = 0;
+    }
   }
 }
 
