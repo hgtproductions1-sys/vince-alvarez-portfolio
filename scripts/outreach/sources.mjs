@@ -230,15 +230,18 @@ export function buildDirectorySources() {
     }
   );
 
-  // California Orthopaedic / Clinic Practices (CA) - sample pages
+  // Phoenix/Mountain West Local Service & Home Trades Directories
   pushRange(
     buckets,
-    'coa',
-    Array.from({ length: 30 }, (_, i) => `https://coa.org/directory/page/${i + 1}/?wpbdp_view=all_listings`),
+    'uwsphx_whj',
+    [
+      'https://www.uwsphx.com/directory',
+      'https://westernhomejournal.com/business-directory/',
+    ],
     {
-      kind: 'wpbdp',
-      defaultLocation: 'California',
-      defaultCategory: 'Healthcare Practice',
+      kind: 'auto',
+      defaultLocation: 'Mountain West / Southwest, USA',
+      defaultCategory: 'Home & Local Service',
     }
   );
 

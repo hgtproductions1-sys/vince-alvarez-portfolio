@@ -262,7 +262,7 @@ body,table,td{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Hel
         <tr>
           <td class="pad" style="padding:0 24px 24px;">
             <p style="margin:0 0 14px;font-size:14px;line-height:21px;color:#CBD5E1;">
-              If you'd like, I can walk through a quick layout idea tailored for ${businessName} (fixed-price scope, clear handover, zero agency bloat). Grab any open slot on my calendar below:
+              If you'd like, I can walk through a quick layout idea tailored for ${businessName} (fixed-price scope, clear handover, zero agency bloat). Grab any open slot on my calendar below or just reply to this email:
             </p>
             <table role="presentation" cellpadding="0" cellspacing="0" border="0">
               <tr>
@@ -299,11 +299,12 @@ body,table,td{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Hel
             <p style="margin:0 0 6px;font-size:14px;font-weight:700;color:#F4F7FB;">
               Vince Elijah Alvarez
             </p>
-            <p style="margin:0 0 12px;font-size:12px;line-height:18px;color:#94A3B8;">
-              Independent Website Designer &amp; WordPress Specialist &middot; ${escapeHtml(
-                process.env.OUTREACH_POSTAL_ADDRESS || 'Naga City, Camarines Sur 4400, PH (Working Worldwide)'
-              )}<br>
-              <a href="mailto:contact@vincealvarez.site" style="color:#7DD3FC;text-decoration:none;">contact@vincealvarez.site</a> &middot; <a href="${PORTFOLIO_URL}" target="_blank" rel="noopener" style="color:#7DD3FC;text-decoration:none;">vincealvarez.site</a> &middot; <a href="${CALENDLY_URL}" target="_blank" rel="noopener" style="color:#7DD3FC;text-decoration:none;">calendly.com/hgtproductions1/30min</a>
+            <p style="margin:0 0 10px;font-size:12px;line-height:18px;color:#94A3B8;">
+              Independent Website Designer &amp; WordPress Specialist &middot; Working Worldwide<br>
+              <a href="mailto:hgtproductions1@gmail.com" style="color:#7DD3FC;text-decoration:none;">hgtproductions1@gmail.com</a> &middot; <a href="${PORTFOLIO_URL}" target="_blank" rel="noopener" style="color:#7DD3FC;text-decoration:none;">vincealvarez.site</a> &middot; <a href="${CALENDLY_URL}" target="_blank" rel="noopener" style="color:#7DD3FC;text-decoration:none;">calendly.com/hgtproductions1/30min</a>
+            </p>
+            <p style="margin:0 0 8px;font-size:11px;line-height:17px;color:#64748B;">
+              ${escapeHtml(process.env.OUTREACH_POSTAL_ADDRESS || '#2450 Vinzon Ave., Lag-on, Daet, Camarines Norte, Philippines 4600')}
             </p>
             <p style="margin:0;font-size:11px;line-height:17px;color:#64748B;">
               Not looking to build or refresh your website right now? Reply "no thanks" and I will remove ${escapeHtml(lead.email)} from follow-ups immediately.
@@ -317,7 +318,7 @@ body,table,td{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Hel
 </body>
 </html>`;
 
-  const postalLine = process.env.OUTREACH_POSTAL_ADDRESS || 'Naga City, Camarines Sur 4400, PH';
+  const postalLine = process.env.OUTREACH_POSTAL_ADDRESS || '#2450 Vinzon Ave., Lag-on, Daet, Camarines Norte, Philippines 4600';
   const text = [
     `Hi ${lead.businessName} team,`,
     '',
@@ -337,7 +338,8 @@ body,table,td{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Hel
     '',
     'Best,',
     'Vince Elijah Alvarez',
-    `Independent Website Designer · ${postalLine} · contact@vincealvarez.site · https://vincealvarez.site`,
+    'Independent Website Designer · hgtproductions1@gmail.com · https://vincealvarez.site',
+    postalLine,
     '',
     `Not looking to build or refresh your website right now? Reply "no thanks" and I won't follow up.`,
   ].join('\n');

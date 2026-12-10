@@ -39,10 +39,10 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Discover and audit 110 fresh US SMB leads
+      - name: Discover and audit 120 fresh US SMB leads
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-        run: node scripts/outreach/discover-and-audit-leads.mjs --target 110
+        run: node scripts/outreach/discover-and-audit-leads.mjs --target 120
 
       - name: Verify email renders and build interactive preview
         run: |
@@ -55,7 +55,7 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           OUTREACH_FROM: ${{ vars.OUTREACH_FROM || 'Vince Alvarez <hello@vincealvarez.site>' }}
           OUTREACH_REPLY_TO: ${{ vars.OUTREACH_REPLY_TO || 'hgtproductions1@gmail.com' }}
-          OUTREACH_POSTAL_ADDRESS: ${{ vars.OUTREACH_POSTAL_ADDRESS || 'Naga City, Camarines Sur 4400, PH (Working Worldwide)' }}
+          OUTREACH_POSTAL_ADDRESS: ${{ vars.OUTREACH_POSTAL_ADDRESS || '#2450 Vinzon Ave., Lag-on, Daet, Camarines Norte, Philippines 4600' }}
         run: |
           if [ -z "$RESEND_API_KEY" ]; then
             echo "::error::RESEND_API_KEY GitHub Actions secret is not set. Add RESEND_API_KEY under Settings -> Secrets and variables -> Actions."
@@ -64,13 +64,20 @@ jobs:
           LIMIT="${{ inputs.limit || '100' }}"
           node scripts/outreach/send-outreach.mjs --send-campaign --confirm --limit "$LIMIT"
 
-      - name: Upload private daily outreach report & CSV artifact
+      - name: Write non-PII job summary
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: outreach-batch-${{ github.run_number }}
-          path: outreach/
-          retention-days: 30
+        run: |
+          node -e '
+            const fs = require("fs");
+            const lines = ["### Daily Outreach Run Summary"];
+            if (fs.existsSync("outreach/run-meta.json")) {
+              lines.push("```json", fs.readFileSync("outreach/run-meta.json", "utf8").trim(), "```");
+            }
+            if (fs.existsSync("scripts/outreach/state/directory-cursor.json")) {
+              lines.push("```json", fs.readFileSync("scripts/outreach/state/directory-cursor.json", "utf8").trim(), "```");
+            }
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          '
 
       - name: Persist deduplication hashes and directory cursor
         if: always()

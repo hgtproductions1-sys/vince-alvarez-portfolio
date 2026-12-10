@@ -7,6 +7,7 @@ import {
   isCandidateExcluded,
   loadCursor,
   loadLedger,
+  loadLocalExclusionsIntoLedger,
   saveLedger,
   syncFromResend,
 } from './ledger.mjs';
@@ -61,10 +62,15 @@ const EXCLUDED_DIRECTORY_EMAILS = new Set([
 ]);
 
 const SKIP_EMAIL_LOCAL_RE =
-  /^(noreply|no-reply|donotreply|do-not-reply|mailer-daemon|postmaster|bounce|abuse|spam|privacy|gdpr|dpo|webmaster|hostmaster|root|sentry|accessibility|press|pr|media|newsroom|legal|compliance|ir|investor|investors|careers|jobs|hr|recruiting|recruit|payroll|billing|accounts-payable|ap|ar|helpdesk|unsubscribe|optout|subscriptions|listserv|notifications|alerts|sysadmin|website_support|site_support|techsupport|webdesign|xe\.iaso)/i;
+  /^(noreply|no-reply|donotreply|do-not-reply|mailer-daemon|postmaster|bounce|abuse|spam|privacy|gdpr|dpo|webmaster|hostmaster|root|sentry|accessibility|press|pr|media|newsroom|legal|compliance|ir|investor|investors|careers|jobs|hr|recruiting|recruit|payroll|billing|accounts-payable|ap|ar|helpdesk|unsubscribe|optout|subscriptions|listserv|notifications|alerts|sysadmin|website_support|site_support|techsupport|webdesign|xe\.iaso|support|leads|sales-leads|copyright|example|sample)/i;
 
 const SKIP_EMAIL_DOMAIN_RE =
-  /(example\.com|test\.com|domain\.com|email\.com|website\.com|yoursite\.com|yourdomain\.com|sentry\.io|wixpress\.com|wix\.com|squarespace\.com|godaddy\.com|weebly\.com|wordpress\.com|wordpress\.org|connections-pro\.com|constantcontact\.com|mailchimp\.com|hubspot\.com|spoton\.com|toasttab\.com|chownow\.com|popmenu\.com|getbento\.com|bentobox\.com|vizergy\.com|techaro\.lol|acuityscheduling\.com|smugmug\.com|schoolloop\.com|facebook\.com|instagram\.com|twitter\.com|x\.com|linkedin\.com|google\.com|gstatic\.com|w3\.org|schema\.org|edwardjones\.com|statefarm\.com|allstate\.com|farmers\.com|newyorklife\.com|countryfinancial\.com|guildmortgage\.net|amerigas\.com|alaskaair\.com|aspendental\.com|aadermatology\.com|kissito\.org|bcchospital\.org|ahcsb\.org|cesa3\.org|barcelectric\.com|comcast\.com|aep\.com|covestro\.com|anytimefitness\.com|mcdonalds\.com|walmart\.com|target\.com|cvs\.com|walgreens\.com|staples\.com|comerica\.com|expeditors\.com|dsv\.com|gene\.com|nipponexpress\.com|buffalowildwings\.com|foxrentacar\.com|sonesta\.com|cetera\.com|ceterainvestors\.com|unitedway\.org|redcross\.org|bbb\.org|k12\.|\.gov$|\.gov\.uk$|\.va\.us$|\.edu$|\.mil$)/i;
+  /(example\.com|test\.com|domain\.com|email\.com|website\.com|yoursite\.com|yourdomain\.com|mysite\.com|mywebsite\.com|business\.com|sentry\.io|wixpress\.com|wix\.com|squarespace\.com|godaddy\.com|weebly\.com|wordpress\.com|wordpress\.org|connections-pro\.com|constantcontact\.com|mailchimp\.com|hubspot\.com|spoton\.com|toasttab\.com|chownow\.com|popmenu\.com|getbento\.com|bentobox\.com|vizergy\.com|techaro\.lol|acuityscheduling\.com|smugmug\.com|schoolloop\.com|facebook\.com|instagram\.com|twitter\.com|x\.com|linkedin\.com|google\.com|gstatic\.com|w3\.org|schema\.org|cloudflare\.com|d3corp\.com|staffordtechnologies\.net|website-media\.com|indiantypefoundry\.com|conceptdesignstudios\.com|m18pr\.com|edwardjones\.com|statefarm\.com|allstate\.com|farmers\.com|newyorklife\.com|countryfinancial\.com|guildmortgage\.net|amerigas\.com|alaskaair\.com|aspendental\.com|aadermatology\.com|kissito\.org|bcchospital\.org|ahcsb\.org|cesa3\.org|barcelectric\.com|comcast\.com|aep\.com|covestro\.com|anytimefitness\.com|mcdonalds\.com|walmart\.com|samsclub\.com|target\.com|cvs\.com|walgreens\.com|staples\.com|comerica\.com|expeditors\.com|dsv\.com|gene\.com|nipponexpress\.com|buffalowildwings\.com|foxrentacar\.com|sonesta\.com|cetera\.com|ceterainvestors\.com|truist\.com|scouting\.org|usi\.com|sevitahealth\.com|healthplan\.org|wheelingnailers\.com|jdk-perkins\.com|unitedfp\.com|unitedway\.org|redcross\.org|bbb\.org|k12\.|\.gov$|\.gov\.uk$|\.va\.us$|\.edu$|\.mil$|\.uk$|\.co\.uk$|\.ca$|\.au$|\.de$|\.it$|\.fr$|\.nl$|\.eu$|\.ru$|\.cn$)/i;
+
+const NON_US_HOST_RE = /\.(?:uk|co\.uk|ca|au|nz|de|it|fr|nl|es|eu|ie|ru|cn|in)$/i;
+
+const STALE_ISP_DOMAIN_RE =
+  /^(?:twcbc\.com|ne\.twcbc\.com|fairpoint\.net|comcast\.net|sbcglobal\.net|bellsouth\.net|earthlink\.net|earthlink\.com|juno\.com|mindspring\.com|charter\.net|roadrunner\.com|rr\.com|frontier\.com|windstream\.net|centurytel\.net|centurylink\.net|embarqmail\.com|verizon\.net|optonline\.net|cox\.net|att\.net|snet\.net|swave\.net|hughesteam\.net|hughes\.net|wildblue\.net|zoominternet\.net|foothills\.net|prodigy\.net|netzero\.net|netscape\.net|cs\.com|live\.com|msn\.com|aol\.com|aim\.com|wyom\.net|wvdsl\.net|suddenlink\.net|suddenlinkmail\.com|cableone\.net|sparklight\.net|consolidated\.net|midco\.net|bresnan\.net|tds\.net|ptd\.net|epix\.net|pacbell\.net|swbell\.net|ameritech\.net|flash\.net|peoplepc\.com|sympatico\.ca|rogers\.com|shaw\.ca|telus\.net|btinternet\.com)$/i;
 
 const LEGACY_ISP_EMAIL_DOMAINS = new Set([
   'comcast.net',
@@ -72,16 +78,23 @@ const LEGACY_ISP_EMAIL_DOMAINS = new Set([
   'bellsouth.net',
   'verizon.net',
   'earthlink.net',
+  'earthlink.com',
   'att.net',
   'charter.net',
   'cox.net',
   'optonline.net',
   'roadrunner.com',
+  'rr.com',
   'juno.com',
   'netzero.net',
   'windstream.net',
   'centurylink.net',
+  'centurytel.net',
+  'embarqmail.com',
   'frontier.com',
+  'twcbc.com',
+  'ne.twcbc.com',
+  'fairpoint.net',
   'live.com',
   'msn.com',
   'aol.com',
@@ -91,7 +104,10 @@ const LEGACY_ISP_EMAIL_DOMAINS = new Set([
 ]);
 
 const NON_TARGET_BUSINESS_RE =
-  /\b(chamber of commerce|township|municipality|city of |town of |village of |county of |county administrative|county parks|parks & recreation|parks and recreation|borough of |parish council|school district|public school|adult education|high school|elementary school|middle school|university|college|ministry|ministries|government|police|sheriff|fire department|fire company|ambulance|rotary club|lions club|kiwanis|legion|vfw|shriners|church|baptist|methodist|catholic|presbyterian|lutheran|episcopal|synagogue|mosque|fellowship|credit union|bank\b|bancorp|united way|red cross|salvation army|ymca|ywca|goodwill|library|museum|hospice|hospital|medical center|health department|housing authority|workforce|economic development|development foundation|community foundation|community services board|discovery center|trails alliance|arts council|artist council|arts & crafts center|cesa \d|coastal trust|big brothers|counseling center|non[- ]?profit|nonprofit|historical society|preserve |better business bureau|bbb\b|web design|web development|seo agency|digital marketing|marketing agency|social media agency|graphic design|advertising agency|creative agency|media group|growth marketer|non-agency|it managed|software engineering|cloud consulting|edward jones|state farm|allstate|new york life|country financial|guild mortgage|cetera investors|anytime fitness|planet fitness|mcdonald'?s|subway|walmart|target|walgreens|cvs|staples|comcast|mediacom|nicor gas|covestro|genentech|expeditors|dsv air|nippon express|affinity gaming|acadia healthcare|comfort inn|sonesta|fox rent a car|buffalo wild wings|alaska airlines|amerigas|aspen dental|anne arundel dermatology|barc electric|mercedes-benz|pro color|aep[- ]|amc theatres|regal cinemas)\b/i;
+  /\b(chamber of commerce|township|municipality|city of |town of |village of |county of |county administrative|county parks|county fair|state fair|parks & recreation|parks and recreation|borough of |parish council|school district|public school|adult education|high school|elementary school|middle school|christian academy|charter school|university|college|ministry|ministries|government|police|sheriff|fire department|fire company|ambulance|rotary club|lions club|kiwanis|legion|vfw|shriners|boy scouts|girl scouts|junior league|soccer club|little league|booster club|roller derby|humane society|church|baptist|methodist|catholic|presbyterian|lutheran|episcopal|synagogue|mosque|fellowship|credit union|bank\b|bancorp|truist|chase bank|wells fargo|bank of america|pnc bank|us bank|huntington bank|fifth third|keybank|united way|red cross|salvation army|ymca|ywca|goodwill|library|museum|hospice|hospital|medical center|health department|health plan|sevita health|housing authority|workforce|economic development|development foundation|community foundation|community services board|discovery center|trails alliance|arts council|artist council|arts & crafts center|cesa \d|coastal trust|big brothers|counseling center|non[- ]?profit|nonprofit|historical society|preserve |better business bureau|bbb\b|web design|web development|seo agency|digital marketing|marketing agency|social media agency|graphic design|advertising agency|creative agency|media group|growth marketer|non-agency|it managed|software engineering|cloud consulting|type foundry|barrett business services|bbsi\b|edward jones|state farm|allstate|farmers insurance|new york life|country financial|guild mortgage|cetera investors|re\/max|remax|coldwell banker|keller williams|century 21|berkshire hathaway|anytime fitness|planet fitness|mcdonald'?s|chick-fil-a|ihop|perkins restaurant|subway|walmart|sam'?s club|costco|kroger|aldi|target|home depot|lowe'?s|sherwin.?williams|walgreens|cvs|staples|comcast|verizon|at&t|mediacom|nicor gas|covestro|genentech|westlake|expeditors|dsv air|nippon express|affinity gaming|acadia healthcare|holiday inn|marriott|hilton|hampton inn|best western|comfort inn|motel 6|super 8|days inn|four seasons|sonesta|fox rent a car|buffalo wild wings|alaska airlines|amerigas|aspen dental|anne arundel dermatology|barc electric|roto-rooter|servpro|mr\.?\s*rooter|benjamin franklin|one hour heating|chevrolet|ford motor|toyota|honda|volvo cars|genesis of|mercedes-benz|bmw |lexus|porsche|cadillac|subaru|nissan|hyundai|kia |volkswagen|pro color|aep[- ]|amc theatres|regal cinemas|h\s*&\s*r\s*block|jackson hewitt|liberty tax|ups store|fedex)\b/i;
+
+const NON_TARGET_CATEGORY_RE =
+  /\b(web design|web development|digital marketing|seo agency|marketing agency|social media agency|advertising agency|creative agency|branding\s*,?\s*digital marketing)\b/i;
 
 const FAQ_OR_HEADING_RE =
   /^(what we|how to|becoming a|welcome to|about us|contact us|apply |become a|frequently asked|meet the|join the|upcoming |vendor application|sponsor|privacy policy|terms of service|sitemap|skip to)/i;
@@ -146,6 +162,20 @@ function cleanTrackingParams(urlStr) {
   }
 }
 
+function decodeCloudflareEmail(hex) {
+  if (!hex || hex.length < 4 || hex.length % 2 !== 0) return null;
+  try {
+    const key = parseInt(hex.slice(0, 2), 16);
+    let out = '';
+    for (let i = 2; i < hex.length; i += 2) {
+      out += String.fromCharCode(parseInt(hex.slice(i, i + 2), 16) ^ key);
+    }
+    return out;
+  } catch {
+    return null;
+  }
+}
+
 function cleanEmailCandidate(raw) {
   if (!raw) return null;
   const email = decodeEntities(raw)
@@ -165,17 +195,27 @@ function cleanEmailCandidate(raw) {
   if (EXCLUDED_DIRECTORY_EMAILS.has(email)) return null;
   if (SKIP_EMAIL_LOCAL_RE.test(email)) return null;
   if (SKIP_EMAIL_DOMAIN_RE.test(domain)) return null;
+  if (STALE_ISP_DOMAIN_RE.test(domain)) return null;
+  if (NON_US_HOST_RE.test(domain)) return null;
   return email;
 }
 
 function extractEmailsFromHtml(html) {
   const found = new Set();
   const decoded = decodeEntities(html);
+  for (const m of decoded.matchAll(/data-cfemail=["']([0-9a-f]+)["']/gi)) {
+    const cf = cleanEmailCandidate(decodeCloudflareEmail(m[1]));
+    if (cf) found.add(cf);
+  }
   for (const m of decoded.matchAll(/mailto:([^"'\s<>?#]+)/gi)) {
     const clean = cleanEmailCandidate(m[1]);
     if (clean) found.add(clean);
   }
-  for (const m of decoded.matchAll(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,10}\b/g)) {
+  const visibleHtml = decoded
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ');
+  for (const m of visibleHtml.matchAll(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,10}\b/g)) {
     const clean = cleanEmailCandidate(m[0]);
     if (clean) found.add(clean);
   }
@@ -192,6 +232,7 @@ function extractWebsiteFromHtml(html, sourceHost) {
       const u = new URL(href);
       const host = u.hostname.toLowerCase();
       if (host === sourceHost || host.endsWith('.' + sourceHost)) continue;
+      if (NON_US_HOST_RE.test(host)) continue;
       if (/\.(png|jpe?g|gif|webp|svg|pdf|css|js)$/i.test(u.pathname)) continue;
       if (/google\.com\/maps|goo\.gl\/maps|share\.|twitter\.com\/intent|facebook\.com\/sharer|vimeo\.com/i.test(href)) {
         continue;
@@ -213,6 +254,7 @@ function extractWebsiteFromHtml(html, sourceHost) {
       const u = new URL(normalized);
       if (
         !SOCIAL_OR_PLATFORM_HOST_RE.test(u.hostname) &&
+        !NON_US_HOST_RE.test(u.hostname) &&
         u.hostname !== sourceHost &&
         !/\.(png|jpe?g|gif|webp|svg|pdf|css|js)$/i.test(u.pathname)
       ) {
@@ -239,7 +281,7 @@ function isPlausibleBusinessName(name, currentWebsite = null) {
   if (/^https?:\/\//i.test(name) || /@/.test(name)) return false;
   if (FAQ_OR_HEADING_RE.test(name)) return false;
   if (
-    /^(home|about|contact|website|email|phone|address|categories|vendors|directory|members|search|menu|skip to content|individual|community member)$/i.test(
+    /^(home|about|contact|website|email|phone|address|categories|vendors|directory|members?|search|menu|skip to content|individual|community member|new|featured|sponsors?|listings?|more info|click here|learn more)$/i.test(
       name
     )
   ) {
@@ -333,6 +375,7 @@ function parseDirectoryCards(html, dirSeed) {
     const rawCat =
       categoryOverride ||
       (categoryMatch ? normalizeBusinessName(categoryMatch[1]).slice(0, 48) : dirSeed.defaultCategory);
+    if (NON_TARGET_CATEGORY_RE.test(rawCat) || NON_TARGET_BUSINESS_RE.test(rawCat)) return;
     const category = inferFriendlyCategory(rawCat, businessName);
 
     entries.push({
@@ -832,6 +875,17 @@ async function auditWebsite(siteUrl) {
     };
   }
 
+  if (NON_US_HOST_RE.test(parsedUrl.hostname)) {
+    return {
+      auditStatus: 'already_modern',
+      auditSignals: ['non_us_domain_skipped'],
+      reasonDetail: 'non-US domain skipped',
+      extraNote: '',
+      html: '',
+      siteLive: false,
+    };
+  }
+
   const startedAt = Date.now();
   try {
     const res = await fetchWithTimeout(parsedUrl.href, 7500);
@@ -1061,7 +1115,7 @@ function toCsvCell(val) {
 async function main() {
   const args = process.argv.slice(2);
   const targetIdx = args.indexOf('--target');
-  const targetCount = targetIdx !== -1 ? Math.max(100, Number(args[targetIdx + 1]) || 110) : 110;
+  const targetCount = targetIdx !== -1 ? Math.max(100, Number(args[targetIdx + 1]) || 120) : 120;
 
   const ledger = loadLedger();
   if (process.env.RESEND_API_KEY) {
@@ -1075,6 +1129,7 @@ async function main() {
       console.warn(`[outreach:discover] Resend sync warning: ${err.message}`);
     }
   }
+  loadLocalExclusionsIntoLedger(ledger, OUT_DIR);
   const ledgerLookup = buildLedgerLookup(ledger);
 
   const allSources = buildDirectorySources();
@@ -1165,9 +1220,11 @@ async function main() {
         }
         if (!email) return null;
 
-        const emailDomain = email.split('@')[1]?.toLowerCase();
-        // Drop legacy ISP mailboxes unless confirmed directly on an active live business website
-        if (LEGACY_ISP_EMAIL_DOMAINS.has(emailDomain) && !emailFromLiveSite) {
+        const emailDomain = email.split('@')[1]?.toLowerCase() || '';
+        if (STALE_ISP_DOMAIN_RE.test(emailDomain) || LEGACY_ISP_EMAIL_DOMAINS.has(emailDomain) || NON_US_HOST_RE.test(emailDomain)) {
+          return null;
+        }
+        if (/^(?:yahoo|ymail|rocketmail)\.com$/i.test(emailDomain) && !emailFromLiveSite) {
           return null;
         }
 
@@ -1175,7 +1232,19 @@ async function main() {
         if (audit.auditStatus === 'broken_website' && cand.currentWebsite) {
           try {
             const siteHost = new URL(cand.currentWebsite).hostname.toLowerCase().replace(/^www\./, '');
-            if (emailDomain === siteHost) return null;
+            if (emailDomain === siteHost || emailDomain.endsWith('.' + siteHost)) return null;
+          } catch {
+            // ignore
+          }
+        }
+
+        // When a live site exists, avoid unverified custom-domain directory emails not matching the live site domain
+        if (cand.currentWebsite && audit.siteLive && !emailFromLiveSite) {
+          try {
+            const siteHost = new URL(cand.currentWebsite).hostname.toLowerCase().replace(/^www\./, '');
+            const isModernWebmail = /^(gmail|outlook|hotmail|icloud|me|protonmail)\.com$|^proton\.me$/i.test(emailDomain);
+            const matchesSite = emailDomain === siteHost || emailDomain.endsWith('.' + siteHost) || domainsShareBrandToken(siteHost, emailDomain);
+            if (!isModernWebmail && !matchesSite) return null;
           } catch {
             // ignore
           }
@@ -1265,6 +1334,15 @@ async function main() {
     ...item,
   }));
 
+  const breakdown = finalLeads.reduce((acc, l) => {
+    acc[l.auditStatus] = (acc[l.auditStatus] || 0) + 1;
+    return acc;
+  }, {});
+  const sourceBreakdown = finalLeads.reduce((acc, l) => {
+    acc[l.emailSource] = (acc[l.emailSource] || 0) + 1;
+    return acc;
+  }, {});
+
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(OUT_JSON, JSON.stringify(finalLeads, null, 2));
   fs.writeFileSync(
@@ -1276,6 +1354,8 @@ async function main() {
         nextSourceIndex: (lastScannedIndex + 1) % allSources.length,
         slicesScanned: cursorOffset,
         totalLeads: finalLeads.length,
+        auditBreakdown: breakdown,
+        emailSourceBreakdown: sourceBreakdown,
       },
       null,
       2
@@ -1320,15 +1400,6 @@ async function main() {
     ),
   ];
   fs.writeFileSync(OUT_CSV, csvLines.join('\n'));
-
-  const breakdown = finalLeads.reduce((acc, l) => {
-    acc[l.auditStatus] = (acc[l.auditStatus] || 0) + 1;
-    return acc;
-  }, {});
-  const sourceBreakdown = finalLeads.reduce((acc, l) => {
-    acc[l.emailSource] = (acc[l.emailSource] || 0) + 1;
-    return acc;
-  }, {});
   console.log(`\n[outreach:discover] Wrote ${finalLeads.length} NEW verified leads to ${OUT_JSON}`);
   console.log('[outreach:discover] Audit breakdown:', breakdown);
   console.log('[outreach:discover] Email source breakdown:', sourceBreakdown);
