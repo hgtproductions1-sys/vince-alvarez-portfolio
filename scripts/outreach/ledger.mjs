@@ -35,17 +35,53 @@ export const SHARED_WEBMAIL_DOMAINS = new Set([
   'charter.net',
   'cox.net',
   'earthlink.net',
+  'earthlink.com',
   'optonline.net',
   'snet.net',
+  'swave.net',
   'juno.com',
   'netzero.net',
   'windstream.net',
   'centurylink.net',
+  'centurytel.net',
+  'embarqmail.com',
   'frontier.com',
+  'twcbc.com',
+  'ne.twcbc.com',
+  'fairpoint.net',
+  'roadrunner.com',
+  'rr.com',
+  'mindspring.com',
+  'hughes.net',
+  'hughesteam.net',
+  'wildblue.net',
+  'zoominternet.net',
+  'foothills.net',
+  'prodigy.net',
+  'netscape.net',
+  'cs.com',
+  'wyom.net',
+  'wvdsl.net',
+  'suddenlink.net',
+  'suddenlinkmail.com',
+  'cableone.net',
+  'sparklight.net',
+  'consolidated.net',
+  'midco.net',
+  'bresnan.net',
+  'tds.net',
+  'ptd.net',
+  'epix.net',
+  'pacbell.net',
+  'swbell.net',
+  'ameritech.net',
+  'flash.net',
+  'peoplepc.com',
   'shaw.ca',
   'telus.net',
   'rogers.com',
   'sympatico.ca',
+  'btinternet.com',
 ]);
 
 export function sha256(value) {
@@ -59,7 +95,7 @@ export function normalizeEmail(email) {
 export function normalizeBusinessKey(name) {
   return String(name || '')
     .toLowerCase()
-    .replace(/,?\s+\b(inc|llc|ltd|corp|pllc|pc|lp|llp)\.?$/gi, '')
+    .replace(/,?\s+\b(inc|llc|ltd|corp|co|pllc|pc|lp|llp|pa)\.?$/gi, '')
     .replace(/[^a-z0-9]/g, '');
 }
 
@@ -211,7 +247,11 @@ export function recordEntryInLedger(ledger, { email, businessName, currentWebsit
 
   const siteDomain = extractWebsiteDomain(currentWebsite);
   if (siteDomain) {
-    domainSet.add(sha256(siteDomain));
+    const sh = sha256(siteDomain);
+    domainSet.add(sh);
+    if (status === 'bounced' || status === 'complained' || status === 'suppressed') {
+      suppressedSet.add(sh);
+    }
   }
 
   const nameKey = normalizeBusinessKey(businessName);
@@ -241,6 +281,73 @@ export function recordEntryInLedger(ledger, { email, businessName, currentWebsit
   return addedNewEmail;
 }
 
+export function loadLocalExclusionsIntoLedger(ledger, outDir = path.join(process.cwd(), 'outreach')) {
+  const priorPath = path.join(outDir, 'prior-sent-history.json');
+  if (fs.existsSync(priorPath)) {
+    try {
+      const hist = JSON.parse(fs.readFileSync(priorPath, 'utf8'));
+      for (const e of hist.emails || []) {
+        recordEntryInLedger(ledger, { email: e, status: 'sent' });
+      }
+      for (const n of hist.normalizedBusinessNames || []) {
+        recordEntryInLedger(ledger, { businessName: n, status: 'sent' });
+      }
+      for (const d of hist.bouncedDomains || []) {
+        const cleanDom = String(d || '').toLowerCase().replace(/^www\./, '');
+        if (cleanDom) {
+          recordEntryInLedger(ledger, { currentWebsite: `https://${cleanDom}/`, status: 'bounced' });
+        }
+      }
+    } catch {
+      // ignore malformed local prior history
+    }
+  }
+
+  const supPath = path.join(outDir, 'suppressed.json');
+  if (fs.existsSync(supPath)) {
+    try {
+      const sup = JSON.parse(fs.readFileSync(supPath, 'utf8'));
+      for (const e of sup.emails || []) {
+        recordEntryInLedger(ledger, { email: e, status: 'suppressed' });
+      }
+      for (const d of sup.domains || []) {
+        const cleanDom = String(d || '').toLowerCase().replace(/^www\./, '');
+        if (cleanDom) {
+          recordEntryInLedger(ledger, { currentWebsite: `https://${cleanDom}/`, status: 'suppressed' });
+        }
+      }
+      for (const n of sup.businessNames || []) {
+        recordEntryInLedger(ledger, { businessName: n, status: 'suppressed' });
+      }
+    } catch {
+      // ignore malformed suppressed file
+    }
+  }
+
+  const logPath = path.join(outDir, 'send-log.jsonl');
+  if (fs.existsSync(logPath)) {
+    try {
+      const lines = fs.readFileSync(logPath, 'utf8').split('\n').filter(Boolean);
+      for (const line of lines) {
+        try {
+          const row = JSON.parse(line);
+          if (row.status === 'sent' || row.status === 'bounced') {
+            recordEntryInLedger(ledger, {
+              email: row.email,
+              businessName: row.businessName,
+              status: row.status,
+            });
+          }
+        } catch {
+          // ignore malformed line
+        }
+      }
+    } catch {
+      // ignore read failure
+    }
+  }
+}
+
 export function saveLedger(ledger, filePath = SENT_HASHES_PATH) {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   ledger.updatedAt = new Date().toISOString();
@@ -266,7 +373,15 @@ export function saveCursor(cursor, filePath = CURSOR_PATH) {
 
 export async function syncFromResend(ledger, apiKey = process.env.RESEND_API_KEY) {
   if (!apiKey) {
-    return { synced: false, reason: 'RESEND_API_KEY not set', totalFetched: 0, sentTodayUtc: 0 };
+    return {
+      synced: false,
+      reason: 'RESEND_API_KEY not set',
+      totalFetched: 0,
+      sentTodayUtc: 0,
+      todayUtc: new Date().toISOString().slice(0, 10),
+      eventCounts: {},
+      bounceRate: 0,
+    };
   }
 
   const todayUtc = new Date().toISOString().slice(0, 10);
@@ -276,7 +391,7 @@ export async function syncFromResend(ledger, apiKey = process.env.RESEND_API_KEY
   const eventCounts = {};
   const syncedDaily = {};
 
-  for (let page = 0; page < 30; page++) {
+  for (let page = 0; page < 250; page++) {
     const endpoint = `/emails?limit=100${after ? `&after=${encodeURIComponent(after)}` : ''}`;
     const res = await fetch(`https://api.resend.com${endpoint}`, {
       headers: {
@@ -322,12 +437,15 @@ export async function syncFromResend(ledger, apiKey = process.env.RESEND_API_KEY
 
     if (!payload?.has_more || items.length === 0) break;
     after = items[items.length - 1].id;
-    await new Promise((r) => setTimeout(r, 150));
+    await new Promise((r) => setTimeout(r, 120));
   }
 
   for (const [day, count] of Object.entries(syncedDaily)) {
     ledger.dailyCounts[day] = Math.max(ledger.dailyCounts[day] || 0, count);
   }
+
+  const bounced = eventCounts.bounced || 0;
+  const bounceRate = totalFetched > 0 ? (bounced / totalFetched) * 100 : 0;
 
   return {
     synced: true,
@@ -335,5 +453,6 @@ export async function syncFromResend(ledger, apiKey = process.env.RESEND_API_KEY
     sentTodayUtc,
     todayUtc,
     eventCounts,
+    bounceRate,
   };
 }

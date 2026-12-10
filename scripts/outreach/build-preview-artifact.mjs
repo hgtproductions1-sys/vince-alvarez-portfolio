@@ -5,7 +5,8 @@ import { getTestLead, renderOutreachEmail } from './email-template.mjs';
 
 const ROOT_DIR = process.cwd();
 const LEADS_JSON = path.join(ROOT_DIR, 'outreach', 'leads-100.json');
-const DEFAULT_OUT = path.join(ROOT_DIR, 'outreach', 'outreach-campaign-preview.html');
+const DEFAULT_OUT =
+  process.env.OUTREACH_PREVIEW_OUT || path.join(ROOT_DIR, 'outreach', 'campaign-preview.html');
 
 export function buildPreviewArtifactHtml(outPath = DEFAULT_OUT) {
   if (!fs.existsSync(LEADS_JSON)) {
