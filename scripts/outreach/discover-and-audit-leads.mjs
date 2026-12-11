@@ -128,9 +128,39 @@ const SEED_DIRECTORIES = [
 // Large sitemap-backed US chamber directories crawled incrementally across days
 const SITEMAP_SOURCES = [
   {
-    sitemapUrl: 'https://ahchamber.com/directory-sitemap.xml',
-    kind: 'ahchamber_detail',
-    defaultLocation: 'Alleghany Highlands, VA',
+    sitemapUrl: 'https://swcrc.com/wpbdp_listing-sitemap.xml',
+    kind: 'wpbdp_detail',
+    defaultLocation: 'Southern Wayne County, MI',
+    defaultCategory: 'Local Business',
+  },
+  {
+    sitemapUrl: 'https://www.elsobrantechamber.com/wpbdp_listing-sitemap.xml',
+    kind: 'wpbdp_detail',
+    defaultLocation: 'El Sobrante / East Bay, CA',
+    defaultCategory: 'Local Business',
+  },
+  {
+    sitemapUrl: 'https://brownfieldchamber.com/wpbdp_listing-sitemap.xml',
+    kind: 'wpbdp_detail',
+    defaultLocation: 'Brownfield, TX',
+    defaultCategory: 'Local Business',
+  },
+  {
+    sitemapUrl: 'https://springfieldmnchamber.org/wpbdp_listing-sitemap.xml',
+    kind: 'wpbdp_detail',
+    defaultLocation: 'Springfield, MN',
+    defaultCategory: 'Local Business',
+  },
+  {
+    sitemapUrl: 'https://www.teaneckchamber.org/wpbdp_listing-sitemap.xml',
+    kind: 'wpbdp_detail',
+    defaultLocation: 'Teaneck / Bergen County, NJ',
+    defaultCategory: 'Local Business',
+  },
+  {
+    sitemapUrl: 'https://poanj.org/wpbdp_listing-sitemap.xml',
+    kind: 'wpbdp_detail',
+    defaultLocation: 'New Jersey, NJ',
     defaultCategory: 'Local Business',
   },
   {
@@ -140,15 +170,21 @@ const SITEMAP_SOURCES = [
     defaultCategory: 'Local Business',
   },
   {
-    sitemapUrl: 'https://berlinchamber.org/wpbdp_listing-sitemap.xml',
-    kind: 'wpbdp_detail',
-    defaultLocation: 'Berlin / Eastern Shore, MD',
-    defaultCategory: 'Local Business',
-  },
-  {
     sitemapUrl: 'https://hamiltoncoc.org/wpbdp_listing-sitemap.xml',
     kind: 'wpbdp_detail',
     defaultLocation: 'Hamilton County, FL',
+    defaultCategory: 'Local Business',
+  },
+  {
+    sitemapUrl: 'https://ahchamber.com/directory-sitemap.xml',
+    kind: 'ahchamber_detail',
+    defaultLocation: 'Alleghany Highlands, VA',
+    defaultCategory: 'Local Business',
+  },
+  {
+    sitemapUrl: 'https://berlinchamber.org/wpbdp_listing-sitemap.xml',
+    kind: 'wpbdp_detail',
+    defaultLocation: 'Berlin / Eastern Shore, MD',
     defaultCategory: 'Local Business',
   },
   {
@@ -157,35 +193,51 @@ const SITEMAP_SOURCES = [
     defaultLocation: 'Tysons / Northern Virginia, VA',
     defaultCategory: 'Local Business',
   },
+];
+
+// Paginated WPBDP US chamber directories crawled incrementally when sitemaps aren't exposed
+const PAGINATED_WPBDP_SOURCES = [
   {
-    sitemapUrl: 'https://www.chambersmc.org/wpbdp_listing-sitemap.xml',
+    baseUrl: 'https://washingtonutchamber.com/business-directory/',
     kind: 'wpbdp_detail',
-    defaultLocation: 'San Mateo County, CA',
+    defaultLocation: 'Washington / St. George, UT',
     defaultCategory: 'Local Business',
+    maxPages: 25,
   },
   {
-    sitemapUrl: 'https://www.chambersmc.org/wpbdp_listing-sitemap2.xml',
+    baseUrl: 'https://belprechamber.com/membership-directory/',
     kind: 'wpbdp_detail',
-    defaultLocation: 'San Mateo County, CA',
+    defaultLocation: 'Belpre / Mid-Ohio Valley, OH',
     defaultCategory: 'Local Business',
+    maxPages: 25,
   },
   {
-    sitemapUrl: 'https://www.chambersmc.org/wpbdp_listing-sitemap3.xml',
+    baseUrl: 'https://rhchamber.com/business-directory/',
     kind: 'wpbdp_detail',
-    defaultLocation: 'San Mateo County, CA',
+    defaultLocation: 'Raeford / Hoke County, NC',
     defaultCategory: 'Local Business',
+    maxPages: 25,
   },
   {
-    sitemapUrl: 'https://www.chambersmc.org/wpbdp_listing-sitemap4.xml',
+    baseUrl: 'https://albanyclintonchamber.com/membership-directory/',
     kind: 'wpbdp_detail',
-    defaultLocation: 'San Mateo County, CA',
+    defaultLocation: 'Albany / Clinton County, KY',
     defaultCategory: 'Local Business',
+    maxPages: 20,
   },
   {
-    sitemapUrl: 'https://www.chambersmc.org/wpbdp_listing-sitemap5.xml',
+    baseUrl: 'https://yarmouthmaine.org/business-directory-wpbdp/',
     kind: 'wpbdp_detail',
-    defaultLocation: 'San Mateo County, CA',
+    defaultLocation: 'Yarmouth, ME',
     defaultCategory: 'Local Business',
+    maxPages: 20,
+  },
+  {
+    baseUrl: 'https://pajarovalleychamber.com/business-directory/',
+    kind: 'wpbdp_detail',
+    defaultLocation: 'Watsonville / Pajaro Valley, CA',
+    defaultCategory: 'Local Business',
+    maxPages: 15,
   },
 ];
 
@@ -213,6 +265,20 @@ const EXCLUDED_DIRECTORY_DOMAINS = new Set([
   'oldomaha.com',
   'artonthegreende.net',
   'lanesborough-ma.gov',
+  'swcrc.com',
+  'elsobrantechamber.com',
+  'brownfieldchamber.com',
+  'springfieldmnchamber.org',
+  'teaneckchamber.org',
+  'poanj.org',
+  'pajarovalleychamber.com',
+  'washingtonutchamber.com',
+  'belprechamber.com',
+  'rhchamber.com',
+  'albanyclintonchamber.com',
+  'yarmouthmaine.org',
+  'glenpoolchamber.org',
+  'galvestonchamber.com',
 ]);
 
 const EXCLUDED_DIRECTORY_EMAILS = new Set([
@@ -221,7 +287,7 @@ const EXCLUDED_DIRECTORY_EMAILS = new Set([
 
 // Legacy residential ISP domains with high historical bounce rates + non-target hosts
 const STALE_ISP_DOMAIN_RE =
-  /^(?:twcbc\.com|ne\.twcbc\.com|fairpoint\.net|comcast\.net|sbcglobal\.net|bellsouth\.net|earthlink\.net|earthlink\.com|juno\.com|mindspring\.com|charter\.net|roadrunner\.com|rr\.com|frontier\.com|windstream\.net|centurytel\.net|centurylink\.net|embarqmail\.com|verizon\.net|optonline\.net|cox\.net|att\.net|swave\.net|hughesteam\.net|hughes\.net|wildblue\.net|zoominternet\.net|foothills\.net|prodigy\.net|netzero\.net|netscape\.net|cs\.com|live\.com|msn\.com|aol\.com|wyom\.net|wvdsl\.net|suddenlink\.net|suddenlinkmail\.com|cableone\.net|sparklight\.net|consolidated\.net|midco\.net|bresnan\.net|tds\.net|ptd\.net|epix\.net|pacbell\.net|swbell\.net|ameritech\.net|flash\.net|peoplepc\.com|sympatico\.ca|rogers\.com|shaw\.ca|telus\.net|btinternet\.com)$/i;
+  /^(?:[a-z0-9-]+\.)?(?:twcbc\.com|rr\.com)$|^(?:fairpoint\.net|fairpoint\.com|ntelos\.net|lumos\.net|comcast\.net|sbcglobal\.net|bellsouth\.net|earthlink\.net|earthlink\.com|earthlink\.org|juno\.com|mindspring\.com|charter\.net|roadrunner\.com|frontier\.com|frontiernet\.net|windstream\.net|windstream\.com|centurytel\.net|centurylink\.net|centurylink\.com|embarqmail\.com|embarq\.com|verizon\.net|optonline\.net|cox\.net|att\.net|swave\.net|hughesteam\.net|hughes\.net|hughes\.com|wildblue\.net|zoominternet\.net|foothills\.net|prodigy\.net|netzero\.net|netscape\.net|cs\.com|live\.com|msn\.com|aol\.com|wyom\.net|wvdsl\.net|suddenlink\.net|suddenlink\.com|suddenlinkmail\.com|cableone\.net|cableone\.com|sparklight\.net|consolidated\.net|midco\.net|bresnan\.net|tds\.net|ptd\.net|ptdprolog\.net|epix\.net|atlanticbb\.net|breezeline\.net|rcn\.com|astound\.net|wowway\.com|mchsi\.com|mediacombb\.net|insightbb\.com|knology\.net|sonic\.net|gvtc\.com|comporium\.net|gci\.net|acsalaska\.net|mtaonline\.net|alaska\.net|twc\.com|spectrum\.net|pacbell\.net|swbell\.net|ameritech\.net|flash\.net|peoplepc\.com|sympatico\.ca|rogers\.com|shaw\.ca|telus\.net|btinternet\.com)$/i;
 
 const SKIP_EMAIL_LOCAL_RE =
   /^(?:noreply|no-reply|donotreply|do-not-reply|mailer-daemon|postmaster|bounce|abuse|spam|privacy|gdpr|dpo|webmaster|hostmaster|root|sentry|accessibility|careers|jobs|hr|press|legal|dmca|security|compliance|billing|leads|sales-leads|webdesign|copyright|example|sample|support@)/i;
@@ -231,8 +297,11 @@ const SKIP_EMAIL_DOMAIN_RE =
 
 const NON_US_HOST_RE = /\.(?:uk|co\.uk|ca|au|nz|de|it|fr|nl|es|eu|ie|ru|cn|in)$/i;
 
+const NON_US_TEXT_RE =
+  /\b(?:[A-Z]\d[A-Z]\s*\d[A-Z]\d|Canada|United Kingdom|British Columbia|Alberta|Saskatchewan|Manitoba|Quebec|Nova Scotia|New Brunswick|Newfoundland|Australia|Deutschland|Germany|France|Netherlands)\b|(?:,\s*(?:ON|BC|AB|QC|MB|SK|NS|NB|NL|PE|YT|NT|NU)\b)/i;
+
 const NON_TARGET_BUSINESS_RE =
-  /\b(chamber of commerce|township|municipality|city of |town of |village of |county of |borough of |parish council|online services only|school district|public school|high school|elementary school|christian academy|charter school|university|college|ministry|ministries|fellowship|government|police|fire department|ambulance|rotary club|lions club|kiwanis|legion|church|baptist|methodist|catholic|presbyterian|lutheran|synagogue|mosque|credit union|bank|savings bank|united way|red cross|ymca|ywca|library|museum|hospice|head start|family resource|workforce|casa |innovation centre|innovation center|economic development|historical society|preserve |web design|web development|seo agency|digital marketing|media marketing|marketing agency|social media agency|graphic design|advertising agency|creative agency|branding consulting|brand consulting|marketing consulting|wheelhouse creative|media group|it managed|software engineering|cloud consulting|type foundry|state farm|allstate|farmers insurance|edward jones|guild mortgage|re\/max|remax|coldwell banker|keller williams|century 21|berkshire hathaway|holiday inn|marriott|hilton|hampton inn|best western|comfort inn|motel 6|super 8|days inn|four seasons|h\s*&\s*r\s*block|jackson hewitt|liberty tax|operating engineers|international union|teamsters|afl-cio|mcdonald'?s|chick-fil-a|ihop|subway|walmart|target|home depot|lowe'?s|sherwin.?williams|comcast|verizon|at&t|roto-rooter|servpro|mr\.?\s*rooter|benjamin franklin|one hour heating|chevrolet|ford motor|toyota|honda|volvo cars|genesis of|mercedes-benz|bmw |lexus|porsche|cadillac|subaru|nissan|hyundai|kia |volkswagen|steptoe|amazon|ups store|fedex)\b/i;
+  /\b(chamber of commerce|township|municipality|city of |town of |village of |county of |borough of |parish council|online services only|school district|public schools?|high school|elementary school|christian academy|charter school|education foundation|university|college|ministry|ministries|fellowship|government|police|fire department|ambulance|rotary club|lions club|kiwanis|legion|junior league|task force|food pantry|county fair|drop in center|legacy of hope|share group|roller derby|roller dolls|what we are bringing|children with hair loss|land trust|soroptimist|clean energy program|conservatory foundation|integrated health network|proclaiming grace|church|baptist|methodist|catholic|presbyterian|lutheran|synagogue|mosque|credit union|bank|savings bank|united way|red cross|ymca|ywca|library|museum|hospice|head start|family resource|workforce|casa |innovation centre|innovation center|economic development|historical society|preserve |web design|web development|seo agency|digital marketing|media marketing|marketing agency|social media agency|graphic design|advertising agency|creative agency|branding consulting|brand consulting|marketing consulting|wheelhouse creative|media group|it managed|software engineering|cloud consulting|type foundry|state farm|allstate|farmers insurance|new york life|edward jones|guild mortgage|ruoff mortgage|re\/max|remax|coldwell banker|keller williams|century 21|berkshire hathaway|exp realty|holiday inn|marriott|hilton|hampton inn|best western|comfort inn|motel 6|super 8|days inn|four seasons|h\s*&\s*r\s*block|jackson hewitt|liberty tax|operating engineers|international union|teamsters|afl-cio|mcdonald'?s|chick-fil-a|ihop|subway|walmart|target|home depot|lowe'?s|sherwin.?williams|comcast|verizon|at&t|roto-rooter|servpro|mr\.?\s*rooter|benjamin franklin|one hour heating|chevrolet|ford motor|toyota|honda|volvo cars|genesis of|mercedes-benz|bmw |lexus|porsche|cadillac|subaru|nissan|hyundai|kia |volkswagen|steptoe|amazon|ups store|fedex)\b/i;
 
 const SOCIAL_HOST_RE =
   /(facebook\.com|fb\.com|instagram\.com|tiktok\.com|twitter\.com|x\.com|linkedin\.com|youtube\.com|youtu\.be|pinterest\.com|yelp\.com|tripadvisor\.com|linktr\.ee|maps\.app\.goo\.gl|goo\.gl\/maps|google\.com\/maps)/i;
@@ -259,8 +328,10 @@ function getRootHost(urlOrHost) {
 function decodeEntities(str) {
   return String(str || '')
     .replace(/&amp;/gi, '&')
-    .replace(/&quot;|&#34;/gi, '"')
-    .replace(/&#39;|&apos;|&#x27;/gi, "'")
+    .replace(/&quot;|&#34;|&ldquo;|&rdquo;/gi, '"')
+    .replace(/&#39;|&apos;|&#x27;|&rsquo;|&lsquo;/gi, "'")
+    .replace(/&ndash;|&mdash;/gi, '-')
+    .replace(/&hellip;/gi, '...')
     .replace(/&lt;/gi, '<')
     .replace(/&gt;/gi, '>')
     .replace(/&nbsp;/gi, ' ')
@@ -316,14 +387,21 @@ function decodeCloudflareEmail(hex) {
 
 function cleanEmailCandidate(raw) {
   if (!raw) return null;
-  let email = decodeEntities(raw)
+  let pre = decodeEntities(raw);
+  try {
+    pre = decodeURIComponent(pre);
+  } catch {
+    pre = pre.replace(/%20/gi, ' ');
+  }
+  let email = pre
     .replace(/^mailto:/i, '')
+    .trim()
     .split(/[?#&"'\s<>]/)[0]
     .trim()
     .replace(/^[.,;:()]+|[.,;:()]+$/g, '')
     .toLowerCase();
 
-  if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,10}$/.test(email)) return null;
+  if (!/^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,10}$/.test(email)) return null;
   if (/\.(png|jpe?g|gif|webp|svg|ico|css|js|pdf|woff2?)$/i.test(email)) return null;
   if (/^\d+x\d+@/i.test(email)) return null;
   if (email.includes('..')) return null;
@@ -405,8 +483,10 @@ function extractWebsiteFromHtml(html, sourceHost) {
 
 function normalizeBusinessName(raw) {
   return String(raw || '')
+    .replace(/\s+\|\s+.*$/, '')
     .replace(/\s+/g, ' ')
     .replace(/^[•\-–—|:\s]+|[•\-–—|:\s]+$/g, '')
+    .replace(/\.\.+$/, '.')
     .replace(/\s*\b(?:Chamber member|Visit Our Website|Visit Website|Read More|View Profile)\b/gi, '')
     .trim();
 }
@@ -414,7 +494,7 @@ function normalizeBusinessName(raw) {
 function isPlausibleBusinessName(name) {
   if (!name || name.length < 3 || name.length > 90) return false;
   if (/^https?:\/\//i.test(name) || /@/.test(name)) return false;
-  if (/^(home|about|contact|website|email|phone|address|categories|vendors|directory|members|search|menu|skip to content)$/i.test(name)) {
+  if (/^(home|about|contact|website|email|phone|address|categories|vendors|directory|business directory|member directory|membership directory|listing|members|search|menu|skip to content)$/i.test(name)) {
     return false;
   }
   if (NON_TARGET_BUSINESS_RE.test(name)) return false;
@@ -592,23 +672,38 @@ function parseDetailListingPage(html, detailUrl, source) {
   const listingStart = html.indexOf('class="listing-details') !== -1 ? html.indexOf('class="listing-details') : html.indexOf('wpbdp-listing');
   const titleMatch =
     html.match(/<div class=["']listing-title["'][^>]*>\s*<h\d[^>]*>([\s\S]*?)<\/h\d>/i) ||
+    html.match(/wpbdp-field-(?:business_name|company_name)[\s\S]{0,250}?class=["']value["'][^>]*>([\s\S]*?)<\/(?:span|div)>/i) ||
     html.match(/<h1[^>]*class=["'][^"']*entry-title[^"']*["'][^>]*>([\s\S]*?)<\/h1>/i) ||
     html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
   const businessName = normalizeBusinessName(stripTags(titleMatch?.[1] || ''));
   if (!isPlausibleBusinessName(businessName)) return null;
 
-  const detailsScope = listingStart !== -1 ? html.slice(listingStart, listingStart + 12000) : html;
-  const websiteField = detailsScope.match(/wpbdp-field-(?:website|business_website)[\s\S]{0,500}?href=["'](https?:\/\/[^"']+)["']/i);
-  const emailField = detailsScope.match(/wpbdp-field-(?:email|business_email)[\s\S]{0,500}?class=["']value["'][^>]*>([\s\S]*?)<\/div>/i);
-  const catField = detailsScope.match(/wpbdp-field-(?:listing_category|category)[\s\S]{0,600}?rel=["']tag["'][^>]*>([^<]+)<\/a>/i);
-  const cityField = detailsScope.match(/wpbdp-field-city[\s\S]{0,250}?class=["']value["'][^>]*>([^<]+)<\/div>/i);
-  const stateField = detailsScope.match(/wpbdp-field-state[\s\S]{0,250}?class=["']value["'][^>]*>([^<]+)<\/div>/i);
+  const detailsScope = listingStart !== -1 ? html.slice(listingStart, listingStart + 24000) : html;
+  if (NON_US_TEXT_RE.test(stripTags(detailsScope))) return null;
+
+  const websiteBlock = detailsScope.match(
+    /wpbdp-field-(?:website|business_website|website_address|business_website_address|company_website|url)\b[\s\S]{0,650}?(?:<\/div>\s*<\/div>|<\/div>)/i
+  );
+  const websiteHrefMatch =
+    detailsScope.match(/wpbdp-field-(?:website|business_website|website_address|business_website_address|company_website|url)\b[\s\S]{0,600}?href=["'](https?:\/\/[^"']+)["']/i) ||
+    (websiteBlock ? websiteBlock[0].match(/class=["']value["'][^>]*>[\s\S]{0,200}?((?:https?:\/\/)?(?:www\.)?[a-z0-9-]+\.[a-z]{2,}(?:\/[^\s<"]*)?)/i) : null);
+
+  const emailField = detailsScope.match(
+    /wpbdp-field-(?:email|business_email|business_contact_email|contact_email|email_address)\b[\s\S]{0,600}?class=["']value["'][^>]*>([\s\S]*?)<\/div>/i
+  );
+  const catField = detailsScope.match(
+    /wpbdp-field-(?:listing_category|category|business_genre|business_type)\b[\s\S]{0,700}?(?:rel=["']tag["'][^>]*>([^<]+)<\/a>|class=["']value["'][^>]*>([\s\S]*?)<\/div>)/i
+  );
+  const cityField = detailsScope.match(/wpbdp-field-city\b[\s\S]{0,250}?class=["']value["'][^>]*>([^<]+)<\/div>/i);
+  const stateField = detailsScope.match(/wpbdp-field-state\b[\s\S]{0,250}?class=["']value["'][^>]*>([^<]+)<\/div>/i);
+  const addrField = detailsScope.match(/wpbdp-field-(?:address_?|business_address|street_address)\b[\s\S]{0,400}?class=["']value["'][^>]*>([\s\S]*?)<\/div>/i);
 
   let currentWebsite = null;
   let socialOnlyUrl = null;
-  if (websiteField) {
+  if (websiteHrefMatch) {
     try {
-      const u = new URL(websiteField[1]);
+      const rawWeb = /^https?:\/\//i.test(websiteHrefMatch[1]) ? websiteHrefMatch[1] : `https://${websiteHrefMatch[1]}`;
+      const u = new URL(rawWeb);
       if (!SOCIAL_HOST_RE.test(u.hostname) && !NON_CLIENT_SITE_RE.test(u.hostname) && u.hostname !== sourceHost) {
         currentWebsite = cleanTrackingParams(u.href);
       } else if (SOCIAL_HOST_RE.test(u.hostname)) {
@@ -629,9 +724,14 @@ function parseDetailListingPage(html, detailUrl, source) {
     location = `${stripTags(cityField[1])}, ${stripTags(stateField[1])}`;
   } else if (cityField) {
     location = `${stripTags(cityField[1])}, ${source.defaultLocation.split(',').pop()?.trim() || 'USA'}`;
+  } else if (addrField) {
+    const addrPlain = stripTags(addrField[1]);
+    const cs = addrPlain.match(/\b([A-Z][a-z]+(?:\s[A-Z][a-z]+)?,?\s+(?:AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY))\b/);
+    if (cs) location = cs[1].replace(/\s+([A-Z]{2})$/, ', $1').replace(',,', ',');
   }
 
-  const category = inferFriendlyCategory(catField ? stripTags(catField[1]) : source.defaultCategory, businessName);
+  const rawCat = catField ? stripTags(catField[1] || catField[2] || '') : source.defaultCategory;
+  const category = inferFriendlyCategory(rawCat, businessName);
   return {
     businessName,
     category,
@@ -683,8 +783,10 @@ function emailMatchesBrandOrSite(email, siteHost, businessName = '', trustedDire
 async function findEmailOnWebsite(siteUrl, baseHtml, businessName = '', trustedDirectoryEmail = null) {
   const siteHost = getRootHost(siteUrl);
   const pickBest = (emails) => {
-    const exact = emails.find((e) => e.endsWith('@' + siteHost));
-    if (exact) return exact;
+    const exact = emails.filter((e) => e.endsWith('@' + siteHost));
+    const roleEmail = exact.find((e) => /^(info|contact|hello|office|sales|estimates|estimate|service|support|team|inquiries|admin)@/i.test(e));
+    if (roleEmail) return roleEmail;
+    if (exact.length > 0) return exact[0];
     const relevant = emails.filter((e) => emailMatchesBrandOrSite(e, siteHost, businessName, trustedDirectoryEmail));
     const custom = relevant.find((e) => !/@(gmail|yahoo|ymail|outlook|hotmail|icloud|me|protonmail)\.com$|@proton\.me$/i.test(e));
     return custom || relevant[0] || null;
@@ -695,30 +797,28 @@ async function findEmailOnWebsite(siteUrl, baseHtml, businessName = '', trustedD
 
   const origin = new URL(siteUrl).origin;
   const tryUrls = [];
-  for (const m of baseHtml.matchAll(/href=["']([^"']*(?:contact|about|quote|estimate|book|inquir|reach|team)[^"']*)["']/gi)) {
+  for (const m of baseHtml.matchAll(/href=["']([^"']*(?:contact|about|quote|estimate|book|inquir|reach|team|connect)[^"']*)["']/gi)) {
     try {
       const resolved = new URL(m[1], origin).href;
-      if (getRootHost(resolved) === siteHost && !tryUrls.includes(resolved)) {
+      if (getRootHost(resolved) === siteHost && !tryUrls.includes(resolved) && !/\.(pdf|jpe?g|png|gif|webp|svg)$/i.test(resolved)) {
         tryUrls.push(resolved);
       }
     } catch {
       // ignore
     }
-    if (tryUrls.length >= 3) break;
+    if (tryUrls.length >= 4) break;
   }
-  for (const fallback of [`${origin}/contact`, `${origin}/contact-us`, `${origin}/about`]) {
+  for (const fallback of [`${origin}/contact`, `${origin}/contact-us`, `${origin}/about`, `${origin}/about-us`]) {
     if (!tryUrls.includes(fallback)) tryUrls.push(fallback);
   }
 
-  for (const cu of tryUrls.slice(0, 4)) {
-    try {
-      const res = await fetchWithTimeout(cu, 5500);
-      if (res.ok && res.html) {
-        best = pickBest(extractEmailsFromHtml(res.html));
-        if (best) return { email: best, source: 'website' };
-      }
-    } catch {
-      // ignore timeout on contact subpage
+  const subResults = await Promise.allSettled(
+    tryUrls.slice(0, 4).map((cu) => fetchWithTimeout(cu, 4000))
+  );
+  for (const r of subResults) {
+    if (r.status === 'fulfilled' && r.value?.ok && r.value?.html) {
+      best = pickBest(extractEmailsFromHtml(r.value.html));
+      if (best) return { email: best, source: 'website' };
     }
   }
   return { email: null, source: null };
@@ -738,7 +838,7 @@ async function verifyMxAndHost(email) {
       ]);
       if (!Array.isArray(records) || records.length === 0) return false;
       const validMx = records
-        .filter((r) => r.exchange && r.exchange.length > 2 && !/^(?:localhost|0\.0\.0\.0|\.)$/i.test(r.exchange))
+        .filter((r) => r.exchange && r.exchange.length > 2 && !/^(?:localhost|0\.0\.0\.0|\.)$/i.test(r.exchange) && !/(?:sedoparking|bodis|nullmx|parked)/i.test(r.exchange))
         .sort((a, b) => a.priority - b.priority);
       if (validMx.length === 0) return false;
       // Confirm lowest-priority MX exchange resolves to a live A/AAAA IP
@@ -1168,7 +1268,7 @@ async function loadExclusionHistory() {
   if (process.env.RESEND_API_KEY) {
     try {
       let after = null;
-      for (let page = 0; page < 25; page++) {
+      for (let page = 0; page < 100; page++) {
         const url = 'https://api.resend.com/emails?limit=100' + (after ? `&after=${after}` : '');
         const res = await fetch(url, {
           headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}` },
@@ -1184,7 +1284,7 @@ async function loadExclusionHistory() {
             excludedEmails.add(em);
             if (r.last_event === 'bounced' || r.last_event === 'complained') {
               const dom = em.split('@')[1];
-              if (dom && !/^(gmail|yahoo|outlook|hotmail|aol|icloud)\.com$/i.test(dom)) {
+              if (dom && !/^(gmail|yahoo|ymail|outlook|hotmail|aol|icloud|live|msn|protonmail)\.com$|^proton\.me$/i.test(dom)) {
                 bouncedDomains.add(dom);
               }
             }
@@ -1210,11 +1310,12 @@ function isExcludedCandidate(cand, exclusions) {
   for (const prefix of exclusions.excludedBizPrefixes) {
     if (key.startsWith(prefix) || prefix.startsWith(key)) return true;
   }
+  if (cand.location && NON_US_TEXT_RE.test(cand.location)) return true;
   if (cand.email) {
     const em = String(cand.email).toLowerCase();
     if (exclusions.excludedEmails.has(em)) return true;
     const dom = em.split('@')[1];
-    if (dom && exclusions.bouncedDomains.has(dom)) return true;
+    if (dom && (exclusions.bouncedDomains.has(dom) || STALE_ISP_DOMAIN_RE.test(dom) || NON_US_HOST_RE.test(dom))) return true;
   }
   if (cand.currentWebsite) {
     const host = getRootHost(cand.currentWebsite);
@@ -1223,20 +1324,43 @@ function isExcludedCandidate(cand, exclusions) {
   return false;
 }
 
+const CONSUMER_EMAIL_DOMAIN_RE = /^(?:gmail|googlemail|yahoo|ymail|rocketmail|outlook|hotmail|live|msn|aol|icloud|me|mac|protonmail)\.com$|^proton\.me$/i;
+const SAFE_MODERN_WEBMAIL_RE = /^(?:gmail|outlook|icloud|me|protonmail)\.com$|^proton\.me$/i;
+
 async function auditAndEnrichCandidate(cand, exclusions) {
   if (isExcludedCandidate(cand, exclusions)) return null;
 
-  const audit = await auditWebsite(cand.currentWebsite);
+  let effectiveCand = { ...cand };
+  let email = effectiveCand.email ? cleanEmailCandidate(effectiveCand.email) : null;
+  let emailSource = effectiveCand.emailSource || (email ? 'directory' : null);
+
+  // If no website is listed in directory, check whether a custom email domain hosts an actual site
+  if (!effectiveCand.currentWebsite && email) {
+    const emDom = email.split('@')[1]?.toLowerCase();
+    if (emDom && !CONSUMER_EMAIL_DOMAIN_RE.test(emDom) && !STALE_ISP_DOMAIN_RE.test(emDom)) {
+      const probe = await auditWebsite(`https://${emDom}`);
+      if (probe.auditStatus === 'broken_website') {
+        // Dead/broken SSL/parked domain matching the email -> high hard-bounce risk
+        return null;
+      }
+      if (probe.auditStatus === 'already_modern') {
+        return null;
+      }
+      effectiveCand.currentWebsite = `https://${emDom}`;
+    }
+  }
+
+  const audit = await auditWebsite(effectiveCand.currentWebsite);
   if (audit.auditStatus === 'already_modern') return null;
 
-  let email = cand.email ? cleanEmailCandidate(cand.email) : null;
-  let emailSource = cand.emailSource || (email ? 'directory' : null);
-
-  if (cand.currentWebsite && audit.html && audit.auditStatus !== 'broken_website') {
-    const siteHit = await findEmailOnWebsite(cand.currentWebsite, audit.html, cand.businessName, email);
+  if (effectiveCand.currentWebsite && audit.html && audit.auditStatus !== 'broken_website') {
+    const siteHit = await findEmailOnWebsite(effectiveCand.currentWebsite, audit.html, effectiveCand.businessName, email);
     if (siteHit.email) {
       email = siteHit.email;
       emailSource = 'website';
+    } else {
+      // Never fall back to a stale directory email when the business's live website doesn't publish it
+      return null;
     }
   }
 
@@ -1248,42 +1372,34 @@ async function auditAndEnrichCandidate(cand, exclusions) {
     return null;
   }
 
-  // Legacy Yahoo/Ymail directory signups without an active website verification carry higher dormancy bounce risk
-  if (/^(?:yahoo|ymail|rocketmail)\.com$/i.test(emailDomain) && emailSource !== 'website') {
-    return null;
-  }
-
-  // Prevent emailing @dead-domain when website failed to resolve or timed out/parked
-  if (audit.auditStatus === 'broken_website' && cand.currentWebsite) {
-    const siteHost = getRootHost(cand.currentWebsite);
-    if (emailDomain === siteHost || emailDomain.endsWith('.' + siteHost)) {
+  // Prevent emailing @dead-domain or stale directory addresses on broken websites
+  if (audit.auditStatus === 'broken_website') {
+    if (!SAFE_MODERN_WEBMAIL_RE.test(emailDomain)) {
       return null;
     }
   }
 
-  // When a live site exists, avoid trusting unverified custom-domain directory emails that weren't found on the live site
-  // unless the email is on the exact live site domain or a mainstream modern webmail provider
-  if (cand.currentWebsite && audit.auditStatus !== 'broken_website' && emailSource === 'directory') {
-    const siteHost = getRootHost(cand.currentWebsite);
-    const isModernWebmail = /^(gmail|outlook|hotmail|icloud|me|protonmail)\.com$|^proton\.me$/i.test(emailDomain);
-    const matchesSite = emailDomain === siteHost || emailDomain.endsWith('.' + siteHost);
-    if (!isModernWebmail && !matchesSite) return null;
+  // For no_website directory-only leads, allow only modern mainstream webmail (not stale Yahoo/Hotmail/Live/AOL/ISPs)
+  if (audit.auditStatus === 'no_website' && emailSource !== 'website') {
+    if (!SAFE_MODERN_WEBMAIL_RE.test(emailDomain)) {
+      return null;
+    }
   }
 
   const mxVerified = await verifyMxAndHost(emailLower);
   if (!mxVerified) return null;
 
-  const concept = mapConceptByIndustry(cand.category, cand.businessName);
-  const copy = buildTailoredCopy(cand, audit);
+  const concept = mapConceptByIndustry(effectiveCand.category, effectiveCand.businessName);
+  const copy = buildTailoredCopy(effectiveCand, audit);
 
   return {
-    businessName: cand.businessName,
-    category: cand.category,
-    location: cand.location,
+    businessName: effectiveCand.businessName,
+    category: effectiveCand.category,
+    location: effectiveCand.location,
     email: emailLower,
     emailSource,
-    currentWebsite: cand.currentWebsite || null,
-    sourceUrl: cand.sourceUrl,
+    currentWebsite: effectiveCand.currentWebsite || null,
+    sourceUrl: effectiveCand.sourceUrl,
     auditStatus: audit.auditStatus,
     auditSignals: audit.auditSignals,
     customReason: copy.customReason,
@@ -1292,6 +1408,24 @@ async function auditAndEnrichCandidate(cand, exclusions) {
     matchedConceptLabel: concept.label,
     mxVerified: true,
   };
+}
+
+function extractPaginatedWpbdpListingUrls(html, baseUrl) {
+  const base = baseUrl.replace(/\/+$/, '');
+  const escapedBase = base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const urls = new Set();
+
+  // Match listing links inside wpbdp listing cards (supports slug URLs and _viewsearch links)
+  const re = new RegExp(`href=["'](${escapedBase}(?:_viewsearch)?/[^"'?#]+)["']`, 'gi');
+  for (const m of html.matchAll(re)) {
+    const u = m[1].split('#')[0].split('?')[0];
+    if (/\/page\/\d+\/?$/i.test(u)) continue;
+    if (/\/wpbdp[_-]?category\//i.test(u)) continue;
+    if (u.replace(/\/+$/, '') === base) continue;
+    urls.add(u);
+  }
+  const hasNext = /class=["'][^"']*next[^"']*["']/i.test(html) || /rel=["']next["']/i.test(html) || /\bNext\s*(?:&raquo;|›|→)?<\/a>/i.test(html);
+  return { urls: [...urls], hasNext };
 }
 
 async function main() {
@@ -1320,6 +1454,16 @@ async function main() {
   const seenEmails = new Set(exclusions.excludedEmails);
   const seenNames = new Set(exclusions.excludedBizKeys);
   const seenWebHosts = new Set();
+
+  const websiteLeadCount = () => valid.filter((l) => l.auditStatus !== 'no_website' && l.auditStatus !== 'broken_website').length;
+  const hasEnoughLeads = () => websiteLeadCount() >= targetCount || (websiteLeadCount() >= Math.min(95, targetCount) && valid.length >= targetCount);
+  const saveVisitedCache = () => {
+    fs.mkdirSync(OUT_DIR, { recursive: true });
+    fs.writeFileSync(
+      AUDITED_CACHE_JSON,
+      JSON.stringify({ updatedAt: new Date().toISOString(), visitedListingUrls: [...visitedListings] }, null, 2)
+    );
+  };
 
   const acceptLeads = (items) => {
     for (const item of items) {
@@ -1366,29 +1510,29 @@ async function main() {
   const phase1Candidates = [...byName.values()];
   console.log(`[outreach:discover] Phase 1 uncontacted candidates to audit: ${phase1Candidates.length}`);
 
-  const phase1Audited = await runPool(phase1Candidates, 12, (cand) => auditAndEnrichCandidate(cand, exclusions));
+  const phase1Audited = await runPool(phase1Candidates, 20, (cand) => auditAndEnrichCandidate(cand, exclusions));
   acceptLeads(phase1Audited);
-  console.log(`[outreach:discover] Phase 1 qualified leads: ${valid.length} / target ${targetCount}`);
+  console.log(`[outreach:discover] Phase 1 qualified leads: ${valid.length} (${websiteLeadCount()} website-verified) / target ${targetCount}`);
 
-  // Phase 2: Incrementally crawl sitemap-backed US chamber directories until targetCount is reached
-  if (valid.length < targetCount) {
+  // Phase 2: Incrementally crawl sitemap-backed US chamber directories until enough website-verified leads are found
+  if (!hasEnoughLeads()) {
     console.log('[outreach:discover] Phase 2: Crawling sitemap-backed US chamber listings incrementally...');
     for (const src of SITEMAP_SOURCES) {
-      if (valid.length >= targetCount) break;
+      if (hasEnoughLeads()) break;
       try {
         const xmlRes = await fetchWithTimeout(src.sitemapUrl, 10000);
         if (!xmlRes.ok || !xmlRes.html) continue;
         const locs = [...xmlRes.html.matchAll(/<loc>(?:<!\[CDATA\[)?([^<\]]+)(?:\]\]>)?<\/loc>/g)]
           .map((m) => m[1].trim())
-          .filter((u) => !u.endsWith('/directory/') && !visitedListings.has(u));
+          .filter((u) => !u.endsWith('/directory/') && !u.endsWith('/business-directory/') && !visitedListings.has(u));
 
         console.log(`  sitemap ${src.sitemapUrl} -> ${locs.length} unvisited listings`);
-        for (let i = 0; i < locs.length && valid.length < targetCount; i += 45) {
-          const chunk = locs.slice(i, i + 45);
-          const parsedChunk = await runPool(chunk, 10, async (listingUrl) => {
+        for (let i = 0; i < locs.length && !hasEnoughLeads(); i += 60) {
+          const chunk = locs.slice(i, i + 60);
+          const parsedChunk = await runPool(chunk, 20, async (listingUrl) => {
             visitedListings.add(listingUrl);
             try {
-              const pageRes = await fetchWithTimeout(listingUrl, 8000);
+              const pageRes = await fetchWithTimeout(listingUrl, 7000);
               if (!pageRes.ok || !pageRes.html) return null;
               return parseDetailListingPage(pageRes.html, listingUrl, src);
             } catch {
@@ -1396,12 +1540,53 @@ async function main() {
             }
           });
           const candidates = parsedChunk.filter((c) => c && !isExcludedCandidate(c, exclusions));
-          const enriched = await runPool(candidates, 10, (cand) => auditAndEnrichCandidate(cand, exclusions));
+          const enriched = await runPool(candidates, 20, (cand) => auditAndEnrichCandidate(cand, exclusions));
           acceptLeads(enriched);
-          console.log(`    chunk ${i + 1}-${i + chunk.length}: total qualified = ${valid.length}`);
+          saveVisitedCache();
+          console.log(`    chunk ${i + 1}-${i + chunk.length}: total=${valid.length} (${websiteLeadCount()} website-verified)`);
         }
       } catch (e) {
         console.log(`  err sitemap ${src.sitemapUrl} -> ${e.message}`);
+      }
+    }
+  }
+
+  // Phase 3: Incrementally crawl paginated WPBDP US chamber directories if more leads are needed
+  if (!hasEnoughLeads()) {
+    console.log('[outreach:discover] Phase 3: Crawling paginated WPBDP US chamber directories...');
+    for (const src of PAGINATED_WPBDP_SOURCES) {
+      if (hasEnoughLeads()) break;
+      const base = src.baseUrl.replace(/\/+$/, '');
+      for (let page = 1; page <= (src.maxPages || 25) && !hasEnoughLeads(); page++) {
+        const pageUrl = page === 1 ? `${base}/?wpbdp_view=all_listings` : `${base}/page/${page}/?wpbdp_view=all_listings`;
+        try {
+          const listRes = await fetchWithTimeout(pageUrl, 9000);
+          if (!listRes.ok || !listRes.html) break;
+          const { urls, hasNext } = extractPaginatedWpbdpListingUrls(listRes.html, base);
+          const freshUrls = urls.filter((u) => !visitedListings.has(u));
+          if (freshUrls.length > 0) {
+            console.log(`  page ${pageUrl} -> ${freshUrls.length} unvisited listings`);
+            const parsedChunk = await runPool(freshUrls, 20, async (listingUrl) => {
+              visitedListings.add(listingUrl);
+              try {
+                const pageRes = await fetchWithTimeout(listingUrl, 7000);
+                if (!pageRes.ok || !pageRes.html) return null;
+                return parseDetailListingPage(pageRes.html, listingUrl, src);
+              } catch {
+                return null;
+              }
+            });
+            const candidates = parsedChunk.filter((c) => c && !isExcludedCandidate(c, exclusions));
+            const enriched = await runPool(candidates, 20, (cand) => auditAndEnrichCandidate(cand, exclusions));
+            acceptLeads(enriched);
+            saveVisitedCache();
+            console.log(`    qualified total=${valid.length} (${websiteLeadCount()} website-verified)`);
+          }
+          if (!hasNext || urls.length === 0) break;
+        } catch (e) {
+          console.log(`  err paginated ${pageUrl} -> ${e.message}`);
+          break;
+        }
       }
     }
   }
@@ -1419,21 +1604,26 @@ async function main() {
   const websiteIssues = valid.filter((l) => l.auditStatus !== 'no_website');
   const noWebsiteLeads = valid.filter((l) => l.auditStatus === 'no_website');
 
+  // Prefer live website-verified leads first (up to targetCount), capping no_website fallback to <=12
   const selected = [];
-  selected.push(...websiteIssues.slice(0, Math.min(85, targetCount)));
-  for (const nw of noWebsiteLeads) {
+  selected.push(...websiteIssues.slice(0, targetCount));
+  for (const nw of noWebsiteLeads.slice(0, 12)) {
     if (selected.length >= targetCount) break;
     selected.push(nw);
   }
-  for (const wi of websiteIssues.slice(Math.min(85, targetCount))) {
+  for (const nw of noWebsiteLeads.slice(12)) {
     if (selected.length >= targetCount) break;
-    selected.push(wi);
+    selected.push(nw);
   }
 
   const finalLeads = selected.map((item, idx) => ({
     id: `lead-${String(idx + 1).padStart(3, '0')}`,
     ...item,
   }));
+
+  for (const item of valid) {
+    if (item.sourceUrl) visitedListings.delete(item.sourceUrl);
+  }
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(OUT_JSON, JSON.stringify(finalLeads, null, 2));

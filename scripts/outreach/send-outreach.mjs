@@ -170,7 +170,7 @@ async function resendRequest(endpoint, { method = 'GET', body } = {}) {
 async function fetchAllResendHistory() {
   const all = [];
   let after = null;
-  for (let page = 0; page < 25; page++) {
+  for (let page = 0; page < 100; page++) {
     const res = await resendRequest(`/emails?limit=100${after ? `&after=${after}` : ''}`);
     if (!res.ok) break;
     const rows = res.data?.data || [];
@@ -185,12 +185,22 @@ async function fetchAllResendHistory() {
   const byEvent = {};
   const remoteEmails = new Set();
   const remoteBizKeys = new Set();
+  const remoteBouncedDomains = new Set();
 
   for (const r of all) {
     const d = String(r.created_at || '').slice(0, 10);
     byUtcDate[d] = (byUtcDate[d] || 0) + 1;
     byEvent[r.last_event || 'unknown'] = (byEvent[r.last_event || 'unknown'] || 0) + 1;
-    for (const t of r.to || []) remoteEmails.add(String(t).toLowerCase());
+    for (const t of r.to || []) {
+      const em = String(t).toLowerCase();
+      remoteEmails.add(em);
+      if (r.last_event === 'bounced' || r.last_event === 'complained') {
+        const dom = em.split('@')[1];
+        if (dom && !/^(gmail|yahoo|ymail|outlook|hotmail|aol|icloud|live|msn|protonmail)\.com$|^proton\.me$/i.test(dom)) {
+          remoteBouncedDomains.add(dom);
+        }
+      }
+    }
     const bn = extractSubjectBizName(r.subject);
     if (bn) {
       const k = normalizeBizKey(bn);
@@ -212,6 +222,7 @@ async function fetchAllResendHistory() {
     bounceRate,
     remoteEmails,
     remoteBizKeys,
+    remoteBouncedDomains,
   };
 }
 
@@ -381,6 +392,8 @@ function assertValidRender(lead, rendered) {
 function isAlreadySent(lead, localHist, remoteHist) {
   const em = String(lead.email || '').toLowerCase();
   if (localHist.sentEmails.has(em) || remoteHist.remoteEmails.has(em)) return true;
+  const dom = em.split('@')[1];
+  if (dom && remoteHist.remoteBouncedDomains?.has(dom)) return true;
   const bk = normalizeBizKey(lead.businessName);
   if (bk && (localHist.sentBizKeys.has(bk) || remoteHist.remoteBizKeys.has(bk))) return true;
   for (const pref of localHist.sentBizPrefixes) {
@@ -399,6 +412,7 @@ async function main() {
   const doTest = testIdx !== -1;
   const doSendCampaign = args.includes('--send-campaign');
   const hasConfirm = args.includes('--confirm');
+  const ignoreDailyCap = args.includes('--ignore-daily-cap');
   const limitIdx = args.indexOf('--limit');
   const limit = limitIdx !== -1 ? Number(args[limitIdx + 1]) : 100;
 
@@ -413,7 +427,7 @@ async function main() {
     const localHist = loadLocalHistory();
     const remoteHist = process.env.RESEND_API_KEY
       ? await fetchAllResendHistory()
-      : { total: 0, todayUtc: 'N/A', todayUtcSent: 0, byUtcDate: {}, byEvent: {}, bounced: 0, bounceRate: 0, remoteEmails: new Set(), remoteBizKeys: new Set() };
+      : { total: 0, todayUtc: 'N/A', todayUtcSent: 0, byUtcDate: {}, byEvent: {}, bounced: 0, bounceRate: 0, remoteEmails: new Set(), remoteBizKeys: new Set(), remoteBouncedDomains: new Set() };
 
     let queuedTotal = 0;
     let queuedUnsent = 0;
@@ -485,14 +499,24 @@ async function main() {
 
     const localHist = loadLocalHistory();
     const remoteHist = await fetchAllResendHistory();
-    const pending = leads.filter((l) => !isAlreadySent(l, localHist, remoteHist));
-    const batch = Number.isFinite(limit) && limit > 0 ? pending.slice(0, limit) : pending;
+    const remainingDailyCap = ignoreDailyCap ? (Number.isFinite(limit) && limit > 0 ? limit : 100) : Math.max(0, 100 - remoteHist.todayUtcSent);
+    const effectiveLimit = Math.min(Number.isFinite(limit) && limit > 0 ? limit : 100, remainingDailyCap);
 
     console.log(
-      `[outreach:send] Resend UTC today (${remoteHist.todayUtc}) sent=${remoteHist.todayUtcSent}, cumulative bounceRate=${remoteHist.bounceRate.toFixed(2)}%.`
+      `[outreach:send] Resend UTC today (${remoteHist.todayUtc}) sent=${remoteHist.todayUtcSent}/100, cumulative bounceRate=${remoteHist.bounceRate.toFixed(2)}%.`
     );
+
+    if (effectiveLimit <= 0) {
+      console.log(`[outreach:send] Daily cap already reached for ${remoteHist.todayUtc} (${remoteHist.todayUtcSent}/100).`);
+      console.log(`[outreach:send] Next Resend UTC reset: ${getNextUtcMidnightLabel()}`);
+      process.exit(0);
+    }
+
+    const pending = leads.filter((l) => !isAlreadySent(l, localHist, remoteHist));
+    const batch = pending.slice(0, effectiveLimit);
+
     console.log(
-      `[outreach:send] ${batch.length} new uncontacted leads queued (${leads.length - pending.length} filtered as already sent)...`
+      `[outreach:send] ${batch.length} new uncontacted leads queued (${leads.length - pending.length} filtered as already sent, ${pending.length} total unsent)...`
     );
 
     if (batch.length === 0) {

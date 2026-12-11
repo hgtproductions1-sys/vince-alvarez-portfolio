@@ -15,7 +15,8 @@
     "outreach:verify": "node scripts/outreach/send-outreach.mjs --verify",
     "outreach:status": "node scripts/outreach/send-outreach.mjs --status",
     "outreach:preview": "node scripts/outreach/build-preview-artifact.mjs",
-    "outreach:send": "node scripts/outreach/send-outreach.mjs --send-campaign --confirm --limit 100"
+    "outreach:send": "node scripts/outreach/send-outreach.mjs --send-campaign --confirm --limit 100",
+    "outreach:daily": "node scripts/outreach/daily-outreach.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "5.3.0",
