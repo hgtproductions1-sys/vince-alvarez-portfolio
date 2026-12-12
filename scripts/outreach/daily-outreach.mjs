@@ -2,6 +2,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import {
+  buildLedgerLookup,
+  extractCustomDomainFromEmail,
+  extractWebsiteDomain,
+  isCandidateExcluded,
+  loadLedger,
+  loadLocalExclusionsIntoLedger,
+} from './ledger.mjs';
 
 const ROOT_DIR = process.cwd();
 const OUT_DIR = path.join(ROOT_DIR, 'outreach');
@@ -49,16 +57,22 @@ async function getResendSnapshot() {
   let todayUtcSent = 0;
   const remoteEmails = new Set();
   const remoteBizKeys = new Set();
+  const remoteDomains = new Set();
   for (const r of all) {
     if (String(r.created_at || '').slice(0, 10) === todayUtc) todayUtcSent++;
-    for (const t of r.to || []) remoteEmails.add(String(t).toLowerCase());
+    for (const t of r.to || []) {
+      const em = String(t).toLowerCase();
+      remoteEmails.add(em);
+      const dom = extractCustomDomainFromEmail(em);
+      if (dom) remoteDomains.add(dom);
+    }
     const bn = extractSubjectBizName(r.subject);
     if (bn) {
       const k = normalizeBizKey(bn);
       if (k.length >= 3) remoteBizKeys.add(k);
     }
   }
-  return { total: all.length, todayUtc, todayUtcSent, remoteEmails, remoteBizKeys };
+  return { total: all.length, todayUtc, todayUtcSent, remoteEmails, remoteBizKeys, remoteDomains };
 }
 
 function countUnsentLeads(remote) {
@@ -73,12 +87,24 @@ function countUnsentLeads(remote) {
 
   const excludedEmails = new Set(remote.remoteEmails);
   const excludedBiz = new Set(remote.remoteBizKeys);
+  const excludedDomains = new Set(remote.remoteDomains || []);
+
+  const ledger = loadLedger();
+  loadLocalExclusionsIntoLedger(ledger, OUT_DIR);
+  const ledgerLookup = buildLedgerLookup(ledger);
 
   for (const p of [PRIOR_HISTORY_JSON, SUPPRESSED_JSON]) {
     if (!fs.existsSync(p)) continue;
     try {
       const d = JSON.parse(fs.readFileSync(p, 'utf8'));
-      for (const e of d.emails || []) excludedEmails.add(String(e).toLowerCase());
+      for (const e of d.emails || []) {
+        const em = String(e).toLowerCase();
+        excludedEmails.add(em);
+        const dom = extractCustomDomainFromEmail(em);
+        if (dom) excludedDomains.add(dom);
+      }
+      for (const dom of d.domains || []) excludedDomains.add(String(dom).toLowerCase());
+      for (const dom of d.bouncedDomains || []) excludedDomains.add(String(dom).toLowerCase());
       for (const n of d.normalizedBusinessNames || []) excludedBiz.add(n);
       for (const n of d.businessNames || []) excludedBiz.add(normalizeBizKey(n));
     } catch {
@@ -91,7 +117,10 @@ function countUnsentLeads(remote) {
       try {
         const row = JSON.parse(line);
         if ((row.status === 'sent' || row.status === 'bounced') && row.email) {
-          excludedEmails.add(String(row.email).toLowerCase());
+          const em = String(row.email).toLowerCase();
+          excludedEmails.add(em);
+          const dom = extractCustomDomainFromEmail(em);
+          if (dom) excludedDomains.add(dom);
         }
         if (row.status === 'sent' && row.businessName) {
           excludedBiz.add(normalizeBizKey(row.businessName));
@@ -105,7 +134,14 @@ function countUnsentLeads(remote) {
   return leads.filter((l) => {
     const em = String(l.email || '').toLowerCase();
     const bk = normalizeBizKey(l.businessName);
-    return em && !excludedEmails.has(em) && (!bk || !excludedBiz.has(bk));
+    const ed = extractCustomDomainFromEmail(em);
+    const wd = extractWebsiteDomain(l.currentWebsite);
+    if (!em || excludedEmails.has(em)) return false;
+    if (bk && excludedBiz.has(bk)) return false;
+    if (ed && excludedDomains.has(ed)) return false;
+    if (wd && excludedDomains.has(wd)) return false;
+    if (isCandidateExcluded(ledgerLookup, l)) return false;
+    return true;
   }).length;
 }
 

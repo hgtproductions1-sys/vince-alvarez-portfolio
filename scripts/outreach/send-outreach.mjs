@@ -9,12 +9,25 @@ import {
   getTestLead,
   renderOutreachEmail,
 } from './email-template.mjs';
+import {
+  buildLedgerLookup,
+  extractCustomDomainFromEmail,
+  extractWebsiteDomain,
+  isCandidateExcluded,
+  loadCursor,
+  loadLedger,
+  loadLocalExclusionsIntoLedger,
+  recordEntryInLedger,
+  saveCursor,
+  saveLedger,
+} from './ledger.mjs';
 
 const ROOT_DIR = process.cwd();
 const OUT_DIR = path.join(ROOT_DIR, 'outreach');
 const LEADS_JSON = path.join(OUT_DIR, 'leads-100.json');
 const RENDER_DIR = path.join(OUT_DIR, 'rendered');
 const SEND_LOG = path.join(OUT_DIR, 'send-log.jsonl');
+const RUN_META_JSON = path.join(OUT_DIR, 'run-meta.json');
 const PRIOR_HISTORY_JSON = path.join(OUT_DIR, 'prior-sent-history.json');
 const SUPPRESSED_JSON = path.join(OUT_DIR, 'suppressed.json');
 
@@ -61,15 +74,26 @@ function loadLocalHistory() {
   const sentEmails = new Set();
   const sentBizKeys = new Set();
   const sentBizPrefixes = new Set();
+  const sentDomains = new Set();
+
+  const addEmailDom = (em) => {
+    const dom = extractCustomDomainFromEmail(em);
+    if (dom) sentDomains.add(dom);
+  };
 
   if (fs.existsSync(PRIOR_HISTORY_JSON)) {
     try {
       const h = JSON.parse(fs.readFileSync(PRIOR_HISTORY_JSON, 'utf8'));
-      for (const e of h.emails || []) sentEmails.add(String(e).toLowerCase());
+      for (const e of h.emails || []) {
+        const em = String(e).toLowerCase();
+        sentEmails.add(em);
+        addEmailDom(em);
+      }
       for (const n of h.normalizedBusinessNames || []) {
         if (n.length >= 3) sentBizKeys.add(n);
         if (n.length >= 14) sentBizPrefixes.add(n);
       }
+      for (const d of h.bouncedDomains || []) sentDomains.add(String(d).toLowerCase());
     } catch {
       // ignore
     }
@@ -78,7 +102,12 @@ function loadLocalHistory() {
   if (fs.existsSync(SUPPRESSED_JSON)) {
     try {
       const sup = JSON.parse(fs.readFileSync(SUPPRESSED_JSON, 'utf8'));
-      for (const e of sup.emails || []) sentEmails.add(String(e).toLowerCase());
+      for (const e of sup.emails || []) {
+        const em = String(e).toLowerCase();
+        sentEmails.add(em);
+        addEmailDom(em);
+      }
+      for (const d of sup.domains || []) sentDomains.add(String(d).toLowerCase());
       for (const n of sup.businessNames || []) {
         const k = normalizeBizKey(n);
         if (k.length >= 3) sentBizKeys.add(k);
@@ -94,7 +123,9 @@ function loadLocalHistory() {
       try {
         const row = JSON.parse(line);
         if ((row.status === 'sent' || row.status === 'bounced') && row.email) {
-          sentEmails.add(String(row.email).toLowerCase());
+          const em = String(row.email).toLowerCase();
+          sentEmails.add(em);
+          addEmailDom(em);
         }
         if (row.status === 'sent' && row.businessName) {
           const k = normalizeBizKey(row.businessName);
@@ -106,7 +137,7 @@ function loadLocalHistory() {
     }
   }
 
-  return { sentEmails, sentBizKeys, sentBizPrefixes };
+  return { sentEmails, sentBizKeys, sentBizPrefixes, sentDomains };
 }
 
 function appendSendLog(entry) {
@@ -186,6 +217,7 @@ async function fetchAllResendHistory() {
   const remoteEmails = new Set();
   const remoteBizKeys = new Set();
   const remoteBouncedDomains = new Set();
+  const remoteSentDomains = new Set();
 
   for (const r of all) {
     const d = String(r.created_at || '').slice(0, 10);
@@ -194,6 +226,8 @@ async function fetchAllResendHistory() {
     for (const t of r.to || []) {
       const em = String(t).toLowerCase();
       remoteEmails.add(em);
+      const customDom = extractCustomDomainFromEmail(em);
+      if (customDom) remoteSentDomains.add(customDom);
       if (r.last_event === 'bounced' || r.last_event === 'complained') {
         const dom = em.split('@')[1];
         if (dom && !/^(gmail|yahoo|ymail|outlook|hotmail|aol|icloud|live|msn|protonmail)\.com$|^proton\.me$/i.test(dom)) {
@@ -223,6 +257,7 @@ async function fetchAllResendHistory() {
     remoteEmails,
     remoteBizKeys,
     remoteBouncedDomains,
+    remoteSentDomains,
   };
 }
 
@@ -389,16 +424,19 @@ function assertValidRender(lead, rendered) {
   }
 }
 
-function isAlreadySent(lead, localHist, remoteHist) {
+function isAlreadySent(lead, localHist, remoteHist, ledgerLookup = null) {
   const em = String(lead.email || '').toLowerCase();
   if (localHist.sentEmails.has(em) || remoteHist.remoteEmails.has(em)) return true;
-  const dom = em.split('@')[1];
-  if (dom && remoteHist.remoteBouncedDomains?.has(dom)) return true;
+  const dom = extractCustomDomainFromEmail(em);
+  if (dom && (localHist.sentDomains?.has(dom) || remoteHist.remoteSentDomains?.has(dom) || remoteHist.remoteBouncedDomains?.has(dom))) return true;
+  const webDom = extractWebsiteDomain(lead.currentWebsite);
+  if (webDom && (localHist.sentDomains?.has(webDom) || remoteHist.remoteSentDomains?.has(webDom) || remoteHist.remoteBouncedDomains?.has(webDom))) return true;
   const bk = normalizeBizKey(lead.businessName);
   if (bk && (localHist.sentBizKeys.has(bk) || remoteHist.remoteBizKeys.has(bk))) return true;
   for (const pref of localHist.sentBizPrefixes) {
     if (bk.startsWith(pref) || pref.startsWith(bk)) return true;
   }
+  if (ledgerLookup && isCandidateExcluded(ledgerLookup, lead)) return true;
   return false;
 }
 
@@ -427,14 +465,17 @@ async function main() {
     const localHist = loadLocalHistory();
     const remoteHist = process.env.RESEND_API_KEY
       ? await fetchAllResendHistory()
-      : { total: 0, todayUtc: 'N/A', todayUtcSent: 0, byUtcDate: {}, byEvent: {}, bounced: 0, bounceRate: 0, remoteEmails: new Set(), remoteBizKeys: new Set(), remoteBouncedDomains: new Set() };
+      : { total: 0, todayUtc: 'N/A', todayUtcSent: 0, byUtcDate: {}, byEvent: {}, bounced: 0, bounceRate: 0, remoteEmails: new Set(), remoteBizKeys: new Set(), remoteBouncedDomains: new Set(), remoteSentDomains: new Set() };
+    const ledger = loadLedger();
+    loadLocalExclusionsIntoLedger(ledger, OUT_DIR);
+    const ledgerLookup = buildLedgerLookup(ledger);
 
     let queuedTotal = 0;
     let queuedUnsent = 0;
     if (fs.existsSync(LEADS_JSON)) {
       const leads = loadLeads();
       queuedTotal = leads.length;
-      queuedUnsent = leads.filter((l) => !isAlreadySent(l, localHist, remoteHist)).length;
+      queuedUnsent = leads.filter((l) => !isAlreadySent(l, localHist, remoteHist, ledgerLookup)).length;
     }
 
     console.log('=== Vince Alvarez Outreach Status ===');
@@ -443,7 +484,7 @@ async function main() {
     console.log(`Resend events:               ${JSON.stringify(remoteHist.byEvent)} (bounce rate: ${remoteHist.bounceRate.toFixed(2)}%)`);
     console.log(`UTC today (${remoteHist.todayUtc}) sent: ${remoteHist.todayUtcSent} / 100 free daily cap`);
     console.log(`Next Resend UTC reset:       ${getNextUtcMidnightLabel()}`);
-    console.log(`Master exclusion emails:     ${new Set([...localHist.sentEmails, ...remoteHist.remoteEmails]).size}`);
+    console.log(`Master exclusion emails:     ${new Set([...localHist.sentEmails, ...remoteHist.remoteEmails]).size} (SHA-256 ledger: ${ledger.totalRecordedEmails})`);
     console.log(`Queued leads in leads-100:   ${queuedUnsent} unsent / ${queuedTotal} total`);
   }
 
@@ -499,6 +540,13 @@ async function main() {
 
     const localHist = loadLocalHistory();
     const remoteHist = await fetchAllResendHistory();
+    const ledger = loadLedger();
+    loadLocalExclusionsIntoLedger(ledger, OUT_DIR);
+    for (const em of remoteHist.remoteEmails) {
+      recordEntryInLedger(ledger, { email: em, status: 'sent' });
+    }
+    const ledgerLookup = buildLedgerLookup(ledger);
+
     const remainingDailyCap = ignoreDailyCap ? (Number.isFinite(limit) && limit > 0 ? limit : 100) : Math.max(0, 100 - remoteHist.todayUtcSent);
     const effectiveLimit = Math.min(Number.isFinite(limit) && limit > 0 ? limit : 100, remainingDailyCap);
 
@@ -512,7 +560,7 @@ async function main() {
       process.exit(0);
     }
 
-    const pending = leads.filter((l) => !isAlreadySent(l, localHist, remoteHist));
+    const pending = leads.filter((l) => !isAlreadySent(l, localHist, remoteHist, ledgerLookup));
     const batch = pending.slice(0, effectiveLimit);
 
     console.log(
@@ -568,6 +616,7 @@ async function main() {
         consecutiveErrors++;
         console.error(`[outreach:send] Error sending to ${lead.email}:`, res.status, res.data);
         if (consecutiveErrors >= 3) {
+          saveLedger(ledger);
           console.error('[outreach:send] Aborting after 3 consecutive non-quota errors.');
           process.exit(1);
         }
@@ -575,11 +624,32 @@ async function main() {
         consecutiveErrors = 0;
         sentCount++;
         recordInPriorHistory(lead.email, lead.businessName);
+        recordEntryInLedger(ledger, {
+          email: lead.email,
+          businessName: lead.businessName,
+          currentWebsite: lead.currentWebsite,
+          status: 'sent',
+          dateUtc: remoteHist.todayUtc,
+        });
         const qInfo = res.dailyQuotaUsed ? ` [dailyQuota=${res.dailyQuotaUsed}]` : '';
         console.log(`  [${sentCount}/${batch.length}] sent -> ${lead.email} (${lead.businessName})${qInfo}`);
       }
 
       await new Promise((r) => setTimeout(r, 850));
+    }
+
+    saveLedger(ledger);
+    if (sentCount > 0 && fs.existsSync(RUN_META_JSON)) {
+      try {
+        const meta = JSON.parse(fs.readFileSync(RUN_META_JSON, 'utf8'));
+        const cur = loadCursor();
+        cur.nextSourceIndex = meta.nextSourceIndex ?? cur.nextSourceIndex;
+        cur.completedRuns = (cur.completedRuns || 0) + 1;
+        cur.lastRunUtcDate = remoteHist.todayUtc;
+        saveCursor(cur);
+      } catch {
+        // ignore
+      }
     }
 
     console.log(
