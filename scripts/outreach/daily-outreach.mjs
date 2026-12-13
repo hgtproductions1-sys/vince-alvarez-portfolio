@@ -39,18 +39,26 @@ async function getResendSnapshot() {
   if (!key) throw new Error('RESEND_API_KEY is missing from environment.');
   const all = [];
   let after = null;
-  for (let page = 0; page < 100; page++) {
-    const res = await fetch(`https://api.resend.com/emails?limit=100${after ? `&after=${after}` : ''}`, {
-      headers: { Authorization: `Bearer ${key}` },
-      signal: AbortSignal.timeout(12000),
-    });
-    if (!res.ok) break;
+  for (let page = 0; page < 250; page++) {
+    let res = null;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      res = await fetch(`https://api.resend.com/emails?limit=100${after ? `&after=${after}` : ''}`, {
+        headers: { Authorization: `Bearer ${key}` },
+        signal: AbortSignal.timeout(12000),
+      });
+      if (res.status !== 429) break;
+      await new Promise((r) => setTimeout(r, 1200 * (attempt + 1)));
+    }
+    if (!res || !res.ok) {
+      throw new Error(`Resend /emails snapshot failed with HTTP ${res?.status || 'network'}`);
+    }
     const json = await res.json();
     const rows = json.data || [];
     if (rows.length === 0) break;
     all.push(...rows);
     if (!json.has_more) break;
     after = rows[rows.length - 1].id;
+    await new Promise((r) => setTimeout(r, 550));
   }
 
   const todayUtc = new Date().toISOString().slice(0, 10);

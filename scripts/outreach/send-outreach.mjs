@@ -201,14 +201,22 @@ async function resendRequest(endpoint, { method = 'GET', body } = {}) {
 async function fetchAllResendHistory() {
   const all = [];
   let after = null;
-  for (let page = 0; page < 100; page++) {
-    const res = await resendRequest(`/emails?limit=100${after ? `&after=${after}` : ''}`);
-    if (!res.ok) break;
+  for (let page = 0; page < 250; page++) {
+    let res = null;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      res = await resendRequest(`/emails?limit=100${after ? `&after=${after}` : ''}`);
+      if (res.status !== 429) break;
+      await new Promise((r) => setTimeout(r, 1200 * (attempt + 1)));
+    }
+    if (!res || !res.ok) {
+      throw new Error(`Resend /emails history failed with HTTP ${res?.status || 'network'}`);
+    }
     const rows = res.data?.data || [];
     if (rows.length === 0) break;
     all.push(...rows);
     if (!res.data?.has_more) break;
     after = rows[rows.length - 1].id;
+    await new Promise((r) => setTimeout(r, 550));
   }
 
   const todayUtc = new Date().toISOString().slice(0, 10);

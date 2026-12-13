@@ -15,14 +15,218 @@ function pushRange(buckets, key, urls, meta) {
 export function buildDirectorySources() {
   const buckets = {};
 
-  // Palm Springs Chamber of Commerce (CA) - 60 pages of Connections directory
+  // Palm Springs Chamber of Commerce (CA) - cap at 20 pages so CA never starves other states
   pushRange(
     buckets,
     'pschamber',
-    Array.from({ length: 60 }, (_, i) => `https://pschamber.org/business-directory/pg/${i + 1}/`),
+    Array.from({ length: 20 }, (_, i) => `https://pschamber.org/business-directory/pg/${i + 1}/`),
     {
       kind: 'connections',
       defaultLocation: 'Palm Springs / Coachella Valley, CA',
+      defaultCategory: 'Local Business',
+    }
+  );
+
+  // Isle of Wight Economic Development (VA) - 15 pages Connections
+  pushRange(
+    buckets,
+    'insidetheisle',
+    Array.from({ length: 15 }, (_, i) => `https://www.insidetheisle.com/business-directory/pg/${i + 1}/`),
+    {
+      kind: 'connections',
+      defaultLocation: 'Isle of Wight / Windsor, VA',
+      defaultCategory: 'Local Business',
+    }
+  );
+
+  // Donalsonville-Seminole County Chamber (GA) - 5 pages Connections
+  pushRange(
+    buckets,
+    'donalsonville',
+    Array.from({ length: 5 }, (_, i) => `https://donalsonville-seminole.org/business-directory/pg/${i + 1}/`),
+    {
+      kind: 'connections',
+      defaultLocation: 'Donalsonville / Seminole County, GA',
+      defaultCategory: 'Local Business',
+    }
+  );
+
+  // Southern Wayne County Regional Chamber (MI) - 20 pages WPBDP
+  pushRange(
+    buckets,
+    'swcrc',
+    [
+      'https://swcrc.com/directory/?wpbdp_view=all_listings',
+      ...Array.from(
+        { length: 19 },
+        (_, i) => `https://swcrc.com/directory/page/${i + 2}/?wpbdp_view=all_listings`
+      ),
+    ],
+    {
+      kind: 'wpbdp',
+      defaultLocation: 'Southern Wayne County, MI',
+      defaultCategory: 'Local Business',
+    }
+  );
+
+  // El Sobrante Chamber of Commerce (CA) - 10 pages WPBDP
+  pushRange(
+    buckets,
+    'elsobrante',
+    [
+      'https://www.elsobrantechamber.com/business-directory/?wpbdp_view=all_listings',
+      ...Array.from(
+        { length: 9 },
+        (_, i) => `https://www.elsobrantechamber.com/business-directory/page/${i + 2}/?wpbdp_view=all_listings`
+      ),
+    ],
+    {
+      kind: 'wpbdp',
+      defaultLocation: 'El Sobrante / East Bay, CA',
+      defaultCategory: 'Local Business',
+    }
+  );
+
+  // Brownfield Chamber of Commerce (TX) - 12 pages WPBDP
+  pushRange(
+    buckets,
+    'brownfield',
+    [
+      'https://brownfieldchamber.com/business-directory/?wpbdp_view=all_listings',
+      ...Array.from(
+        { length: 11 },
+        (_, i) => `https://brownfieldchamber.com/business-directory/page/${i + 2}/?wpbdp_view=all_listings`
+      ),
+    ],
+    {
+      kind: 'wpbdp',
+      defaultLocation: 'Brownfield, TX',
+      defaultCategory: 'Local Business',
+    }
+  );
+
+  // Property Owners Association / NJ Business Directory (NJ) - 12 pages WPBDP
+  pushRange(
+    buckets,
+    'poanj',
+    [
+      'https://poanj.org/business-directory/?wpbdp_view=all_listings',
+      ...Array.from(
+        { length: 11 },
+        (_, i) => `https://poanj.org/business-directory/page/${i + 2}/?wpbdp_view=all_listings`
+      ),
+    ],
+    {
+      kind: 'wpbdp',
+      defaultLocation: 'New Jersey, NJ',
+      defaultCategory: 'Local Business',
+    }
+  );
+
+  // Washington Area Chamber of Commerce (UT) - 5 pages WPBDP
+  pushRange(
+    buckets,
+    'washingtonut',
+    [
+      'https://washingtonutchamber.com/business-directory/?wpbdp_view=all_listings',
+      ...Array.from(
+        { length: 4 },
+        (_, i) => `https://washingtonutchamber.com/business-directory/page/${i + 2}/?wpbdp_view=all_listings`
+      ),
+    ],
+    {
+      kind: 'wpbdp',
+      defaultLocation: 'Washington / St. George, UT',
+      defaultCategory: 'Local Business',
+    }
+  );
+
+  // Raeford-Hoke Chamber of Commerce (NC) - 6 pages WPBDP
+  pushRange(
+    buckets,
+    'rhchamber',
+    [
+      'https://rhchamber.com/business-directory/?wpbdp_view=all_listings',
+      ...Array.from(
+        { length: 5 },
+        (_, i) => `https://rhchamber.com/business-directory/page/${i + 2}/?wpbdp_view=all_listings`
+      ),
+    ],
+    {
+      kind: 'wpbdp',
+      defaultLocation: 'Raeford / Hoke County, NC',
+      defaultCategory: 'Local Business',
+    }
+  );
+
+  // Albany-Clinton Chamber of Commerce (KY) - 8 pages WPBDP
+  pushRange(
+    buckets,
+    'albanyclinton',
+    [
+      'https://albanyclintonchamber.com/membership-directory/?wpbdp_view=all_listings',
+      ...Array.from(
+        { length: 7 },
+        (_, i) => `https://albanyclintonchamber.com/membership-directory/page/${i + 2}/?wpbdp_view=all_listings`
+      ),
+    ],
+    {
+      kind: 'wpbdp',
+      defaultLocation: 'Albany / Clinton County, KY',
+      defaultCategory: 'Local Business',
+    }
+  );
+
+  // Yarmouth Chamber of Commerce (ME) - 5 pages WPBDP
+  pushRange(
+    buckets,
+    'yarmouthme',
+    [
+      'https://yarmouthmaine.org/business-directory-wpbdp/?wpbdp_view=all_listings',
+      ...Array.from(
+        { length: 4 },
+        (_, i) => `https://yarmouthmaine.org/business-directory-wpbdp/page/${i + 2}/?wpbdp_view=all_listings`
+      ),
+    ],
+    {
+      kind: 'wpbdp',
+      defaultLocation: 'Yarmouth, ME',
+      defaultCategory: 'Local Business',
+    }
+  );
+
+  // Pajaro Valley Chamber of Commerce (CA) - 8 pages WPBDP
+  pushRange(
+    buckets,
+    'pajarovalley',
+    [
+      'https://pajarovalleychamber.com/business-directory/?wpbdp_view=all_listings',
+      ...Array.from(
+        { length: 7 },
+        (_, i) => `https://pajarovalleychamber.com/business-directory/page/${i + 2}/?wpbdp_view=all_listings`
+      ),
+    ],
+    {
+      kind: 'wpbdp',
+      defaultLocation: 'Watsonville / Pajaro Valley, CA',
+      defaultCategory: 'Local Business',
+    }
+  );
+
+  // Coptic Chamber US Business Directory (NY/NJ/FL/CA/MD) - 5 pages WPBDP
+  pushRange(
+    buckets,
+    'copticchamber',
+    [
+      'https://copticchamber.com/business-directory/?wpbdp_view=all_listings',
+      ...Array.from(
+        { length: 4 },
+        (_, i) => `https://copticchamber.com/business-directory/page/${i + 2}/?wpbdp_view=all_listings`
+      ),
+    ],
+    {
+      kind: 'wpbdp',
+      defaultLocation: 'United States',
       defaultCategory: 'Local Business',
     }
   );
@@ -34,14 +238,16 @@ export function buildDirectorySources() {
     defaultCategory: 'Local Business',
   });
 
-  // Belpre Chamber of Commerce (OH) - WPBDP
+  // Belpre Chamber of Commerce (OH) - 10 pages WPBDP
   pushRange(
     buckets,
     'belpre',
     [
       'https://belprechamber.com/membership-directory/?wpbdp_view=all_listings',
-      'https://belprechamber.com/membership-directory/page/2/?wpbdp_view=all_listings',
-      'https://belprechamber.com/membership-directory/page/3/?wpbdp_view=all_listings',
+      ...Array.from(
+        { length: 9 },
+        (_, i) => `https://belprechamber.com/membership-directory/page/${i + 2}/?wpbdp_view=all_listings`
+      ),
     ],
     {
       kind: 'wpbdp',
@@ -84,18 +290,128 @@ export function buildDirectorySources() {
     }
   );
 
-  // Berlin Chamber of Commerce (MD) - WPBDP
+  // Berlin Chamber of Commerce (MD) - 11 pages WPBDP
   pushRange(
     buckets,
     'berlin',
     [
       'https://berlinchamber.org/business-directory/?wpbdp_view=all_listings',
-      'https://berlinchamber.org/business-directory/page/2/?wpbdp_view=all_listings',
-      'https://berlinchamber.org/business-directory/page/3/?wpbdp_view=all_listings',
+      ...Array.from(
+        { length: 10 },
+        (_, i) => `https://berlinchamber.org/business-directory/page/${i + 2}/?wpbdp_view=all_listings`
+      ),
     ],
     {
       kind: 'wpbdp',
       defaultLocation: 'Berlin / Eastern Shore, MD',
+      defaultCategory: 'Local Business',
+    }
+  );
+
+  // Chamber of the Willistons (Long Island, NY) - 10 pages WPBDP
+  pushRange(
+    buckets,
+    'willistons',
+    [
+      'https://www.chamberofthewillistons.com/business-directory/?wpbdp_view=all_listings',
+      ...Array.from(
+        { length: 9 },
+        (_, i) => `https://www.chamberofthewillistons.com/business-directory/page/${i + 2}/?wpbdp_view=all_listings`
+      ),
+    ],
+    {
+      kind: 'wpbdp',
+      defaultLocation: 'Williston Park / Long Island, NY',
+      defaultCategory: 'Local Business',
+    }
+  );
+
+  // Bowling Green Chamber of Commerce (OH) - 16 pages WPBDP
+  pushRange(
+    buckets,
+    'bgchamber',
+    [
+      'https://bgchamber.net/investor-directory/?wpbdp_view=all_listings',
+      ...Array.from(
+        { length: 15 },
+        (_, i) => `https://bgchamber.net/investor-directory/page/${i + 2}/?wpbdp_view=all_listings`
+      ),
+    ],
+    {
+      kind: 'wpbdp',
+      defaultLocation: 'Bowling Green, OH',
+      defaultCategory: 'Local Business',
+    }
+  );
+
+  // Carlisle Chamber of Commerce (IA) - 6 pages WPBDP
+  pushRange(
+    buckets,
+    'carlisleia',
+    [
+      'https://carlisleiachamber.org/chamber-membership/members-directory/?wpbdp_view=all_listings',
+      ...Array.from(
+        { length: 5 },
+        (_, i) => `https://carlisleiachamber.org/chamber-membership/members-directory/page/${i + 2}/?wpbdp_view=all_listings`
+      ),
+    ],
+    {
+      kind: 'wpbdp',
+      defaultLocation: 'Carlisle, IA',
+      defaultCategory: 'Local Business',
+    }
+  );
+
+  // Mountain Grove Chamber of Commerce (MO) - 20 pages WPBDP
+  pushRange(
+    buckets,
+    'mountaingrove',
+    [
+      'https://mountaingrovechamber.com/business-directory/?wpbdp_view=all_listings',
+      ...Array.from(
+        { length: 19 },
+        (_, i) => `https://mountaingrovechamber.com/business-directory/page/${i + 2}/?wpbdp_view=all_listings`
+      ),
+    ],
+    {
+      kind: 'wpbdp',
+      defaultLocation: 'Mountain Grove, MO',
+      defaultCategory: 'Local Business',
+    }
+  );
+
+  // Tremont Illinois Business Directory (IL) - 6 pages WPBDP
+  pushRange(
+    buckets,
+    'tremontil',
+    [
+      'https://www.tremontil.gov/community/business-directory/?wpbdp_view=all_listings',
+      ...Array.from(
+        { length: 5 },
+        (_, i) => `https://www.tremontil.gov/community/business-directory/page/${i + 2}/?wpbdp_view=all_listings`
+      ),
+    ],
+    {
+      kind: 'wpbdp',
+      defaultLocation: 'Tremont, IL',
+      defaultCategory: 'Local Business',
+    }
+  );
+
+  // Farmville Chamber of Commerce (NC) - 10 pages WPBDP
+  pushRange(
+    buckets,
+    'farmvillenc',
+    [
+      'https://www.farmvillencchamber.org/member-directory/?wpbdp_view=all_listings',
+      ...Array.from(
+        { length: 9 },
+        (_, i) => `https://www.farmvillencchamber.org/member-directory/page/${i + 2}/?wpbdp_view=all_listings`
+      ),
+    ],
+    {
+      kind: 'wpbdp',
+      defaultLocation: 'Farmville, NC',
       defaultCategory: 'Local Business',
     }
   );

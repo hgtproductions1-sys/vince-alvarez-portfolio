@@ -381,6 +381,11 @@ export async function syncFromResend(ledger, apiKey = process.env.RESEND_API_KEY
       todayUtc: new Date().toISOString().slice(0, 10),
       eventCounts: {},
       bounceRate: 0,
+      remoteEmails: new Set(),
+      remoteBizKeys: new Set(),
+      remoteBouncedDomains: new Set(),
+      remoteSentDomains: new Set(),
+      byUtcDate: {},
     };
   }
 
@@ -390,19 +395,28 @@ export async function syncFromResend(ledger, apiKey = process.env.RESEND_API_KEY
   let sentTodayUtc = 0;
   const eventCounts = {};
   const syncedDaily = {};
+  const remoteEmails = new Set();
+  const remoteBizKeys = new Set();
+  const remoteBouncedDomains = new Set();
+  const remoteSentDomains = new Set();
 
   for (let page = 0; page < 250; page++) {
     const endpoint = `/emails?limit=100${after ? `&after=${encodeURIComponent(after)}` : ''}`;
-    const res = await fetch(`https://api.resend.com${endpoint}`, {
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'User-Agent': 'VinceAlvarezOutreach/2.0',
-      },
-      signal: AbortSignal.timeout(15000),
-    });
+    let res = null;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      res = await fetch(`https://api.resend.com${endpoint}`, {
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'User-Agent': 'VinceAlvarezOutreach/2.0',
+        },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (res.status !== 429) break;
+      await new Promise((r) => setTimeout(r, 1200 * (attempt + 1)));
+    }
 
-    if (!res.ok) {
-      throw new Error(`Resend /emails sync failed with HTTP ${res.status}`);
+    if (!res || !res.ok) {
+      throw new Error(`Resend /emails sync failed with HTTP ${res?.status || 'network'}`);
     }
 
     const payload = await res.json();
@@ -422,12 +436,27 @@ export async function syncFromResend(ledger, apiKey = process.env.RESEND_API_KEY
       }
 
       const bizName = extractBusinessNameFromSubject(item.subject);
+      if (bizName) {
+        const bk = normalizeBusinessKey(bizName);
+        if (bk.length >= 3) remoteBizKeys.add(bk);
+      }
       const recipients = Array.isArray(item.to) ? item.to : item.to ? [item.to] : [];
       const status = ev === 'bounced' || ev === 'complained' ? ev : 'sent';
 
       for (const rcpt of recipients) {
+        const em = normalizeEmail(rcpt);
+        if (!em) continue;
+        remoteEmails.add(em);
+        const customDom = extractCustomDomainFromEmail(em);
+        if (customDom) remoteSentDomains.add(customDom);
+        if (status === 'bounced' || status === 'complained') {
+          const dom = em.split('@')[1];
+          if (dom && !SHARED_WEBMAIL_DOMAINS.has(dom)) {
+            remoteBouncedDomains.add(dom);
+          }
+        }
         recordEntryInLedger(ledger, {
-          email: rcpt,
+          email: em,
           businessName: bizName,
           currentWebsite: null,
           status,
@@ -437,7 +466,7 @@ export async function syncFromResend(ledger, apiKey = process.env.RESEND_API_KEY
 
     if (!payload?.has_more || items.length === 0) break;
     after = items[items.length - 1].id;
-    await new Promise((r) => setTimeout(r, 120));
+    await new Promise((r) => setTimeout(r, 550));
   }
 
   for (const [day, count] of Object.entries(syncedDaily)) {
@@ -454,5 +483,10 @@ export async function syncFromResend(ledger, apiKey = process.env.RESEND_API_KEY
     todayUtc,
     eventCounts,
     bounceRate,
+    remoteEmails,
+    remoteBizKeys,
+    remoteBouncedDomains,
+    remoteSentDomains,
+    byUtcDate: syncedDaily,
   };
 }
